@@ -187,7 +187,7 @@ export function extractPage(html, { url = '' } = {}) {
       const root = $('main, article, #content, body').first();
       root.find('script, style').remove();
       const s = sections($, root);
-      r = { title: clean($('h1').first().text()), description: metaDesc($), ingredients: s.ingredients, steps: s.steps, notes: s.notes, images: og($), method: s.ingredients.length || s.steps.length ? 'sections' : 'generic' };
+      r = { title: clean($('h1').first().text()) || clean($('meta[property="og:title"]').attr('content') ?? '') || clean($('title').first().text()), description: metaDesc($), ingredients: s.ingredients, steps: s.steps, notes: s.notes, images: og($), method: s.ingredients.length || s.steps.length ? 'sections' : 'generic' };
     }
   }
   r.ingredients = (r.ingredients ?? []).map(clean).filter(Boolean);

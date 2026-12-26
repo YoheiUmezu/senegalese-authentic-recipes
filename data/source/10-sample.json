@@ -249,13 +249,12 @@
   {
     "slug": "domoda",
     "title_kana": "ドモダ",
-    "title_ja": "ドモダ（ピーナッツペーストで煮込んだ肉と野菜のシチュー）",
+    "title_ja": "ドモダ（トマトと酢のソースで魚や肉を煮る、東部の料理）",
     "title_wo": "Domoda",
     "title_fr": "Domoda",
     "title_aliases": [
       "Domodah",
-      "Peanut stew",
-      "Mafé de Gambie"
+      "Domoda au poisson"
     ],
     "region": "est-interieur",
     "area": "tambacounda",
@@ -453,7 +452,7 @@
   {
     "slug": "ndambe",
     "title_kana": "ンダンベ",
-    "title_ja": "ンダンベ（ササゲの煮込みをパンにはさんだ朝食）",
+    "title_ja": "ンダンベ（ササゲをトマトで煮込んだ、パンにつけて食べる料理）",
     "title_wo": "Ndambe",
     "title_fr": "Ndambé",
     "title_aliases": [

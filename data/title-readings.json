@@ -58,12 +58,11 @@
           "fr": "Domoda",
           "aliases": [
             "Domodah",
-            "Peanut stew",
-            "Mafé de Gambie"
+            "Domoda au poisson"
           ],
           "kana": "ドモダ",
-          "desc": "ピーナッツペーストで煮込んだ肉と野菜のシチュー",
-          "title_ja": "ドモダ（ピーナッツペーストで煮込んだ肉と野菜のシチュー）"
+          "desc": "トマトと酢のソースで魚や肉を煮る、東部の料理",
+          "title_ja": "ドモダ（トマトと酢のソースで魚や肉を煮る、東部の料理）"
         }
       ]
     },
@@ -102,18 +101,18 @@
         },
         {
           "slug": "mbaxal-saloum",
-          "wo": "Mbaxal",
-          "fr": "Mbaxal saloum",
+          "wo": "Mbaxal saloum",
+          "fr": "Mbakhal Saloum",
           "aliases": [
             "Mbakhal",
             "Mbakhalou saloum",
             "Mbaxalu saloum",
-            "Mbakhal jën",
-            "Mbaxal jën"
+            "Mbaxalou Saloum",
+            "Riz à la poudre d'arachide"
           ],
           "kana": "ンバハル・サルーム",
-          "desc": "サルーム地方の干し魚と米の料理",
-          "title_ja": "ンバハル・サルーム（サルーム地方の干し魚と米の料理）"
+          "desc": "ピーナッツ粉と干し魚・貝で炊く、サルーム地方の米料理",
+          "title_ja": "ンバハル・サルーム（ピーナッツ粉と干し魚・貝で炊く、サルーム地方の米料理）"
         },
         {
           "slug": "soupou-kandja",
@@ -234,8 +233,8 @@
             "Black-eyed pea stew"
           ],
           "kana": "ンダンベ",
-          "desc": "ササゲの煮込みをパンにはさんだ朝食",
-          "title_ja": "ンダンベ（ササゲの煮込みをパンにはさんだ朝食）"
+          "desc": "ササゲをトマトで煮込んだ、パンにつけて食べる料理",
+          "title_ja": "ンダンベ（ササゲをトマトで煮込んだ、パンにつけて食べる料理）"
         },
         {
           "slug": "dakhine",
@@ -247,8 +246,8 @@
             "Dakhine gombo"
           ],
           "kana": "ダキン",
-          "desc": "オクラを使う煮込み料理",
-          "title_ja": "ダキン（オクラを使う煮込み料理）"
+          "desc": "ピーナッツペーストとササゲで炊く米料理",
+          "title_ja": "ダキン（ピーナッツペーストとササゲで炊く米料理）"
         },
         {
           "slug": "thiere",
@@ -491,7 +490,7 @@
       "id": "phonetic",
       "basis": "phonetic",
       "label": "音からの読み",
-      "note": "出典に綴りが 1 つしか無い、または現地語（ウォロフ語・セレール語・ジョラ語）の綴りの揺れがある料理名を、採録者が音に寄せて読んだもの。第2段階で出典の本文と照合して見直す。",
+      "note": "出典に綴りが 1 つしか無い、または現地語（ウォロフ語・セレール語・ジョラ語）の綴りの揺れがある料理名を、採録者が音に寄せて読んだもの。第2段階で収集した本文と照合し、出典に綴りがある料理名（Dugubu jën・Mboxxu jën・Mbaxal jën など）は出典に合わせた。ウォロフ語表記のうち出典の本文で確認できていないものは、第1段階の推定表記のままで、検索の手がかりとして置いている。",
       "items": [
         {
           "slug": "ceebu-jen-rouge",
@@ -566,8 +565,8 @@
             "Riz aux feuilles de manioc"
           ],
           "kana": "ンボロッヘ",
-          "desc": "キャッサバの葉を加えて炊いた米料理",
-          "title_ja": "ンボロッヘ（キャッサバの葉を加えて炊いた米料理）"
+          "desc": "キャッサバの葉のソースを添えた米料理",
+          "title_ja": "ンボロッヘ（キャッサバの葉のソースを添えた米料理）"
         },
         {
           "slug": "etodie",
@@ -604,8 +603,8 @@
             "Sauce de viande Nafe"
           ],
           "kana": "ナフェ",
-          "desc": "肉を煮込んだセネガルのソース料理",
-          "title_ja": "ナフェ（肉を煮込んだセネガルのソース料理）"
+          "desc": "ササゲ粉でとろみをつけた肉と野菜の煮込み",
+          "title_ja": "ナフェ（ササゲ粉でとろみをつけた肉と野菜の煮込み）"
         },
         {
           "slug": "mboume-nevadaye",
@@ -697,15 +696,16 @@
         {
           "slug": "gneleng",
           "wo": "",
-          "fr": "Niélenguè",
+          "fr": "Gneleng (Niéleng siff)",
           "aliases": [
-            "Gneleng",
+            "Niéleng siff",
             "Nielengue",
-            "Niélengué"
+            "Niélengué",
+            "Nieleng sif"
           ],
           "kana": "ニエレング",
-          "desc": "肉を使うセネガルの伝統料理",
-          "title_ja": "ニエレング（肉を使うセネガルの伝統料理）"
+          "desc": "ミレットの挽き割りにピーナッツペーストのソースを添えた料理",
+          "title_ja": "ニエレング（ミレットの挽き割りにピーナッツペーストのソースを添えた料理）"
         },
         {
           "slug": "salade-niebe",
@@ -729,8 +729,8 @@
             "Couscous sauce moringa"
           ],
           "kana": "チェレ・ンブーム",
-          "desc": "モリンガとキャベツのソースを添えたクスクス",
-          "title_ja": "チェレ・ンブーム（モリンガとキャベツのソースを添えたクスクス）"
+          "desc": "モリンガかキャベツの葉のソースを添えたクスクス",
+          "title_ja": "チェレ・ンブーム（モリンガかキャベツの葉のソースを添えたクスクス）"
         },
         {
           "slug": "ngourbane",
@@ -738,12 +738,16 @@
           "fr": "Ngourbane",
           "aliases": [
             "Lakhou bissap",
+            "Laakhou bissap",
             "Ngurbaan",
-            "Ngourbane lakhou bissap"
+            "Ngourbane lakhou bissap",
+            "Ngurban",
+            "Gourmbane",
+            "Gourbane"
           ],
           "kana": "ンゴルバヌ",
-          "desc": "ミレットの粥にビサップを合わせた料理",
-          "title_ja": "ンゴルバヌ（ミレットの粥にビサップを合わせた料理）"
+          "desc": "ミレットの挽き割りを具だくさんの汁で煮た料理",
+          "title_ja": "ンゴルバヌ（ミレットの挽き割りを具だくさんの汁で煮た料理）"
         },
         {
           "slug": "rouy-suuf",
@@ -863,8 +867,8 @@
             "Boisson de Casamance"
           ],
           "kana": "ブンカイ",
-          "desc": "カザマンスの甘い飲み物",
-          "title_ja": "ブンカイ（カザマンスの甘い飲み物）"
+          "desc": "つる草とミレット粉を発酵させたカザマンスの甘い飲み物",
+          "title_ja": "ブンカイ（つる草とミレット粉を発酵させたカザマンスの甘い飲み物）"
         },
         {
           "slug": "mbourou-fass",
@@ -938,8 +942,72 @@
             "Biscuits d'arachide"
           ],
           "kana": "サンクサンティーム",
-          "desc": "ピーナッツを使った素朴な菓子",
-          "title_ja": "サンクサンティーム（ピーナッツを使った素朴な菓子）"
+          "desc": "ピーナッツペーストをのせた小さなクッキー",
+          "title_ja": "サンクサンティーム（ピーナッツペーストをのせた小さなクッキー）"
+        },
+        {
+          "slug": "ceebu-ketiakh",
+          "wo": "",
+          "fr": "Thiébou kéthiakh",
+          "aliases": [
+            "Thiebou kethiakh",
+            "Thiebou kethiax",
+            "Riz au poisson fumé",
+            "Ceebu kejax"
+          ],
+          "kana": "チェブ・ケチャク",
+          "desc": "燻製魚と干し魚、豆を使う米料理",
+          "title_ja": "チェブ・ケチャク（燻製魚と干し魚、豆を使う米料理）"
+        },
+        {
+          "slug": "fonio-vapeur",
+          "wo": "",
+          "fr": "Fonio à la vapeur",
+          "aliases": [
+            "Fonio",
+            "Steamed fonio",
+            "Couscous de fonio"
+          ],
+          "kana": "フォニオ",
+          "desc": "蒸して仕上げるフォニオの主食",
+          "title_ja": "フォニオ（蒸して仕上げるフォニオの主食）"
+        },
+        {
+          "slug": "poulet-farci-fonio",
+          "wo": "",
+          "fr": "Poulet farci au fonio",
+          "aliases": [
+            "Stuffed chicken with fonio"
+          ],
+          "kana": "プレ・ファルシ・オ・フォニオ",
+          "desc": "詰め物をした鶏にフォニオを添える料理",
+          "title_ja": "プレ・ファルシ・オ・フォニオ（詰め物をした鶏にフォニオを添える料理）"
+        },
+        {
+          "slug": "fataya-huitres",
+          "wo": "",
+          "fr": "Fataya aux huîtres",
+          "aliases": [
+            "Pastelles aux huîtres",
+            "Oyster fataya"
+          ],
+          "kana": "ファタヤ・オ・ユイトル",
+          "desc": "牡蠣を詰めた雑穀入りの揚げパイ",
+          "title_ja": "ファタヤ・オ・ユイトル（牡蠣を詰めた雑穀入りの揚げパイ）"
+        },
+        {
+          "slug": "mbaxal-jen",
+          "wo": "Mbaxal jën",
+          "fr": "Mbakhal poisson",
+          "aliases": [
+            "Mbaxal jen",
+            "Mbakhal dieune",
+            "Mbaxal diw tiir",
+            "Mbakhal au poisson"
+          ],
+          "kana": "ンバハル・ジェン",
+          "desc": "落花生を使わない魚と干し魚の米料理",
+          "title_ja": "ンバハル・ジェン（落花生を使わない魚と干し魚の米料理）"
         }
       ]
     }

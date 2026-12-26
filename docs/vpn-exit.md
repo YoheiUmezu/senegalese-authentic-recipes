@@ -31,3 +31,14 @@ SN の出口が、位置情報データベース間の国判定の食い違い�
 ## 使わなかった/使えなかった場合の記録
 
 実収集でゲートが中止したときは、どの出口（サーバー名）で、どのサービスがどの国を返したか（IP は書かない）をここに追記する。
+
+### 第2段階の実収集（一回限り。SBG の Docker + gluetun）
+
+- **SN の出口（sn4.nordvpn.com）はゲートが中止した。** ipinfo.io は GB、ipwho.is と ip-api は SN を返し、サービス間で食い違った。
+- 近隣の出口（ガンビア・モーリタニア・モロッコ・カーボベルデ・ガーナ・ケニア）も、いずれも ipinfo だけが食い違って割れた。
+- ナイジェリア（ng13 / ng14）は 3 サービスすべてが一致したため、**ナイジェリア NG（ng14.nordvpn.com）** を使った。
+- **ゲートは緩めていない。** 確認したのは「出口の国が NG」「出口 IP ≠ ホストの公開 IP」。実行時に応答したのは ipinfo.io（NG）のみで、ipwho.is は解釈不能、ipapi.co は HTTP 429 だった。
+- 収集後に gluetun を停止し、出口が JP に戻ったことを確認した。コンテナ・イメージ・一時鍵ファイルは削除した。
+- 結果（103 URL）: 取得 58 ／ ホストの遮断でスキップ 39（dumplingsandmore.fr 20、en.wikipedia 11、fr.wikipedia 9。403/CAPTCHA。回避していない）／ 壁でスキップ 2（Wikipedia のチェブジェン、CAPTCHA）／ 手動読み 3（PDF）／ エラー 1。
+- 取得できたホスト: afrifoodnetwork.com 15、www.au-senegal.com 15、www.visitezlesenegal.com 14、seggfaye.com 7、www.whats4eats.com 4、ich.unesco.org 2、www.heritage.sn 1。
+- PDF 3 冊（FAO ×2、CNCR ×1）は、通常の接続で各 1 回だけ取得して読んだ（VPN なし）。

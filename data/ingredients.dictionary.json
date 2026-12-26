@@ -12,7 +12,11 @@
       "long grain rice",
       "riz long",
       "riz parfumé",
-      "ライス"
+      "ライス",
+      "riz",
+      "riz blanc",
+      "riz local",
+      "white rice"
     ]
   },
   "broken-rice": {
@@ -29,7 +33,8 @@
       "riz cassé",
       "rice brisé",
       "リブリゼ",
-      "リ・ブリゼ"
+      "リ・ブリゼ",
+      "riz local brisé"
     ]
   },
   "millet": {
@@ -484,7 +489,10 @@
       "piments",
       "piment antillais",
       "piment fort",
-      "kani"
+      "kani",
+      "piment sec",
+      "piment frais",
+      "dried chili"
     ]
   },
   "parsley": {
@@ -589,7 +597,8 @@
       "baobab leaf",
       "lalo",
       "feuilles de baobab",
-      "poudre de feuilles de baobab"
+      "poudre de feuilles de baobab",
+      "lalo gouye"
     ]
   },
   "tea": {
@@ -1147,7 +1156,11 @@
       "dawadawa",
       "african locust bean",
       "fermented locust bean",
-      "parkia biglobosa"
+      "parkia biglobosa",
+      "nététou dom",
+      "nététou barre",
+      "nététou en poudre",
+      "iru"
     ]
   },
   "guedj": {
@@ -1168,7 +1181,14 @@
       "poisson séché salé",
       "fermented dried fish",
       "dried fermented fish",
-      "dried salted fish"
+      "dried salted fish",
+      "poisson sec",
+      "poisson séché",
+      "poisson séché fermenté",
+      "guedj beurre",
+      "guedj sole",
+      "dried fish",
+      "干し魚"
     ]
   },
   "kethiakh": {
@@ -1397,6 +1417,341 @@
       "offal",
       "intestins",
       "abats"
+    ]
+  },
+  "toufa": {
+    "label_ja": "トゥファ（マングローブの巻貝）",
+    "label_fr": "toufa",
+    "label_wo": "",
+    "category": "seafood",
+    "aliases": [
+      "トゥファ",
+      "トゥーファ",
+      "touffa",
+      "toufa",
+      "toufas",
+      "melongena"
+    ]
+  },
+  "yokhoss": {
+    "label_ja": "ヨコス（牡蠣）",
+    "label_fr": "huître (yokhoss)",
+    "label_wo": "",
+    "category": "seafood",
+    "aliases": [
+      "牡蠣",
+      "かき",
+      "カキ",
+      "ヨコス",
+      "yokhos",
+      "yokhoss",
+      "huître",
+      "huîtres",
+      "oyster",
+      "oysters"
+    ]
+  },
+  "paagn": {
+    "label_ja": "パーニュ（干した貝）",
+    "label_fr": "pagne (paagn)",
+    "label_wo": "",
+    "category": "seafood",
+    "aliases": [
+      "パーニュ",
+      "パーニ",
+      "pagne",
+      "paagn",
+      "pagn",
+      "paagne"
+    ]
+  },
+  "crab": {
+    "label_ja": "カニ",
+    "label_fr": "crabe",
+    "label_wo": "",
+    "category": "seafood",
+    "aliases": [
+      "かに",
+      "蟹",
+      "crabs",
+      "crabes",
+      "crab"
+    ]
+  },
+  "moringa-leaf": {
+    "label_ja": "モリンガの葉",
+    "label_fr": "feuilles de moringa",
+    "label_wo": "",
+    "category": "herb",
+    "aliases": [
+      "モリンガ",
+      "ンブーム",
+      "moringa",
+      "moringa leaves",
+      "feuilles de mboum",
+      "nebedaye",
+      "névadaye",
+      "sap sap"
+    ]
+  },
+  "peanut-powder": {
+    "label_ja": "ピーナッツ粉（生の落花生を挽いたもの）",
+    "label_fr": "poudre d'arachide",
+    "label_wo": "",
+    "category": "legume",
+    "aliases": [
+      "落花生粉",
+      "ピーナッツパウダー",
+      "ノフレ",
+      "farine d'arachide",
+      "farine d'arachides crue",
+      "guerte noflay",
+      "noflaye",
+      "peanut flour",
+      "ground peanuts"
+    ]
+  },
+  "black-eyed-pea-flour": {
+    "label_ja": "ササゲ粉",
+    "label_fr": "farine de niébé",
+    "label_wo": "",
+    "category": "legume",
+    "aliases": [
+      "ささげ粉",
+      "ニエベ粉",
+      "farine de niébé fermenté",
+      "farine de niébé torréfiée",
+      "black-eyed pea flour",
+      "cowpea flour"
+    ]
+  },
+  "hibiscus-leaf": {
+    "label_ja": "ビサップの葉（ギニアソレル）",
+    "label_fr": "feuilles de bissap (oseille de Guinée)",
+    "label_wo": "",
+    "category": "herb",
+    "aliases": [
+      "ビサップの葉",
+      "ローゼルの葉",
+      "ギニアソレル",
+      "feuilles d'oseille",
+      "bissap vert",
+      "feuilles de bissap",
+      "sorrel leaves"
+    ]
+  },
+  "madd": {
+    "label_ja": "マッド（サバ・セネガレンシスの果実）",
+    "label_fr": "madd",
+    "label_wo": "",
+    "category": "fruit-nut",
+    "aliases": [
+      "マッド",
+      "mad",
+      "madd",
+      "saba senegalensis",
+      "liane saba",
+      "fruits de madd"
+    ]
+  },
+  "bounkay-liana": {
+    "label_ja": "バンカイ用のつる（リアナ）",
+    "label_fr": "liane (pour le bounkay)",
+    "label_wo": "",
+    "category": "herb",
+    "aliases": [
+      "つる草",
+      "リアナ",
+      "liane",
+      "liane du bounkay"
+    ]
+  },
+  "banana": {
+    "label_ja": "バナナ",
+    "label_fr": "banane",
+    "label_wo": "banana",
+    "category": "fruit-nut",
+    "aliases": [
+      "ばなな",
+      "熟したバナナ",
+      "bananas",
+      "bananes",
+      "banane mûre",
+      "ripe banana"
+    ]
+  },
+  "leavening": {
+    "label_ja": "膨らし粉（イースト・ベーキングパウダー）",
+    "label_fr": "levure",
+    "label_wo": "",
+    "category": "condiment",
+    "aliases": [
+      "イースト",
+      "ドライイースト",
+      "ベーキングパウダー",
+      "膨らし粉",
+      "levure",
+      "levure chimique",
+      "baking powder",
+      "yeast",
+      "dry yeast"
+    ]
+  },
+  "cinnamon": {
+    "label_ja": "シナモン",
+    "label_fr": "cannelle",
+    "label_wo": "",
+    "category": "spice",
+    "aliases": [
+      "桂皮",
+      "シナモンパウダー",
+      "cannelle",
+      "ground cinnamon"
+    ]
+  },
+  "millet-grits": {
+    "label_ja": "ミレットの挽き割り（サンカル）",
+    "label_fr": "brisures de mil (sankhal)",
+    "label_wo": "sankhal",
+    "category": "grain",
+    "aliases": [
+      "サンカル",
+      "サンカール",
+      "sankhal",
+      "sankal",
+      "brisure de mil",
+      "brisures de mil",
+      "mil concassé",
+      "millet grits"
+    ]
+  },
+  "corn-grits": {
+    "label_ja": "トウモロコシの挽き割り",
+    "label_fr": "brisures de maïs",
+    "label_wo": "",
+    "category": "grain",
+    "aliases": [
+      "コーングリッツ",
+      "とうもろこしの挽き割り",
+      "brisures de maïs",
+      "maïs concassé",
+      "corn grits",
+      "corn semolina"
+    ]
+  },
+  "araw": {
+    "label_ja": "アラウ（ミレット粉を手で粒にしたもの）",
+    "label_fr": "araw (granulés de mil)",
+    "label_wo": "araw",
+    "category": "grain",
+    "aliases": [
+      "アラウ",
+      "arraw",
+      "araw",
+      "granulés de mil",
+      "granulés de mil ou maïs",
+      "millet granules"
+    ]
+  },
+  "thiakry-granules": {
+    "label_ja": "ティアクリ用のミレット粒（中粒のクスクス）",
+    "label_fr": "couscous de mil (thiakry)",
+    "label_wo": "",
+    "category": "grain",
+    "aliases": [
+      "ティアクリ用ミレット",
+      "thiakry",
+      "thiacry",
+      "granulés de thiacry",
+      "millet semolina",
+      "millet couscous medium"
+    ]
+  },
+  "okra-powder": {
+    "label_ja": "オクラ粉（乾燥オクラの粉）",
+    "label_fr": "poudre de gombo",
+    "label_wo": "",
+    "category": "vegetable",
+    "aliases": [
+      "乾燥オクラ粉",
+      "poudre de gombo",
+      "okra powder",
+      "dried okra powder"
+    ]
+  },
+  "lemongrass": {
+    "label_ja": "レモングラス",
+    "label_fr": "citronnelle",
+    "label_wo": "",
+    "category": "herb",
+    "aliases": [
+      "れもんぐらす",
+      "citronnelle",
+      "lemon grass"
+    ]
+  },
+  "gounegoune": {
+    "label_ja": "グヌグヌ（茶に香りを添える葉）",
+    "label_fr": "gounegoune",
+    "label_wo": "",
+    "category": "herb",
+    "aliases": [
+      "グヌグヌ",
+      "gounegoune",
+      "gounegoune leaves"
+    ]
+  },
+  "lettuce": {
+    "label_ja": "レタス",
+    "label_fr": "laitue",
+    "label_wo": "",
+    "category": "vegetable",
+    "aliases": [
+      "サラダ菜",
+      "レタス類",
+      "laitue",
+      "salade verte",
+      "lettuce",
+      "salad leaves"
+    ]
+  },
+  "cucumber": {
+    "label_ja": "キュウリ",
+    "label_fr": "concombre",
+    "label_wo": "",
+    "category": "vegetable",
+    "aliases": [
+      "きゅうり",
+      "胡瓜",
+      "concombre",
+      "cucumber"
+    ]
+  },
+  "chickpea": {
+    "label_ja": "ヒヨコ豆",
+    "label_fr": "pois chiche",
+    "label_wo": "",
+    "category": "legume",
+    "aliases": [
+      "ひよこ豆",
+      "ガルバンゾー",
+      "pois chiche",
+      "pois chiches",
+      "chickpeas"
+    ]
+  },
+  "white-bean": {
+    "label_ja": "白いんげん豆",
+    "label_fr": "haricot blanc",
+    "label_wo": "",
+    "category": "legume",
+    "aliases": [
+      "白インゲン",
+      "白豆",
+      "haricots blancs",
+      "haricot blanc",
+      "white beans",
+      "cooked white beans"
     ]
   }
 }
