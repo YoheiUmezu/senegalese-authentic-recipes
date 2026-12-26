@@ -1,0 +1,295 @@
+# レバノン料理辞典 収集シード（第2段階で VPN(LB) 経由に収集する対象。本文はここに保存しない）
+# ヒント形式: # region=<key> area=<key|-> cat=<key> slug=<slug> dish=<料理名>   （コレクタ自身は読み飛ばす）
+# region/area は「由来が出典に明記されている料理」だけ。確認できなければ national（地域を捏造しない）。第2段階で収集した本文と照合して確定する。
+# 同じページが複数の料理を扱う場合（Wikipedia の Kibbeh / Manakish / Kashk）は料理ごとに1行ずつ列挙し、コレクタは同一URLを1回だけ取得する。
+# 各URLは第1段階で通常のHTTP HEAD/GETにより存在（200）を確認済み（本文は保存していない）。
+
+#! source=Wikipedia tier=reference
+
+# region=national area=- cat=meze slug=hummus dish=フムス
+https://en.wikipedia.org/wiki/Hummus
+
+# region=national area=- cat=meze slug=baba-ghanoush dish=ババガヌーシュ
+https://en.wikipedia.org/wiki/Baba_ghanoush
+
+# region=national area=- cat=meze slug=moutabal dish=ムタッバル
+https://en.wikipedia.org/wiki/Mutabbal
+
+# region=national area=- cat=meze slug=falafel dish=ファラフェル
+https://en.wikipedia.org/wiki/Falafel
+
+# region=national area=- cat=meze slug=batata-harra dish=バタタ・ハッラ
+https://en.wikipedia.org/wiki/Batata_harra
+
+# region=national area=- cat=meze slug=fattet-hummus dish=ファッテ・フムス
+https://en.wikipedia.org/wiki/Fatteh
+
+# region=national area=- cat=meze slug=foul-medames dish=フール・ムダンマス
+https://en.wikipedia.org/wiki/Ful_medames
+
+# region=national area=- cat=salad slug=tabbouleh dish=タブーレ
+https://en.wikipedia.org/wiki/Tabbouleh
+
+# region=national area=- cat=salad slug=fattoush dish=ファトゥーシュ
+https://en.wikipedia.org/wiki/Fattoush
+
+# region=national area=- cat=salad slug=salatet-raheb dish=サラタ・ラヒブ
+https://ar.wikipedia.org/wiki/%D8%B3%D9%84%D8%B7%D8%A9_%D8%A7%D9%84%D8%B1%D8%A7%D9%87%D8%A8
+
+# region=national area=- cat=kibbeh-meat slug=kibbeh-nayyeh dish=生キッベ
+https://en.wikipedia.org/wiki/Kibbeh_nayyeh
+
+# region=national area=- cat=kibbeh-meat slug=kibbeh-maqliyeh dish=揚げキッベ
+https://en.wikipedia.org/wiki/Kibbeh
+
+# region=national area=- cat=kibbeh-meat slug=kibbeh-bil-sanieh dish=天板焼きキッベ
+https://en.wikipedia.org/wiki/Kibbeh
+
+# region=national area=- cat=kibbeh-meat slug=kibbeh-labanieh dish=ヨーグルト煮キッベ
+https://ar.wikipedia.org/wiki/%D9%83%D8%A8%D8%A9_%D9%84%D8%A8%D9%86%D9%8A%D8%A9
+
+# region=national area=- cat=kibbeh-meat slug=kafta dish=カフタ
+https://en.wikipedia.org/wiki/Kofta
+
+# region=national area=- cat=kibbeh-meat slug=shish-taouk dish=シーシュ・タウーク
+https://en.wikipedia.org/wiki/Shish_taouk
+
+# region=national area=- cat=kibbeh-meat slug=shawarma dish=シャワルマ
+https://en.wikipedia.org/wiki/Shawarma
+
+# region=national area=- cat=kibbeh-meat slug=makanek dish=マカーネク
+https://en.wikipedia.org/wiki/Makanek
+
+# region=national area=- cat=stew slug=mloukhieh dish=ムルヒーヤ
+https://en.wikipedia.org/wiki/Mulukhiyah
+
+# region=national area=- cat=stew slug=mloukhieh dish=ムルヒーヤ
+https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%88%D8%AE%D9%8A%D8%A9
+
+# region=national area=- cat=rice-bulgur slug=mujaddara dish=ムジャッダラ
+https://en.wikipedia.org/wiki/Mujaddara
+
+# region=national area=- cat=rice-bulgur slug=sayyadiyeh dish=サイヤーディーヤ
+https://en.wikipedia.org/wiki/Sayadieh
+
+# region=national area=- cat=flatbread slug=manakish-zaatar dish=マナキーシュ・ザアタル
+https://en.wikipedia.org/wiki/Manakish
+
+# region=national area=- cat=flatbread slug=manakish-jibneh dish=マナキーシュ・ジブネ
+https://en.wikipedia.org/wiki/Manakish
+
+# region=bekaa area=baalbek cat=flatbread slug=sfiha-baalbakiyeh dish=スフィーハ・バアルバキーヤ
+https://en.wikipedia.org/wiki/Sfiha
+
+# region=national area=- cat=flatbread slug=fatayer-sabanekh dish=ファタイヤ・ホウレンソウ
+https://en.wikipedia.org/wiki/Fatayer
+
+# region=national area=- cat=flatbread slug=kaak-asrouni dish=カアク・アスルーニ
+https://en.wikipedia.org/wiki/Ka%27ak
+
+# region=national area=- cat=flatbread slug=markouk dish=マルクーク
+https://en.wikipedia.org/wiki/Markook
+
+# region=national area=- cat=soup slug=shorbet-adas dish=レンズ豆スープ
+https://en.wikipedia.org/wiki/Lentil_soup
+
+# region=national area=- cat=soup slug=shorbet-kishk dish=キシュクのスープ
+https://en.wikipedia.org/wiki/Kashk
+
+# region=national area=- cat=sweets slug=baklava dish=バクラヴァ
+https://en.wikipedia.org/wiki/Baklava
+
+# region=national area=- cat=sweets slug=knafeh dish=クナーフェ
+https://en.wikipedia.org/wiki/Knafeh
+
+# region=national area=- cat=sweets slug=maamoul dish=マアムール
+https://en.wikipedia.org/wiki/Ma%27amoul
+
+# region=national area=- cat=sweets slug=sfouf dish=スフーフ
+https://en.wikipedia.org/wiki/Sfouf
+
+# region=north area=tripoli cat=sweets slug=halawet-el-jibn dish=ハラーウェト・エル・ジブン
+https://en.wikipedia.org/wiki/Halawet_el_Jibn
+
+# region=national area=- cat=sweets slug=znoud-el-sitt dish=ズヌード・エル・シット
+https://ar.wikipedia.org/wiki/%D8%B2%D9%86%D9%88%D8%AF_%D8%A7%D9%84%D8%B3%D8%AA
+
+# region=national area=- cat=sweets slug=mhalabieh dish=ムハラビーヤ
+https://en.wikipedia.org/wiki/Muhallebi
+
+# region=national area=- cat=sweets slug=meghli dish=メグリ
+https://en.wikipedia.org/wiki/Meghli
+
+# region=national area=- cat=preserve slug=labneh dish=ラブネ
+https://en.wikipedia.org/wiki/Labneh
+
+# region=national area=- cat=preserve slug=makdous dish=マクドゥース
+https://en.wikipedia.org/wiki/Makdous
+
+# region=national area=- cat=preserve slug=kishk dish=キシュク
+https://en.wikipedia.org/wiki/Kashk
+
+# region=national area=- cat=preserve slug=shankleesh dish=シャンクリーシュ
+https://en.wikipedia.org/wiki/Shanklish
+
+# region=national area=- cat=preserve slug=toum dish=トゥーム
+https://en.wikipedia.org/wiki/Toum
+
+# region=national area=- cat=stew slug=sheikh-el-mahshi dish=シェイク・エル・マハシー
+https://en.wikipedia.org/wiki/Sheikh_al-mahshi
+
+# region=national area=- cat=stew slug=shakriyeh dish=シャーキリーヤ
+https://en.wikipedia.org/wiki/Shakriyeh
+
+# region=national area=- cat=sweets slug=layali-lubnan dish=ラヤーリー・ルブナーン
+https://en.wikipedia.org/wiki/Layali_lubnan
+
+#! source=Wikibooks Cookbook tier=reference
+
+# region=national area=- cat=meze slug=hummus dish=フムス
+https://en.wikibooks.org/wiki/Cookbook:Hummus_I
+
+# region=national area=- cat=meze slug=moutabal dish=ムタッバル
+https://en.wikibooks.org/wiki/Cookbook:Moutabbal
+
+# region=national area=- cat=salad slug=tabbouleh dish=タブーレ
+https://en.wikibooks.org/wiki/Cookbook:Tabbouleh
+
+# region=national area=- cat=salad slug=fattoush dish=ファトゥーシュ
+https://en.wikibooks.org/wiki/Cookbook:Fattoush
+
+# region=national area=- cat=rice-bulgur slug=mujaddara dish=ムジャッダラ
+https://en.wikibooks.org/wiki/Cookbook:Mejadra
+
+# region=national area=- cat=rice-bulgur slug=mdardara dish=ムダルダラ
+https://en.wikibooks.org/wiki/Cookbook:Lentils_and_Rice_(Mjeddrah)
+
+# region=national area=- cat=rice-bulgur slug=sayyadiyeh dish=サイヤーディーヤ
+https://en.wikibooks.org/wiki/Cookbook:Rice_in_Fish_Broth_(Sayyadieh)
+
+# region=national area=- cat=sweets slug=maamoul dish=マアムール
+https://en.wikibooks.org/wiki/Cookbook:Ma%27amoul
+
+# region=national area=- cat=sweets slug=mhalabieh dish=ムハラビーヤ
+https://en.wikibooks.org/wiki/Cookbook:Muhallebi
+
+# region=national area=- cat=preserve slug=toum dish=トゥーム
+https://en.wikibooks.org/wiki/Cookbook:Toum_(Lebanese_Garlic_Sauce)
+
+#! source=Mama's Lebanese Kitchen tier=blog
+
+# region=national area=- cat=meze slug=baba-ghanoush dish=ババガヌーシュ
+https://mamaslebanesekitchen.com/dips/baba-ghanouj-recipe/
+
+# region=national area=- cat=meze slug=warak-enab dish=ぶどうの葉の包み
+https://mamaslebanesekitchen.com/vegetarian/grape-leaves-recipe/
+
+# region=national area=- cat=meze slug=falafel dish=ファラフェル
+https://mamaslebanesekitchen.com/mezza/falafel-from-scratch/
+
+# region=national area=- cat=meze slug=hindbeh dish=ヒンドベ
+https://mamaslebanesekitchen.com/mezza/sauteed-dandelion-recipe-sleek-mkalla/
+
+# region=national area=- cat=salad slug=tabbouleh dish=タブーレ
+https://mamaslebanesekitchen.com/salads/authentic-lebanese-tabbouleh-recipe/
+
+# region=national area=- cat=salad slug=fattoush dish=ファトゥーシュ
+https://mamaslebanesekitchen.com/salads/fattoush-salad-recipe/
+
+# region=national area=- cat=salad slug=khiyar-bi-laban dish=ヨーグルトときゅうり
+https://mamaslebanesekitchen.com/dips/refreshing-cucumber-yogurt-dip-recipe-khiyar-bi-laban/
+
+# region=national area=- cat=kibbeh-meat slug=kibbeh-nayyeh dish=生キッベ
+https://mamaslebanesekitchen.com/meats/lebanese-raw-kibbe-recipe-kibbeh-nayyeh/
+
+# region=national area=- cat=kibbeh-meat slug=kafta dish=カフタ
+https://mamaslebanesekitchen.com/meats/grilled-kafta-kabob-recipe-kafta-mishwiyyeh/
+
+# region=national area=- cat=kibbeh-meat slug=shish-taouk dish=シーシュ・タウーク
+https://mamaslebanesekitchen.com/poultry/shish-tawook-chicken-kabob-recipe/
+
+# region=national area=- cat=kibbeh-meat slug=shawarma dish=シャワルマ
+https://mamaslebanesekitchen.com/meats/beef-shawarma-recipe/
+
+# region=national area=- cat=kibbeh-meat slug=shawarma dish=シャワルマ
+https://mamaslebanesekitchen.com/poultry/chicken-shawarma-recipe-garlic/
+
+# region=national area=- cat=kibbeh-meat slug=farouj-mishwi dish=鶏の炭火焼き
+https://mamaslebanesekitchen.com/poultry/lebanese-grilled-chicken-recipe-djej-mishwe/
+
+# region=national area=- cat=kibbeh-meat slug=shish-barak dish=シーシュ・バラク
+https://mamaslebanesekitchen.com/stews/shish-barak-recipe-meat-dumplings-yogurt/
+
+# region=national area=- cat=stew slug=yakhnet-bamia dish=オクラの煮込み
+https://mamaslebanesekitchen.com/stews/saute-fried-okra-recipe-bemieh/
+
+# region=national area=- cat=stew slug=loubieh-bi-zait dish=ルービエ・ビ・ザイト
+https://mamaslebanesekitchen.com/stews/fasolia-beans-stew-recipe-fasolia-bi-zait/
+
+# region=national area=- cat=stew slug=malfouf-mahshi dish=キャベツの肉詰め
+https://mamaslebanesekitchen.com/meats/stuffed-cabbage-rolls-recipe-malfouf/
+
+# region=national area=- cat=rice-bulgur slug=mdardara dish=ムダルダラ
+https://mamaslebanesekitchen.com/vegetarian/lentils-rice-caramelized-onions-mudardara/
+
+# region=north area=tripoli cat=fish slug=samke-harra dish=サムケ・ハッラ
+https://mamaslebanesekitchen.com/sea-food/spicy-fish-recipe-samkeh-harra/
+
+# region=national area=- cat=fish slug=samak-bil-summaq dish=スマックの魚
+https://mamaslebanesekitchen.com/sea-food/sumac-oregano-pulled-baked-fish-recipe/
+
+# region=national area=- cat=flatbread slug=lahm-bi-ajeen dish=ラフム・ビ・アジーン
+https://mamaslebanesekitchen.com/meats/lebanese-meat-pie-recipe-sfeeha-lahm-bi-ajeen/
+
+# region=national area=- cat=soup slug=shorbet-adas dish=レンズ豆スープ
+https://mamaslebanesekitchen.com/soups/lemon-lentils-soup/
+
+# region=national area=- cat=sweets slug=maamoul dish=マアムール
+https://mamaslebanesekitchen.com/desserts/maamoul-cookies-pistachio-walnuts-recipe-mamoul-bi-joz-fustuk/
+
+# region=national area=- cat=sweets slug=riz-bi-haleeb dish=リーズ・ビ・ハリーブ
+https://mamaslebanesekitchen.com/desserts/lebanese-rice-pudding-pistachio-riz-haleeb-kheer/
+
+# region=national area=- cat=preserve slug=labneh dish=ラブネ
+https://mamaslebanesekitchen.com/dips/labneh-garlic-dip/
+
+# region=national area=- cat=preserve slug=toum dish=トゥーム
+https://mamaslebanesekitchen.com/dips/lebanese-garlic-dip/
+
+# region=national area=- cat=meze slug=muhammara dish=ムハンマラ
+https://mamaslebanesekitchen.com/dips/muhammara-recipe-roasted-red-peppers-dip/
+
+# region=national area=- cat=kibbeh-meat slug=kibbeh-mishwiyyeh dish=焼きキッベ
+https://mamaslebanesekitchen.com/meats/lebanese-grilled-kibbe-recipe-kibbeh-mishwiyyeh/
+
+# region=national area=- cat=stew slug=kibbet-rahib dish=修道士のキッベ
+https://mamaslebanesekitchen.com/vegetarian/monks-kibbeh-stew-kibbet-raaheb-recipe/
+
+# region=national area=- cat=soup slug=makhlouta dish=マフルータ
+https://mamaslebanesekitchen.com/soups/whole-grains-stew-makhlouta-recipe/
+
+# region=national area=- cat=stew slug=loubieh-bi-zait dish=ルービエ・ビ・ザイト
+https://mamaslebanesekitchen.com/vegetarian/green-beans-stew-olive-oil-loubieh-bi-zait-recipe/
+
+# region=national area=- cat=sweets slug=layali-lubnan dish=ラヤーリー・ルブナーン
+https://mamaslebanesekitchen.com/desserts/lebanese-nights-recipe-layali-lubnan-dessert/
+# 追加シード（Wikipedia / Wikibooks が CAPTCHA で取得できなかったため、Mama's Lebanese Kitchen の伝統料理ページを追加）
+https://mamaslebanesekitchen.com/mezza/hummus-recipe-from-scratch/
+https://mamaslebanesekitchen.com/vegetarian/lebanese-vegetarian-potato-kibbe-recipe/
+https://mamaslebanesekitchen.com/dips/zaatar-recipe-wild-thyme-herb-mix/
+https://mamaslebanesekitchen.com/breakfast/lebanese-mint-omelet/
+https://mamaslebanesekitchen.com/meats/lebanese-potato-beef-stew/
+https://mamaslebanesekitchen.com/vegetarian/ashta-recipe-clotted-cream-rose-water/
+https://mamaslebanesekitchen.com/vegetarian/stew-beans-bulgur-onions-mujaddara-fasoulia/
+https://mamaslebanesekitchen.com/mezza/potatoes-saute-garlic-cilantro-batata-kizbra/
+https://mamaslebanesekitchen.com/mezza/hot-garlic-potatoes-recipe-toum/
+https://mamaslebanesekitchen.com/breakfast/scrambled-eggs-garlic-leaves-bayd-ala-toum/
+https://mamaslebanesekitchen.com/meats/fasolia-riz-beef-chili-stew-rice-recipe/
+https://mamaslebanesekitchen.com/mezza/lebanese-moussaka-recipe-sauteed-eggplant-musakka3at-batinjan/
+https://mamaslebanesekitchen.com/salads/green-wild-thyme-salad-recipe-salatat-zaatar/
+https://mamaslebanesekitchen.com/vegetarian/potato-sautee-onions-tomato-paste-batata-mleayeh/
+https://mamaslebanesekitchen.com/vegetarian/lebanese-noodles-garlic-recipe-maacroon-bi-toom/
+https://mamaslebanesekitchen.com/desserts/lebanese-baklava-recipe/
+https://mamaslebanesekitchen.com/mezza/marshoosheh-sautee-cabbage-recipe/
+https://mamaslebanesekitchen.com/vegetarian/kishk-el-foukara/
+https://mamaslebanesekitchen.com/desserts/lebanese-fruit-cocktail-recipe-rose-water-ashta-cream/

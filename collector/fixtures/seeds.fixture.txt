@@ -1,0 +1,8 @@
+# Offline fixtures for `collect.mjs --dry-run` (hosts are reserved .example names; nothing is fetched).
+#! source=Fixture Encyclopedia tier=reference
+https://fixtures.example/recipe/hummus
+#! source=Fixture Recipes tier=blog
+https://fixtures.example/recipe/tabbouleh
+https://fixtures.example/recipe/mujaddara
+https://fixtures.example/recipe/hummus
+https://fixtures.example/recipe/not-found

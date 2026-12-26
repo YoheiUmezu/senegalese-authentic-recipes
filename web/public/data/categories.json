@@ -1,0 +1,29 @@
+{
+  "ingredient_categories": {
+    "bread": "粉・パン・生地",
+    "condiment": "油・調味料",
+    "dairy": "乳製品・卵",
+    "fruit-nut": "果実・ナッツ・種",
+    "grain": "米・ブルグル・穀類",
+    "herb": "香草",
+    "legume": "豆",
+    "meat": "肉",
+    "preserved": "漬物・保存食",
+    "seafood": "魚介",
+    "spice": "香辛料",
+    "sweet": "甘味・シロップ",
+    "vegetable": "野菜"
+  },
+  "recipe_categories": {
+    "fish": "魚料理",
+    "flatbread": "パン・マナキーシュ",
+    "kibbeh-meat": "キッベ・肉料理",
+    "meze": "メゼ・前菜",
+    "preserve": "乳製品・保存食・ソース",
+    "rice-bulgur": "米・ブルグル料理",
+    "salad": "サラダ",
+    "soup": "スープ",
+    "stew": "煮込み（ヤハネ）",
+    "sweets": "伝統菓子"
+  }
+}

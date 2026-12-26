@@ -1,0 +1,203 @@
+[
+  {
+    "slug": "excluded-easy-hummus",
+    "title_kana": "カンタンフムス",
+    "title_ja": "カンタンフムス（簡単フムス）",
+    "title_orig": "حمّص",
+    "title_translit": "ḥummuṣ",
+    "region": "national",
+    "region_basis": "フィルタ検査用",
+    "category": "meze",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "フィルタ検査用",
+    "text_ja": "",
+    "ingredients": [
+      {
+        "name": "ひよこ豆（乾燥）",
+        "required": true,
+        "amount_label": "200g"
+      }
+    ],
+    "steps": [
+      "潰す。"
+    ],
+    "notes_alt": []
+  },
+  {
+    "slug": "excluded-vegan-kibbeh",
+    "title_kana": "ビーガンキッベ",
+    "title_ja": "ビーガンキッベ（ビーガン版のキッベ）",
+    "title_orig": "كبة",
+    "title_translit": "kibba",
+    "region": "national",
+    "region_basis": "フィルタ検査用",
+    "category": "kibbeh-meat",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "フィルタ検査用",
+    "text_ja": "",
+    "ingredients": [
+      {
+        "name": "ブルグル（細挽き）",
+        "required": true,
+        "amount_label": "200g"
+      }
+    ],
+    "steps": [
+      "練る。"
+    ],
+    "notes_alt": []
+  },
+  {
+    "slug": "excluded-microwave-mujaddara",
+    "title_kana": "レンジムジャッダラ",
+    "title_ja": "レンジムジャッダラ（レンズ豆とブルグル）",
+    "title_orig": "مجدّرة",
+    "title_translit": "mujaddara",
+    "region": "national",
+    "region_basis": "フィルタ検査用",
+    "category": "rice-bulgur",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "フィルタ検査用",
+    "text_ja": "",
+    "ingredients": [
+      {
+        "name": "茶レンズ豆",
+        "required": true,
+        "amount_label": "1カップ"
+      }
+    ],
+    "steps": [
+      "耐熱容器に入れ、電子レンジで加熱する。"
+    ],
+    "notes_alt": []
+  },
+  {
+    "slug": "excluded-maggi-stew",
+    "title_kana": "マギーシチュー",
+    "title_ja": "マギーシチュー（マギーキューブで煮る煮込み）",
+    "title_orig": "يخنة",
+    "title_translit": "yakhna",
+    "region": "national",
+    "region_basis": "フィルタ検査用",
+    "category": "stew",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "フィルタ検査用",
+    "text_ja": "",
+    "ingredients": [
+      {
+        "name": "鶏肉",
+        "required": true,
+        "amount_label": "200g"
+      }
+    ],
+    "steps": [
+      "マギーのキューブを溶かして煮る。"
+    ],
+    "notes_alt": []
+  },
+  {
+    "slug": "excluded-canned-chickpeas",
+    "title_kana": "カンヅメフムス",
+    "title_ja": "カンヅメフムス（缶詰のひよこ豆で作るペースト）",
+    "title_orig": "حمّص",
+    "title_translit": "ḥummuṣ",
+    "region": "national",
+    "region_basis": "フィルタ検査用",
+    "category": "meze",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "フィルタ検査用",
+    "text_ja": "",
+    "ingredients": [
+      {
+        "name": "ひよこ豆",
+        "required": true,
+        "amount_label": "缶詰1個"
+      }
+    ],
+    "steps": [
+      "潰す。"
+    ],
+    "notes_alt": []
+  },
+  {
+    "slug": "excluded-fusion",
+    "title_kana": "ヨウフウファトゥーシュ",
+    "title_ja": "ヨウフウファトゥーシュ（洋風ファトゥーシュ）",
+    "title_orig": "فتّوش",
+    "title_translit": "fattūsh",
+    "region": "national",
+    "region_basis": "フィルタ検査用",
+    "category": "salad",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "フィルタ検査用",
+    "text_ja": "",
+    "ingredients": [
+      {
+        "name": "トマト",
+        "required": true,
+        "amount_label": "2個"
+      }
+    ],
+    "steps": [
+      "混ぜる。"
+    ],
+    "notes_alt": []
+  },
+  {
+    "slug": "excluded-en-source-title",
+    "title_kana": "ソースタイトルイジ",
+    "title_ja": "ソースタイトルイジ（原題に easy が付くページの料理）",
+    "title_orig": "تبّولة",
+    "title_translit": "tabbūla",
+    "region": "national",
+    "region_basis": "フィルタ検査用",
+    "category": "salad",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "フィルタ検査用",
+    "text_ja": "",
+    "ingredients": [
+      {
+        "name": "パセリ",
+        "required": true,
+        "amount_label": "1束"
+      }
+    ],
+    "steps": [
+      "刻む。"
+    ],
+    "notes_alt": [],
+    "source_title": "Easy 15-Minute Tabbouleh"
+  },
+  {
+    "slug": "excluded-ar-title",
+    "title_kana": "アラビアゴダイトル",
+    "title_ja": "アラビアゴダイトル（アラビア語の題名に「速い」が付く）",
+    "title_orig": "تبولة سريعة",
+    "title_translit": "tabbūla sarīʿa",
+    "region": "national",
+    "region_basis": "フィルタ検査用",
+    "category": "salad",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "フィルタ検査用",
+    "text_ja": "",
+    "ingredients": [
+      {
+        "name": "パセリ",
+        "required": true,
+        "amount_label": "1束"
+      }
+    ],
+    "steps": [
+      "刻む。"
+    ],
+    "notes_alt": []
+  }
+]
