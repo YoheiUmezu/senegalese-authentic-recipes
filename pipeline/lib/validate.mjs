@@ -1,15 +1,15 @@
 // Strict validation. Pure functions → arrays of { code, where, message }.
 import { leaksAlternative } from './steps.mjs';
 import { SOURCE_KINDS, sourceKindOfHost, hostOf } from '../../web/src/source-kind.js';
-import { hasJapanese, hasArabic, KATAKANA_ONLY_RE, LATIN_TRANSLIT_RE } from '../../web/src/fold.js';
+import { hasJapanese, KATAKANA_ONLY_RE, LATIN_NAME_RE } from '../../web/src/fold.js';
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-// R2 is shared with the other recipe projects (bucket italian-recipe): EVERY Lebanese key must live under lebanese/.
-export const R2_PREFIX = 'lebanese/';
-export const RECIPE_IMAGE_RE = /^lebanese\/recipes\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
-export const INGREDIENT_IMAGE_RE = /^lebanese\/ingredients\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
-export const FALLBACK_IMAGE_RE = /^lebanese\/fallbacks\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
-export const REGION_KEYS = ['beirut-coast', 'mount-lebanon', 'bekaa', 'north', 'south', 'national'];
+// R2 is shared with the other recipe projects (bucket italian-recipe): EVERY Senegalese key must live under senegalese/.
+export const R2_PREFIX = 'senegalese/';
+export const RECIPE_IMAGE_RE = /^senegalese\/recipes\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
+export const INGREDIENT_IMAGE_RE = /^senegalese\/ingredients\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
+export const FALLBACK_IMAGE_RE = /^senegalese\/fallbacks\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
+export const REGION_KEYS = ['dakar-cap-vert', 'saint-louis-nord', 'casamance-sud', 'sine-saloum-centre', 'est-interieur', 'national'];
 /** 料理名の読み: カタカナのみ（長音ー・中黒・は可）。ひらがな・漢字・ローマ字は不可。 */
 export const KANA_RE = KATAKANA_ONLY_RE;
 const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
@@ -40,14 +40,15 @@ export function validateDictionary(dictionary, categories, collisions = []) {
   for (const [canonical, e] of Object.entries(dictionary)) {
     const w = `ingredient:${canonical}`;
     if (!SLUG_RE.test(canonical)) errs.push({ code: 'BAD_CANONICAL', where: canonical, message: 'canonical must be kebab-case ascii' });
-    for (const f of ['label_ja', 'label_ar', 'translit', 'category']) if (!nonEmpty(e[f])) errs.push({ code: 'MISSING_FIELD', where: w, message: `missing ${f}` });
+    for (const f of ['label_ja', 'label_fr', 'category']) if (!nonEmpty(e[f])) errs.push({ code: 'MISSING_FIELD', where: w, message: `missing ${f}` });
     if (!Array.isArray(e.aliases)) errs.push({ code: 'MISSING_FIELD', where: w, message: 'aliases must be an array' });
     if (categories && e.category && !categories.ingredient_categories[e.category]) errs.push({ code: 'BAD_CATEGORY', where: w, message: `unknown ingredient category ${e.category}` });
-    const key = e.image_key ?? `lebanese/ingredients/${canonical}.webp`;
-    if (!INGREDIENT_IMAGE_RE.test(key)) errs.push({ code: 'BAD_IMAGE_KEY', where: w, message: `image_key must be lebanese/ingredients/<canonical>.webp (got ${key})` });
+    const key = e.image_key ?? `senegalese/ingredients/${canonical}.webp`;
+    if (!INGREDIENT_IMAGE_RE.test(key)) errs.push({ code: 'BAD_IMAGE_KEY', where: w, message: `image_key must be senegalese/ingredients/<canonical>.webp (got ${key})` });
     if (nonEmpty(e.label_ja) && !hasJapanese(e.label_ja)) errs.push({ code: 'LANG_MISMATCH', where: w, message: `label_ja must contain Japanese (got ${e.label_ja})` });
-    if (nonEmpty(e.label_ar) && !hasArabic(e.label_ar)) errs.push({ code: 'BAD_LABEL_AR', where: w, message: `label_ar must be written in Arabic script (got ${e.label_ar})` });
-    if (nonEmpty(e.translit) && !LATIN_TRANSLIT_RE.test(e.translit)) errs.push({ code: 'BAD_TRANSLIT', where: w, message: `translit must be Latin letters (diacritics allowed) (got ${e.translit})` });
+    if (nonEmpty(e.label_fr) && !LATIN_NAME_RE.test(e.label_fr)) errs.push({ code: 'BAD_LABEL_FR', where: w, message: `label_fr must be the French name in Latin letters (got ${e.label_fr})` });
+    if (typeof e.label_wo !== 'string') errs.push({ code: 'MISSING_FIELD', where: w, message: 'label_wo must be a string (the Wolof name; empty when there is none)' });
+    else if (e.label_wo && !LATIN_NAME_RE.test(e.label_wo)) errs.push({ code: 'BAD_LABEL_WO', where: w, message: `label_wo must be Latin letters (diacritics allowed) (got ${e.label_wo})` });
   }
   return errs;
 }
@@ -61,11 +62,13 @@ export function validateRecipes(recipes, dictionary, categories, regions, metas 
     const meta = metas[r.slug]?.[0] ?? {};
     if (!nonEmpty(r.slug) || !SLUG_RE.test(r.slug)) errs.push({ code: 'BAD_SLUG', where: w, message: 'slug missing or not kebab-case' });
     seen.set(r.slug, (seen.get(r.slug) ?? 0) + 1);
-    for (const f of ['title_ja', 'title_orig', 'title_translit', 'category', 'image_key']) {
+    for (const f of ['title_ja', 'title_fr', 'category', 'image_key']) {
       if (!nonEmpty(r[f])) errs.push({ code: 'MISSING_FIELD', where: w, message: `missing required field ${f}` });
     }
-    if (nonEmpty(r.title_orig) && !hasArabic(r.title_orig)) errs.push({ code: 'BAD_TITLE_ORIG', where: w, message: `title_orig must be the original Arabic-script name (got ${r.title_orig})` });
-    if (nonEmpty(r.title_translit) && !LATIN_TRANSLIT_RE.test(r.title_translit)) errs.push({ code: 'BAD_TITLE_TRANSLIT', where: w, message: `title_translit must be the Latin transliteration (got ${r.title_translit})` });
+    if (typeof r.title_wo !== 'string') errs.push({ code: 'MISSING_FIELD', where: w, message: 'title_wo must be a string (the Wolof name; empty when the dish has no Wolof name)' });
+    else if (r.title_wo && !LATIN_NAME_RE.test(r.title_wo)) errs.push({ code: 'BAD_TITLE_WO', where: w, message: `title_wo must be the Wolof name in Latin letters (got ${r.title_wo})` });
+    if (nonEmpty(r.title_fr) && !LATIN_NAME_RE.test(r.title_fr)) errs.push({ code: 'BAD_TITLE_FR', where: w, message: `title_fr must be the French name in Latin letters (got ${r.title_fr})` });
+    if (!Array.isArray(r.title_aliases) || r.title_aliases.some((a) => !nonEmpty(a))) errs.push({ code: 'MISSING_FIELD', where: w, message: 'title_aliases must be an array of non-empty strings (English / spelling variants; may be empty)' });
     // --- 料理名: title_kana = カタカナの読み、title_ja = 「title_kana（日本語の説明）」 ---
     if (!nonEmpty(r.title_kana)) errs.push({ code: 'MISSING_TITLE_KANA', where: w, message: 'title_kana (カタカナ読み) is required' });
     else {
@@ -100,8 +103,8 @@ export function validateRecipes(recipes, dictionary, categories, regions, metas 
     if (nonEmpty(r.category) && categories && !categories.recipe_categories[r.category]) errs.push({ code: 'BAD_CATEGORY', where: w, message: `unknown recipe category ${r.category}` });
     if (!Number.isInteger(r.authenticity_score) || r.authenticity_score < 1 || r.authenticity_score > 5) errs.push({ code: 'BAD_SCORE', where: w, message: `authenticity_score must be integer 1-5 (got ${JSON.stringify(r.authenticity_score)})` });
     if (nonEmpty(r.image_key)) {
-      if (!RECIPE_IMAGE_RE.test(r.image_key)) errs.push({ code: 'BAD_IMAGE_KEY', where: w, message: `image_key must be lebanese/recipes/<slug>.webp (got ${r.image_key})` });
-      else if (nonEmpty(r.slug) && r.image_key !== `lebanese/recipes/${r.slug}.webp`) errs.push({ code: 'BAD_IMAGE_KEY', where: w, message: `image_key must equal lebanese/recipes/${r.slug}.webp (got ${r.image_key})` });
+      if (!RECIPE_IMAGE_RE.test(r.image_key)) errs.push({ code: 'BAD_IMAGE_KEY', where: w, message: `image_key must be senegalese/recipes/<slug>.webp (got ${r.image_key})` });
+      else if (nonEmpty(r.slug) && r.image_key !== `senegalese/recipes/${r.slug}.webp`) errs.push({ code: 'BAD_IMAGE_KEY', where: w, message: `image_key must equal senegalese/recipes/${r.slug}.webp (got ${r.image_key})` });
     }
     if (typeof r.image_credit !== 'string') errs.push({ code: 'MISSING_FIELD', where: w, message: 'image_credit must be a string (empty when no photo is used)' });
     else if (r.image_credit && !/https?:\/\//.test(r.image_credit)) errs.push({ code: 'BAD_IMAGE_CREDIT', where: w, message: 'image_credit must name author, licence and the source URL (https://…)' });
@@ -139,12 +142,12 @@ export function validateDb(db) {
   for (const r of q(`SELECT slug, COUNT(*) n FROM recipes GROUP BY slug HAVING n > 1`)) errs.push({ code: 'DUPLICATE_SLUG', where: `recipe:${r.slug}`, message: 'duplicate slug in db' });
   for (const r of q(`SELECT ri.recipe_slug s, ri.canonical c FROM recipe_ingredients ri LEFT JOIN ingredients i ON i.canonical = ri.canonical WHERE i.canonical IS NULL`)) errs.push({ code: 'UNREGISTERED_CANONICAL', where: `recipe:${r.s}`, message: `canonical "${r.c}" not in ingredients table` });
   for (const r of q(`SELECT ri.recipe_slug s FROM recipe_ingredients ri LEFT JOIN recipes r ON r.slug = ri.recipe_slug WHERE r.slug IS NULL`)) errs.push({ code: 'ORPHAN_ROW', where: `recipe:${r.s}`, message: 'recipe_ingredients row without recipe' });
-  for (const r of q(`SELECT slug FROM recipes WHERE slug='' OR title_ja='' OR title_kana='' OR title_orig='' OR title_translit='' OR region='' OR region_basis='' OR image_key='' OR steps_json='[]'`)) errs.push({ code: 'MISSING_FIELD', where: `recipe:${r.slug}`, message: 'empty required column' });
+  for (const r of q(`SELECT slug FROM recipes WHERE slug='' OR title_ja='' OR title_kana='' OR title_fr='' OR region='' OR region_basis='' OR image_key='' OR steps_json='[]'`)) errs.push({ code: 'MISSING_FIELD', where: `recipe:${r.slug}`, message: 'empty required column' });
   for (const r of q(`SELECT slug FROM recipes WHERE region <> 'national' AND (area IS NULL OR area = '')`)) errs.push({ code: 'MISSING_AREA', where: `recipe:${r.slug}`, message: 'non-national recipe without area' });
   for (const r of q(`SELECT slug FROM recipes WHERE region = 'national' AND area IS NOT NULL`)) errs.push({ code: 'REGION_MISMATCH', where: `recipe:${r.slug}`, message: 'national recipe with area' });
   for (const r of q(`SELECT slug FROM recipes WHERE data_status='collected' AND (source_url IS NULL OR source_url='')`)) errs.push({ code: 'MISSING_SOURCE_URL', where: `recipe:${r.slug}`, message: 'collected recipe without source_url' });
-  for (const r of q(`SELECT slug FROM recipes WHERE image_key NOT LIKE 'lebanese/recipes/%' AND image_key NOT LIKE 'lebanese/fallbacks/%'`)) errs.push({ code: 'BAD_IMAGE_KEY', where: `recipe:${r.slug}`, message: 'image_key outside lebanese/' });
-  for (const r of q(`SELECT canonical FROM ingredients WHERE image_key NOT LIKE 'lebanese/ingredients/%'`)) errs.push({ code: 'BAD_IMAGE_KEY', where: `ingredient:${r.canonical}`, message: 'image_key outside lebanese/' });
+  for (const r of q(`SELECT slug FROM recipes WHERE image_key NOT LIKE 'senegalese/recipes/%' AND image_key NOT LIKE 'senegalese/fallbacks/%'`)) errs.push({ code: 'BAD_IMAGE_KEY', where: `recipe:${r.slug}`, message: 'image_key outside senegalese/' });
+  for (const r of q(`SELECT canonical FROM ingredients WHERE image_key NOT LIKE 'senegalese/ingredients/%'`)) errs.push({ code: 'BAD_IMAGE_KEY', where: `ingredient:${r.canonical}`, message: 'image_key outside senegalese/' });
   for (const r of q(`SELECT slug, authenticity_score s FROM recipes WHERE typeof(authenticity_score) != 'integer' OR authenticity_score NOT BETWEEN 1 AND 5`)) errs.push({ code: 'BAD_SCORE', where: `recipe:${r.slug}`, message: `score ${r.s}` });
   for (const r of q(`SELECT slug FROM recipes r WHERE NOT EXISTS (SELECT 1 FROM recipe_ingredients ri WHERE ri.recipe_slug = r.slug AND ri.required = 1)`)) errs.push({ code: 'NO_REQUIRED_INGREDIENT', where: `recipe:${r.slug}`, message: 'no required ingredient rows' });
   return errs;

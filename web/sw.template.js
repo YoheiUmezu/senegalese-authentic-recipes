@@ -1,12 +1,12 @@
-/* レバノン料理辞典 service worker. Generated into dist/sw.js by web/pwa-plugin.mjs (placeholders below are replaced at build time).
+/* セネガル料理辞典 service worker. Generated into dist/sw.js by web/pwa-plugin.mjs (placeholders below are replaced at build time).
    - SHELL  : hashed JS/CSS, fonts, icons, fallback images → precached per build (cache-first). A new build = new VERSION = new cache; old ones are deleted on activate.
    - FRESH  : index.html, config.js, manifest, data/*.json → network-first (short timeout), the last good copy is the offline fallback. Pre-seeded at install.
    - IMAGES : R2 (cross-origin, <img> → opaque OK) and same-origin /media → cache-first, count-capped. Never depends on CORS (no mode:'cors'). */
 const VERSION = '__VERSION__';
-const SHELL_CACHE = `lrd-shell-${VERSION}`;
-const FRESH_CACHE = 'lrd-fresh';
-const IMG_CACHE = 'lrd-img';
-const IMG_TS_CACHE = 'lrd-img-ts';
+const SHELL_CACHE = `srd-shell-${VERSION}`;
+const FRESH_CACHE = 'srd-fresh';
+const IMG_CACHE = 'srd-img';
+const IMG_TS_CACHE = 'srd-img-ts';
 const SHELL = __SHELL__;
 const FRESH = __FRESH__;
 
@@ -32,13 +32,13 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     for (const name of await caches.keys()) {
-      if (name.startsWith('lrd-shell-') && name !== SHELL_CACHE) await caches.delete(name);
+      if (name.startsWith('srd-shell-') && name !== SHELL_CACHE) await caches.delete(name);
     }
     await self.clients.claim();
   })());
 });
 
-const isImageHost = (url) => url.href.includes('.r2.dev/lebanese/');
+const isImageHost = (url) => url.href.includes('.r2.dev/senegalese/');
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;

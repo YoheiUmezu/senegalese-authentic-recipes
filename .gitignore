@@ -25,7 +25,7 @@ docs/_work/
 # data/source (hand-written SAMPLE, used by tests) stays tracked.
 web/public/data/recipes.json
 web/public/data/ingredients.json
-web/public/media/lebanese/recipes/
+web/public/media/senegalese/recipes/
 
 # review artefacts (regenerate with `npm run screenshots`)
 screenshots/
@@ -34,3 +34,7 @@ screenshots/
 
 # local editor tooling
 .cursor/
+
+# Impeccable design-tool install (third-party skill files; the session hook settings stay local)
+.claude/skills/
+.claude/agents/

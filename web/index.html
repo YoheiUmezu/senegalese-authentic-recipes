@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#e9e3d4">
+  <meta name="theme-color" content="#efe3cc">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./icons/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" sizes="180x180">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="レバノン料理辞典">
-  <title>レバノン料理辞典 — 伝統料理・食材逆引き</title>
-  <meta name="description" content="手持ちの食材から、ベイルート・海岸部、レバノン山脈、ベカー高原、北部、南部に伝わるレバノンの伝統料理を逆引きできる個人用の辞典。">
+  <meta name="apple-mobile-web-app-title" content="セネガル料理辞典">
+  <title>セネガル料理辞典 — 伝統料理・食材逆引き</title>
+  <meta name="description" content="手持ちの食材から、ダカール、サン＝ルイ、カザマンス、シヌ・サルーム、東部に伝わるセネガルの伝統料理を逆引きできる個人用の辞典。">
   <script src="./config.js"></script>
   <script type="module" src="./src/main.js"></script>
 </head>
@@ -21,15 +21,15 @@
   <header class="masthead">
     <div class="masthead__inner">
       <div class="brand">
-        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6.6" rx="3.8" ry="1.7"/><ellipse cx="12" cy="10.8" rx="6.2" ry="1.9"/><ellipse cx="12" cy="15.2" rx="8.6" ry="2.1"/><rect x="11" y="16.6" width="2" height="4.4"/></svg></span>
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.6 21c.5-2.4.4-4.6-.9-7.2-.4-.9-.9-1.7-1.9-2.4 1.4-.3 2.3-.1 3 .5V8.6L7.4 6.3c-.5-.4-.4-1 .2-1l1.7.2L8.6 3.9c-.3-.5.2-1 .8-.7L12 4.7l2.6-1.5c.6-.3 1.1.2.8.7l-.7 1.6 1.7-.2c.6 0 .7.6.2 1l-3.4 2.3v3.4c.7-.6 1.6-.8 3-.5-1 .7-1.5 1.5-1.9 2.4-1.3 2.6-1.4 4.8-.9 7.2z"/></svg></span>
         <div>
-          <h1 class="wordmark">レバノン料理辞典</h1>
-          <p class="masthead__sub">手持ちの食材から引く、レバノン各地の伝統の味</p>
+          <h1 class="wordmark">セネガル料理辞典</h1>
+          <p class="masthead__sub">手持ちの食材から引く、セネガル各地の伝統の味</p>
         </div>
       </div>
       <p class="masthead__count" id="catalog-count" aria-live="polite"></p>
     </div>
-    <div class="arcade" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </header>
 
   <div class="layout">
@@ -41,14 +41,14 @@
         <svg class="combo__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
         <input id="ing-input" class="combo__input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"
                role="combobox" aria-expanded="false" aria-controls="ing-list" aria-autocomplete="list"
-               placeholder="例: ひよこ豆・タヒニ・レモン・tahini・طحينة">
+               placeholder="例: ササゲ・落花生・玉ねぎ・niébé・gerte">
         <ul id="ing-list" class="combo__list" role="listbox" aria-label="食材の候補" hidden></ul>
       </div>
 
       <div class="selected" aria-live="polite">
         <p class="selected__label" id="selected-label">選択中の食材 <span id="selected-count" class="num"></span></p>
         <ul id="selected-chips" class="chips" aria-labelledby="selected-label"></ul>
-        <p id="selected-empty" class="hint">カタカナ・ひらがな・アラビア文字・ローマ字（hummus / ḥummuṣ）・英語名で入力するか、下の分類から選べます。</p>
+        <p id="selected-empty" class="hint">カタカナ・ひらがな・フランス語・ウォロフ語・英語（okra / gombo / kànja）で入力するか、下の分類から選べます。</p>
         <button id="clear-all" class="linkbtn" type="button" hidden>すべて解除</button>
       </div>
 
@@ -73,8 +73,8 @@
         <details class="filters" id="filters" open>
           <summary class="filters__summary"><span>絞り込み・並び替え</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div class="toolbar__filters">
-            <label class="field field--name"><span>料理名で探す</span><input id="f-name" class="field__input" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="フムス・ふむす・حمص・hummus"></label>
-            <label class="field"><span>地区</span><select id="f-area"></select></label>
+            <label class="field field--name"><span>料理名で探す</span><input id="f-name" class="field__input" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="チェブジェン・ceebu jën・thieboudienne・yassa"></label>
+            <label class="field"><span>地区・町</span><select id="f-area"></select></label>
             <label class="field"><span>区分</span><select id="f-category"></select></label>
             <label class="field"><span>並び順</span><select id="f-sort"></select></label>
           </div>
@@ -86,7 +86,7 @@
     </main>
   </div>
 
-  <footer class="colophon"><p>伝統度は出典・地域性・工程の典型性から付けた 1〜5 の目安です。分量は目安としてご利用ください。「全国」は由来を特定の地域に絞れない料理で、地域は推測で割り当てていません。料理名はカタカナ読みの下にアラビア語の原語とラテン文字の転写を並べ、読みの根拠は docs/titles.md にあります。</p></footer>
+  <footer class="colophon"><p>伝統度は出典・地域性・工程の典型性から付けた 1〜5 の目安です。分量は目安としてご利用ください。「全国」は由来を特定の地域に絞れない料理で、地域は推測で割り当てていません。料理名はカタカナ読みの下にウォロフ語・フランス語の原語を並べ、読みの根拠は docs/titles.md にあります。</p></footer>
   <noscript><p class="status">この辞典の表示には JavaScript が必要です。</p></noscript>
 </body>
 </html>

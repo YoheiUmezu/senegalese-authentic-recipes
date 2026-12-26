@@ -20,12 +20,12 @@ export function writeIfChanged(file, content) {
 }
 
 /**
- * Recipes without a collected photo point image_key at their category fallback (lebanese/fallbacks/<category>.webp), so the app
+ * Recipes without a collected photo point image_key at their category fallback (senegalese/fallbacks/<category>.webp), so the app
  * never requests a recipes/<slug>.webp that cannot exist. Recipes with a photo keep their key (R2 keys are untouched).
  * The web onerror chain (category fallback → recipe fallback) stays as a safety net.
  */
 export function applyImageFallbacks(recipes, hasPhoto) {
-  return recipes.map((r) => (hasPhoto(r.slug) ? r : { ...r, image_key: `lebanese/fallbacks/${r.category}.webp` }));
+  return recipes.map((r) => (hasPhoto(r.slug) ? r : { ...r, image_key: `senegalese/fallbacks/${r.category}.webp` }));
 }
 
 export function exportDataset({ recipes, ingredients }, categories, regions, outDir) {

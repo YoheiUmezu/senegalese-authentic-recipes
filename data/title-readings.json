@@ -1,680 +1,945 @@
 {
-  "_comment": "料理名の読み(カタカナ)と説明の根拠表。title_ja は「カタカナ読み（日本語の説明）」、title_orig は原語のアラビア文字、title_translit はラテン文字転写。apply-titles.mjs が data/source/*.json に適用し、docs/titles.md は build-titles-doc.mjs が生成する。",
+  "_comment": "料理名の読み（カタカナ）と説明の根拠表。title_ja は「カタカナ読み（日本語の説明）」、wo はウォロフ語（不明なら空）、fr はフランス語、aliases は英語名・綴りの揺れ。apply-titles.mjs が data/source/*.json に適用し、docs/titles.md は build-titles-doc.mjs が生成する。",
   "groups": [
     {
       "id": "established",
       "basis": "established",
       "label": "日本で定着した読み",
-      "note": "日本語の料理書・レバノン料理店・報道で表記がほぼ定まっている料理名。",
+      "note": "日本語版 Wikipedia に項目があるなど、日本語での表記がほぼ定まっている料理名（チェブジェン、マフェ、ドモダ、ジョロフライス）。",
       "items": [
         {
-          "slug": "hummus",
-          "orig": "حمّص بالطحينة",
-          "translit": "ḥummuṣ bi-ṭaḥīna",
-          "kana": "フムス",
-          "desc": "ひよこ豆とタヒニのなめらかなペースト",
-          "title_ja": "フムス（ひよこ豆とタヒニのなめらかなペースト）"
+          "slug": "ceebu-jen",
+          "wo": "Ceebu jën",
+          "fr": "Thiéboudienne",
+          "aliases": [
+            "Thieboudienne",
+            "Thiebou dieune",
+            "Thiéboudiène",
+            "Riz au poisson",
+            "Ceebu jen"
+          ],
+          "kana": "チェブジェン",
+          "desc": "魚と野菜を炊き込んだセネガル風の米料理",
+          "title_ja": "チェブジェン（魚と野菜を炊き込んだセネガル風の米料理）"
         },
         {
-          "slug": "baba-ghanoush",
-          "orig": "بابا غنوج",
-          "translit": "bābā ghanūj",
-          "kana": "ババガヌーシュ",
-          "desc": "焼きなすを使った前菜のペースト",
-          "title_ja": "ババガヌーシュ（焼きなすを使った前菜のペースト）"
+          "slug": "riz-wolof",
+          "wo": "Benn cin",
+          "fr": "Riz wolof",
+          "aliases": [
+            "Benachin",
+            "Benechin",
+            "Jollof rice",
+            "Riz au gras",
+            "Been cin"
+          ],
+          "kana": "ジョロフライス",
+          "desc": "トマト味で一鍋炊きにしたウォロフ風の米料理",
+          "title_ja": "ジョロフライス（トマト味で一鍋炊きにしたウォロフ風の米料理）"
         },
         {
-          "slug": "falafel",
-          "orig": "فلافل",
-          "translit": "falāfil",
-          "kana": "ファラフェル",
-          "desc": "ひよこ豆と香草の揚げ団子",
-          "title_ja": "ファラフェル（ひよこ豆と香草の揚げ団子）"
+          "slug": "mafe",
+          "wo": "",
+          "fr": "Mafé",
+          "aliases": [
+            "Maafe",
+            "Maffe",
+            "Peanut stew",
+            "Sauce arachide",
+            "Ragoût d'arachide"
+          ],
+          "kana": "マフェ",
+          "desc": "ピーナッツのソースで肉と野菜を煮込んだシチュー",
+          "title_ja": "マフェ（ピーナッツのソースで肉と野菜を煮込んだシチュー）"
         },
         {
-          "slug": "tabbouleh",
-          "orig": "تبّولة",
-          "translit": "tabbūle",
-          "kana": "タブーレ",
-          "desc": "パセリとブルグルのレモン風味サラダ",
-          "title_ja": "タブーレ（パセリとブルグルのレモン風味サラダ）"
-        },
-        {
-          "slug": "fattoush",
-          "orig": "فتّوش",
-          "translit": "fattūsh",
-          "kana": "ファトゥーシュ",
-          "desc": "揚げパンとスマックの野菜サラダ",
-          "title_ja": "ファトゥーシュ（揚げパンとスマックの野菜サラダ）"
-        },
-        {
-          "slug": "shawarma",
-          "orig": "شاورما",
-          "translit": "shāwirmā",
-          "kana": "シャワルマ",
-          "desc": "薄切り肉を重ねて焼き、削いで巻いた料理",
-          "title_ja": "シャワルマ（薄切り肉を重ねて焼き、削いで巻いた料理）"
-        },
-        {
-          "slug": "mujaddara",
-          "orig": "مجدّرة",
-          "translit": "mujaddara",
-          "kana": "ムジャッダラ",
-          "desc": "レンズ豆とブルグルと揚げ玉ねぎの料理",
-          "title_ja": "ムジャッダラ（レンズ豆とブルグルと揚げ玉ねぎの料理）"
-        },
-        {
-          "slug": "manakish-zaatar",
-          "orig": "مناقيش زعتر",
-          "translit": "manāqīsh zaʿtar",
-          "kana": "マナキーシュ・ザータル",
-          "desc": "ザータルとオリーブ油を塗った平焼きパン",
-          "title_ja": "マナキーシュ・ザータル（ザータルとオリーブ油を塗った平焼きパン）"
-        },
-        {
-          "slug": "baklava",
-          "orig": "بقلاوة",
-          "translit": "baqlāwa",
-          "kana": "バクラヴァ",
-          "desc": "ナッツを重ねたフィロ生地のシロップ菓子",
-          "title_ja": "バクラヴァ（ナッツを重ねたフィロ生地のシロップ菓子）"
-        },
-        {
-          "slug": "knafeh",
-          "orig": "كنافة",
-          "translit": "kunāfa",
-          "kana": "クナーファ",
-          "desc": "チーズに糸状の生地をのせて焼き、シロップをかけた菓子",
-          "title_ja": "クナーファ（チーズに糸状の生地をのせて焼き、シロップをかけた菓子）"
-        },
-        {
-          "slug": "maamoul",
-          "orig": "معمول",
-          "translit": "maʿmūl",
-          "kana": "マアムール",
-          "desc": "デーツやナッツを詰めたセモリナの焼き菓子",
-          "title_ja": "マアムール（デーツやナッツを詰めたセモリナの焼き菓子）"
-        },
-        {
-          "slug": "labneh",
-          "orig": "لبنة",
-          "translit": "labna",
-          "kana": "ラブネ",
-          "desc": "にんにくとミントを混ぜた水切りヨーグルトのディップ",
-          "title_ja": "ラブネ（にんにくとミントを混ぜた水切りヨーグルトのディップ）"
+          "slug": "domoda",
+          "wo": "Domoda",
+          "fr": "Domoda",
+          "aliases": [
+            "Domodah",
+            "Peanut stew",
+            "Mafé de Gambie"
+          ],
+          "kana": "ドモダ",
+          "desc": "ピーナッツペーストで煮込んだ肉と野菜のシチュー",
+          "title_ja": "ドモダ（ピーナッツペーストで煮込んだ肉と野菜のシチュー）"
         }
       ]
     },
     {
       "id": "standard",
       "basis": "standard",
-      "label": "一般的な表記",
-      "note": "日本語の料理書やレストランで見られる表記があるが、揺れがある料理名。最も多い形を採った。",
+      "label": "標準的な綴りからの読み",
+      "note": "ウォロフ語・フランス語の標準的な綴りを、日本語のセネガル料理の書き方（チェブ〜、ヤッサ、ンダンベなど）に沿ってカタカナにしたもの。日本語の定着表記は確認できていない。",
       "items": [
         {
-          "slug": "moutabal",
-          "orig": "متبّل",
-          "translit": "mutabbal",
-          "kana": "ムタッバル",
-          "desc": "焼きなすとタヒニのなめらかなペースト",
-          "title_ja": "ムタッバル（焼きなすとタヒニのなめらかなペースト）"
+          "slug": "ceebu-yapp",
+          "wo": "Ceebu yapp",
+          "fr": "Thiéboudienne yapp",
+          "aliases": [
+            "Thiebou yapp",
+            "Thieb yapp",
+            "Ceebu yap",
+            "Riz à la viande"
+          ],
+          "kana": "チェブヤップ",
+          "desc": "肉と野菜を炊き込んだセネガル風の米料理",
+          "title_ja": "チェブヤップ（肉と野菜を炊き込んだセネガル風の米料理）"
         },
         {
-          "slug": "warak-enab",
-          "orig": "ورق عنب",
-          "translit": "waraq ʿinab",
-          "kana": "ワラク・エナブ",
-          "desc": "米とひよこ豆と香草をぶどうの葉で巻き、レモンとオリーブ油で煮た料理",
-          "title_ja": "ワラク・エナブ（米とひよこ豆と香草をぶどうの葉で巻き、レモンとオリーブ油で煮た料理）"
+          "slug": "ceebu-ginaar",
+          "wo": "Ceebu ginaar",
+          "fr": "Thiébou guinar",
+          "aliases": [
+            "Thiebou guinar",
+            "Riz rouge au poulet",
+            "Ceebu ginar"
+          ],
+          "kana": "チェブ・ギナール",
+          "desc": "鶏肉と野菜を炊き込んだ赤い米料理",
+          "title_ja": "チェブ・ギナール（鶏肉と野菜を炊き込んだ赤い米料理）"
         },
         {
-          "slug": "foul-medames",
-          "orig": "فول مدمّس",
-          "translit": "fūl mudammas",
-          "kana": "フール・ムダンマス",
-          "desc": "煮たそら豆のレモンとオリーブ油和え",
-          "title_ja": "フール・ムダンマス（煮たそら豆のレモンとオリーブ油和え）"
+          "slug": "mbaxal-saloum",
+          "wo": "Mbaxal",
+          "fr": "Mbaxal saloum",
+          "aliases": [
+            "Mbakhal",
+            "Mbakhalou saloum",
+            "Mbaxalu saloum",
+            "Mbakhal jën",
+            "Mbaxal jën"
+          ],
+          "kana": "ンバハル・サルーム",
+          "desc": "サルーム地方の干し魚と米の料理",
+          "title_ja": "ンバハル・サルーム（サルーム地方の干し魚と米の料理）"
         },
         {
-          "slug": "kibbeh-nayyeh",
-          "orig": "كبّة نيّة",
-          "translit": "kibba nayya",
-          "kana": "キッベ・ナイエ",
-          "desc": "生の羊肉とブルグルの練りもの",
-          "title_ja": "キッベ・ナイエ（生の羊肉とブルグルの練りもの）"
+          "slug": "soupou-kandja",
+          "wo": "Supu kanja",
+          "fr": "Soupou kandja",
+          "aliases": [
+            "Soupe kandia",
+            "Soupou kandia",
+            "Supukanja",
+            "Okra stew",
+            "Soupe de gombo"
+          ],
+          "kana": "スプ・カンジャ",
+          "desc": "オクラと魚介を煮込んだ赤いスープ",
+          "title_ja": "スプ・カンジャ（オクラと魚介を煮込んだ赤いスープ）"
         },
         {
-          "slug": "kafta",
-          "orig": "كفتة مشوية",
-          "translit": "kafta mashwiyye",
-          "kana": "カフタ",
-          "desc": "香辛料とパセリを混ぜた挽き肉の串焼き",
-          "title_ja": "カフタ（香辛料とパセリを混ぜた挽き肉の串焼き）"
+          "slug": "thiou",
+          "wo": "",
+          "fr": "Thiou",
+          "aliases": [
+            "Tiou",
+            "Thiou viande",
+            "Thiou yapp",
+            "Sauce thiou"
+          ],
+          "kana": "チウ",
+          "desc": "野菜と肉や魚をトマトで煮込んだ料理",
+          "title_ja": "チウ（野菜と肉や魚をトマトで煮込んだ料理）"
         },
         {
-          "slug": "shish-taouk",
-          "orig": "شيش طاووق",
-          "translit": "shīsh ṭāwūq",
-          "kana": "シーシュ・タウーク",
-          "desc": "ヨーグルトとにんにくに漬けた鶏の串焼き",
-          "title_ja": "シーシュ・タウーク（ヨーグルトとにんにくに漬けた鶏の串焼き）"
+          "slug": "yassa-poisson",
+          "wo": "Yassa jën",
+          "fr": "Poisson yassa",
+          "aliases": [
+            "Yassa poisson",
+            "Fish yassa",
+            "Yassa au poisson"
+          ],
+          "kana": "ヤッサ・ポワソン",
+          "desc": "玉ねぎとレモンで煮込んだ魚",
+          "title_ja": "ヤッサ・ポワソン（玉ねぎとレモンで煮込んだ魚）"
         },
         {
-          "slug": "mloukhieh",
-          "orig": "ملوخيّة",
-          "translit": "mulūkhiyya",
-          "kana": "ムルーヒーヤ",
-          "desc": "モロヘイヤとにんにく・コリアンダーの煮込み",
-          "title_ja": "ムルーヒーヤ（モロヘイヤとにんにく・コリアンダーの煮込み）"
+          "slug": "caldou",
+          "wo": "Kaldu",
+          "fr": "Caldou",
+          "aliases": [
+            "Kaldou",
+            "Caldou de poisson",
+            "Fish caldou"
+          ],
+          "kana": "カルドゥ",
+          "desc": "魚をレモンと玉ねぎで煮たカザマンスの料理",
+          "title_ja": "カルドゥ（魚をレモンと玉ねぎで煮たカザマンスの料理）"
         },
         {
-          "slug": "fatayer-sabanekh",
-          "orig": "فطاير سبانخ",
-          "translit": "faṭāyir sabānikh",
-          "kana": "ファタイヤ・サバーネク",
-          "desc": "ほうれん草とスマックの三角パイ",
-          "title_ja": "ファタイヤ・サバーネク（ほうれん草とスマックの三角パイ）"
+          "slug": "ketiakh",
+          "wo": "Kejax",
+          "fr": "Kéthiakh",
+          "aliases": [
+            "Ketiakh",
+            "Kethiakh",
+            "Kejax",
+            "Poisson fermenté fumé"
+          ],
+          "kana": "ケチャク",
+          "desc": "発酵させた干し魚の保存食",
+          "title_ja": "ケチャク（発酵させた干し魚の保存食）"
         },
         {
-          "slug": "mhalabieh",
-          "orig": "مهلبيّة",
-          "translit": "muhallabiyya",
-          "kana": "ムハッラビーヤ",
-          "desc": "ミルクと米粉の冷たいプリン",
-          "title_ja": "ムハッラビーヤ（ミルクと米粉の冷たいプリン）"
+          "slug": "poisson-braise",
+          "wo": "",
+          "fr": "Poisson braisé",
+          "aliases": [
+            "Grilled fish",
+            "Poisson grillé",
+            "Thiof grillé"
+          ],
+          "kana": "ポワソン・ブレゼ",
+          "desc": "炭火で焼いた魚の料理",
+          "title_ja": "ポワソン・ブレゼ（炭火で焼いた魚の料理）"
         },
         {
-          "slug": "toum",
-          "orig": "ثوم",
-          "translit": "tūm",
-          "kana": "トゥーム",
-          "desc": "にんにくと油と酸味のなめらかなソース",
-          "title_ja": "トゥーム（にんにくと油と酸味のなめらかなソース）"
+          "slug": "yassa-poulet",
+          "wo": "Yassa ginaar",
+          "fr": "Poulet yassa",
+          "aliases": [
+            "Chicken yassa",
+            "Yassa poulet",
+            "Yassa au poulet",
+            "Yassa"
+          ],
+          "kana": "ヤッサ・プレ",
+          "desc": "玉ねぎとレモンで煮込んだ鶏肉",
+          "title_ja": "ヤッサ・プレ（玉ねぎとレモンで煮込んだ鶏肉）"
         },
         {
-          "slug": "muhammara",
-          "orig": "محمّرة",
-          "translit": "muḥammara",
-          "kana": "ムハンマラ",
-          "desc": "焼き赤パプリカとくるみのペースト",
-          "title_ja": "ムハンマラ（焼き赤パプリカとくるみのペースト）"
+          "slug": "dibi",
+          "wo": "Dibi",
+          "fr": "Dibi",
+          "aliases": [
+            "Dibi agneau",
+            "Dibiterie",
+            "Grilled lamb"
+          ],
+          "kana": "ディビ",
+          "desc": "炭火で焼いた羊肉などの炙り肉",
+          "title_ja": "ディビ（炭火で焼いた羊肉などの炙り肉）"
         },
         {
-          "slug": "sheikh-el-mahshi",
-          "orig": "شيخ المحشي",
-          "translit": "shaykh al-maḥshī",
-          "kana": "シェイク・エル・マハシー",
-          "desc": "肉を詰めたなすの煮込み",
-          "title_ja": "シェイク・エル・マハシー（肉を詰めたなすの煮込み）"
+          "slug": "ndambe",
+          "wo": "Ndambe",
+          "fr": "Ndambé",
+          "aliases": [
+            "Ndambe",
+            "Haricots niébé",
+            "Black-eyed pea stew"
+          ],
+          "kana": "ンダンベ",
+          "desc": "ササゲの煮込みをパンにはさんだ朝食",
+          "title_ja": "ンダンベ（ササゲの煮込みをパンにはさんだ朝食）"
+        },
+        {
+          "slug": "dakhine",
+          "wo": "Daxin",
+          "fr": "Dakhine",
+          "aliases": [
+            "Daxin",
+            "Dakhin",
+            "Dakhine gombo"
+          ],
+          "kana": "ダキン",
+          "desc": "オクラを使う煮込み料理",
+          "title_ja": "ダキン（オクラを使う煮込み料理）"
+        },
+        {
+          "slug": "thiere",
+          "wo": "Cere",
+          "fr": "Thiéré",
+          "aliases": [
+            "Thieré",
+            "Thiere",
+            "Couscous de mil",
+            "Ceere"
+          ],
+          "kana": "チェレ",
+          "desc": "ミレットのクスクスを蒸した料理",
+          "title_ja": "チェレ（ミレットのクスクスを蒸した料理）"
+        },
+        {
+          "slug": "ngalakh",
+          "wo": "Ngalax",
+          "fr": "Ngalakh",
+          "aliases": [
+            "Ngalax",
+            "Ngalakh de Pâques"
+          ],
+          "kana": "ンガラック",
+          "desc": "ミレットとピーナッツペーストの祝祭の甘い料理",
+          "title_ja": "ンガラック（ミレットとピーナッツペーストの祝祭の甘い料理）"
+        },
+        {
+          "slug": "lakh",
+          "wo": "Laax",
+          "fr": "Lakh",
+          "aliases": [
+            "Laax",
+            "Lakh",
+            "Millet porridge"
+          ],
+          "kana": "ラック",
+          "desc": "ミレット粥に発酵乳を合わせた甘い粥",
+          "title_ja": "ラック（ミレット粥に発酵乳を合わせた甘い粥）"
+        },
+        {
+          "slug": "bassi-salte",
+          "wo": "Basi saalte",
+          "fr": "Bassi salté",
+          "aliases": [
+            "Basi salte",
+            "Thiéré bassi salté",
+            "Thiere bassi salte"
+          ],
+          "kana": "バシ・サルテ",
+          "desc": "ミレットのクスクスに具のソースをのせた料理",
+          "title_ja": "バシ・サルテ（ミレットのクスクスに具のソースをのせた料理）"
+        },
+        {
+          "slug": "thiakry",
+          "wo": "Ceekeri",
+          "fr": "Thiakry",
+          "aliases": [
+            "Chakery",
+            "Tiakry",
+            "Thiacry",
+            "Degue",
+            "Dégué"
+          ],
+          "kana": "チャクリ",
+          "desc": "ミレットのクスクスを発酵乳と甘く和えたデザート",
+          "title_ja": "チャクリ（ミレットのクスクスを発酵乳と甘く和えたデザート）"
+        },
+        {
+          "slug": "fonde",
+          "wo": "Fondé",
+          "fr": "Fondé",
+          "aliases": [
+            "Fonde",
+            "Araw",
+            "Bouillie de mil"
+          ],
+          "kana": "フォンデ",
+          "desc": "ミレットなどで作る薄い粥",
+          "title_ja": "フォンデ（ミレットなどで作る薄い粥）"
+        },
+        {
+          "slug": "accara",
+          "wo": "Accara",
+          "fr": "Accara",
+          "aliases": [
+            "Akara",
+            "Accras de niébé",
+            "Akkra",
+            "Black-eyed pea fritters"
+          ],
+          "kana": "アクラ",
+          "desc": "ササゲの生地を揚げた軽食",
+          "title_ja": "アクラ（ササゲの生地を揚げた軽食）"
+        },
+        {
+          "slug": "fataya",
+          "wo": "Fataya",
+          "fr": "Fataya",
+          "aliases": [
+            "Fatayer",
+            "Pastel"
+          ],
+          "kana": "ファタヤ",
+          "desc": "魚や肉を詰めて揚げた半月形のパイ",
+          "title_ja": "ファタヤ（魚や肉を詰めて揚げた半月形のパイ）"
+        },
+        {
+          "slug": "pastel",
+          "wo": "Pastel",
+          "fr": "Pastel",
+          "aliases": [
+            "Pastels de poisson",
+            "Pastel de poisson",
+            "Fish pastel"
+          ],
+          "kana": "パステル",
+          "desc": "魚を詰めて揚げたセネガルの揚げパイ",
+          "title_ja": "パステル（魚を詰めて揚げたセネガルの揚げパイ）"
+        },
+        {
+          "slug": "tapalapa",
+          "wo": "Tapalapa",
+          "fr": "Tapalapa",
+          "aliases": [
+            "Pain tapalapa",
+            "Senegalese bread"
+          ],
+          "kana": "タパラパ",
+          "desc": "セネガルの伝統的なパン",
+          "title_ja": "タパラパ（セネガルの伝統的なパン）"
+        },
+        {
+          "slug": "bissap",
+          "wo": "Bisaab",
+          "fr": "Bissap",
+          "aliases": [
+            "Hibiscus juice",
+            "Jus de bissap",
+            "Wonjo",
+            "Bissap rouge"
+          ],
+          "kana": "ビサップ",
+          "desc": "ハイビスカスの花を煮出した赤い冷たい飲み物",
+          "title_ja": "ビサップ（ハイビスカスの花を煮出した赤い冷たい飲み物）"
+        },
+        {
+          "slug": "bouye",
+          "wo": "Buy",
+          "fr": "Bouye",
+          "aliases": [
+            "Jus de bouye",
+            "Jus de pain de singe",
+            "Baobab juice"
+          ],
+          "kana": "ブイ",
+          "desc": "バオバブの果肉で作る白い飲み物",
+          "title_ja": "ブイ（バオバブの果肉で作る白い飲み物）"
+        },
+        {
+          "slug": "ataya",
+          "wo": "Attaya",
+          "fr": "Ataya",
+          "aliases": [
+            "Attaya",
+            "Thé à la menthe",
+            "Senegalese mint tea"
+          ],
+          "kana": "アタヤ",
+          "desc": "ミントを入れた濃い緑茶の飲み物",
+          "title_ja": "アタヤ（ミントを入れた濃い緑茶の飲み物）"
+        },
+        {
+          "slug": "cafe-touba",
+          "wo": "Kafe Tuuba",
+          "fr": "Café Touba",
+          "aliases": [
+            "Cafe Touba",
+            "Touba coffee",
+            "Kafe tuuba"
+          ],
+          "kana": "カフェ・トゥーバ",
+          "desc": "ジャールを加えたスパイス入りのコーヒー",
+          "title_ja": "カフェ・トゥーバ（ジャールを加えたスパイス入りのコーヒー）"
+        },
+        {
+          "slug": "jus-de-tamarin",
+          "wo": "Daxaar",
+          "fr": "Jus de tamarin",
+          "aliases": [
+            "Dakhar",
+            "Dakhar juice",
+            "Tamarind juice"
+          ],
+          "kana": "ジュス・ド・タマラン",
+          "desc": "タマリンドの果肉で作る甘酸っぱい飲み物",
+          "title_ja": "ジュス・ド・タマラン（タマリンドの果肉で作る甘酸っぱい飲み物）"
+        },
+        {
+          "slug": "gnamakoudji",
+          "wo": "Ñamaakudji",
+          "fr": "Gnamakoudji",
+          "aliases": [
+            "Namakoudji",
+            "Jus de gingembre",
+            "Ginger juice"
+          ],
+          "kana": "ニャマクジ",
+          "desc": "ショウガで作る辛みのある飲み物",
+          "title_ja": "ニャマクジ（ショウガで作る辛みのある飲み物）"
+        },
+        {
+          "slug": "kinkeliba",
+          "wo": "Kinkeliba",
+          "fr": "Tisane de kinkéliba",
+          "aliases": [
+            "Kinkeliba tea",
+            "Kinkéliba"
+          ],
+          "kana": "キンケリバ",
+          "desc": "キンケリバの葉を煮出したハーブティー",
+          "title_ja": "キンケリバ（キンケリバの葉を煮出したハーブティー）"
+        },
+        {
+          "slug": "sombi",
+          "wo": "Sombi",
+          "fr": "Sombi",
+          "aliases": [
+            "Sonbi",
+            "Riz au lait sénégalais",
+            "Senegalese rice pudding"
+          ],
+          "kana": "ソンビ",
+          "desc": "ココナッツミルクと米の甘いデザート",
+          "title_ja": "ソンビ（ココナッツミルクと米の甘いデザート）"
         }
       ]
     },
     {
       "id": "phonetic",
       "basis": "phonetic",
-      "label": "レバノン方言の発音からの転写",
-      "note": "日本語の定まった表記が見つからない料理名。レバノン（シャーム）方言の発音を、ラテン文字転写をもとに採録者が片仮名にした。長母音は「ー」、語頭の定冠詞は「エル」。",
+      "label": "音からの読み",
+      "note": "出典に綴りが 1 つしか無い、または現地語（ウォロフ語・セレール語・ジョラ語）の綴りの揺れがある料理名を、採録者が音に寄せて読んだもの。第2段階で出典の本文と照合して見直す。",
       "items": [
         {
-          "slug": "batata-harra",
-          "orig": "بطاطا حرّة",
-          "translit": "baṭāṭā ḥarra",
-          "kana": "バターター・ハッラ",
-          "desc": "じゃがいものにんにくと唐辛子炒め",
-          "title_ja": "バターター・ハッラ（じゃがいものにんにくと唐辛子炒め）"
+          "slug": "ceebu-jen-rouge",
+          "wo": "Ceebu jën bu xonq",
+          "fr": "Thiéboudienne rouge",
+          "aliases": [
+            "Thieboudienne rouge",
+            "Riz rouge au poisson"
+          ],
+          "kana": "チェブジェン・ルージュ",
+          "desc": "トマトで赤く炊き上げた魚の米料理",
+          "title_ja": "チェブジェン・ルージュ（トマトで赤く炊き上げた魚の米料理）"
         },
         {
-          "slug": "fattet-hummus",
-          "orig": "فتّة حمّص",
-          "translit": "fattit ḥummuṣ",
-          "kana": "ファッテ・フムス",
-          "desc": "揚げパンとひよこ豆にヨーグルトソースをかけた料理",
-          "title_ja": "ファッテ・フムス（揚げパンとひよこ豆にヨーグルトソースをかけた料理）"
+          "slug": "ceebu-jen-blanc",
+          "wo": "Ceebu jën bu weex",
+          "fr": "Thiéboudienne blanc",
+          "aliases": [
+            "Thieb bou tooy",
+            "Thiebou toy",
+            "Riz blanc au poisson",
+            "Céep bou wéex"
+          ],
+          "kana": "チェブジェン・ブラン",
+          "desc": "トマトを使わず白く炊いた魚の米料理",
+          "title_ja": "チェブジェン・ブラン（トマトを使わず白く炊いた魚の米料理）"
         },
         {
-          "slug": "hindbeh",
-          "orig": "هندباء بزيت",
-          "translit": "hindbā bi-zayt",
-          "kana": "ヒンダベ",
-          "desc": "ゆでたタンポポの葉と玉ねぎのオリーブ油炒め",
-          "title_ja": "ヒンダベ（ゆでたタンポポの葉と玉ねぎのオリーブ油炒め）"
+          "slug": "thiebou-diola",
+          "wo": "",
+          "fr": "Thiébou diola",
+          "aliases": [
+            "Thiebou Diola",
+            "Ceebu Diola",
+            "Thiebou joola"
+          ],
+          "kana": "チェブ・ジョラ",
+          "desc": "カザマンスのジョラ人の米料理",
+          "title_ja": "チェブ・ジョラ（カザマンスのジョラ人の米料理）"
         },
         {
-          "slug": "salatet-raheb",
-          "orig": "سلطة الراهب",
-          "translit": "salaṭat al-rāhib",
-          "kana": "サラタ・ラーヘブ",
-          "desc": "僧侶のサラダと呼ばれる焼きなすのサラダ",
-          "title_ja": "サラタ・ラーヘブ（僧侶のサラダと呼ばれる焼きなすのサラダ）"
+          "slug": "niankatang",
+          "wo": "",
+          "fr": "Niankatang",
+          "aliases": [
+            "Nyankatang",
+            "Riz de Casamance"
+          ],
+          "kana": "ニャンカタン",
+          "desc": "カザマンスで食べられる白い米の料理",
+          "title_ja": "ニャンカタン（カザマンスで食べられる白い米の料理）"
         },
         {
-          "slug": "khiyar-bi-laban",
-          "orig": "خيار بلبن",
-          "translit": "khiyār bi-laban",
-          "kana": "キヤール・ビ・ラバン",
-          "desc": "きゅうりのヨーグルトサラダ",
-          "title_ja": "キヤール・ビ・ラバン（きゅうりのヨーグルトサラダ）"
+          "slug": "thiebou-diagga",
+          "wo": "",
+          "fr": "Thiébou djeun diagga",
+          "aliases": [
+            "Thiebou diagga",
+            "Thiebou djeun diaga",
+            "Thiep aux boulettes de poisson"
+          ],
+          "kana": "チェブジェン・ジャガ",
+          "desc": "魚のすり身団子を添えた赤い米料理",
+          "title_ja": "チェブジェン・ジャガ（魚のすり身団子を添えた赤い米料理）"
         },
         {
-          "slug": "kibbeh-maqliyeh",
-          "orig": "كبّة مقليّة",
-          "translit": "kibba maqliyya",
-          "kana": "キッベ・マクリエ",
-          "desc": "羊肉の詰めものを入れた揚げキッベ",
-          "title_ja": "キッベ・マクリエ（羊肉の詰めものを入れた揚げキッベ）"
+          "slug": "mboroxe",
+          "wo": "Mboroxe",
+          "fr": "Mboroxe",
+          "aliases": [
+            "Mboroxe riz aux feuilles de manioc",
+            "Riz aux feuilles de manioc"
+          ],
+          "kana": "ンボロッヘ",
+          "desc": "キャッサバの葉を加えて炊いた米料理",
+          "title_ja": "ンボロッヘ（キャッサバの葉を加えて炊いた米料理）"
         },
         {
-          "slug": "kibbeh-bil-sanieh",
-          "orig": "كبّة بالصينيّة",
-          "translit": "kibba bi-l-ṣaniyya",
-          "kana": "キッベ・ビル・サニエ",
-          "desc": "天板で焼く層状のキッベ",
-          "title_ja": "キッベ・ビル・サニエ（天板で焼く層状のキッベ）"
+          "slug": "etodie",
+          "wo": "",
+          "fr": "Étodié",
+          "aliases": [
+            "Etodie",
+            "Etodié",
+            "Etodi"
+          ],
+          "kana": "エトディエ",
+          "desc": "ジョラ人に好まれるカザマンスの伝統料理",
+          "title_ja": "エトディエ（ジョラ人に好まれるカザマンスの伝統料理）"
         },
         {
-          "slug": "kibbeh-labanieh",
-          "orig": "كبّة لبنيّة",
-          "translit": "kibba labaniyya",
-          "kana": "キッベ・ラバニエ",
-          "desc": "キッベ団子のヨーグルト煮",
-          "title_ja": "キッベ・ラバニエ（キッベ団子のヨーグルト煮）"
+          "slug": "sauce-kaani",
+          "wo": "",
+          "fr": "Sauce kaani",
+          "aliases": [
+            "Kaani",
+            "Kani",
+            "Sauce kani"
+          ],
+          "kana": "ソース・カーニ",
+          "desc": "唐辛子を効かせたセネガルのソース",
+          "title_ja": "ソース・カーニ（唐辛子を効かせたセネガルのソース）"
         },
         {
-          "slug": "farouj-mishwi",
-          "orig": "فرّوج مشوي",
-          "translit": "farrūj mashwī",
-          "kana": "ファルージュ・ミシュウィ",
-          "desc": "にんにくソースを添えた焼き鶏",
-          "title_ja": "ファルージュ・ミシュウィ（にんにくソースを添えた焼き鶏）"
+          "slug": "nafe",
+          "wo": "Nafe",
+          "fr": "Nafe",
+          "aliases": [
+            "Nafé",
+            "Sauce de viande Nafe"
+          ],
+          "kana": "ナフェ",
+          "desc": "肉を煮込んだセネガルのソース料理",
+          "title_ja": "ナフェ（肉を煮込んだセネガルのソース料理）"
         },
         {
-          "slug": "makanek",
-          "orig": "مقانق",
-          "translit": "maqāniq",
-          "kana": "マカーニク",
-          "desc": "レモンで和えた羊の小さなソーセージ",
-          "title_ja": "マカーニク（レモンで和えた羊の小さなソーセージ）"
+          "slug": "mboume-nevadaye",
+          "wo": "",
+          "fr": "Mboume névadaye",
+          "aliases": [
+            "Mboum nebedaye",
+            "Sauce de feuilles de moringa",
+            "Moringa leaf sauce"
+          ],
+          "kana": "ンブーム・ネバダイ",
+          "desc": "モリンガの葉を煮たソース",
+          "title_ja": "ンブーム・ネバダイ（モリンガの葉を煮たソース）"
         },
         {
-          "slug": "shish-barak",
-          "orig": "شيش برك",
-          "translit": "shīsh barak",
-          "kana": "シーシュ・バラク",
-          "desc": "肉入りの小さな餃子のヨーグルト煮",
-          "title_ja": "シーシュ・バラク（肉入りの小さな餃子のヨーグルト煮）"
+          "slug": "mulet-saint-louisienne",
+          "wo": "",
+          "fr": "Mulet à la saint-louisienne",
+          "aliases": [
+            "Mulet saint-louisien",
+            "Grey mullet Saint-Louis style"
+          ],
+          "kana": "ミュレ・サンルイジェンヌ",
+          "desc": "サン＝ルイ風に調理したボラ料理",
+          "title_ja": "ミュレ・サンルイジェンヌ（サン＝ルイ風に調理したボラ料理）"
         },
         {
-          "slug": "yakhnet-bamia",
-          "orig": "يخنة بامية",
-          "translit": "yakhnat bāmya",
-          "kana": "ヤフネット・バミヤ",
-          "desc": "オクラとトマトの煮込み",
-          "title_ja": "ヤフネット・バミヤ（オクラとトマトの煮込み）"
+          "slug": "saussou-boulette",
+          "wo": "",
+          "fr": "Saussou boulette",
+          "aliases": [
+            "Saussou",
+            "Boulettes de poisson",
+            "Fish balls"
+          ],
+          "kana": "ソウスー・ブレット",
+          "desc": "魚のすり身団子の煮込み",
+          "title_ja": "ソウスー・ブレット（魚のすり身団子の煮込み）"
         },
         {
-          "slug": "malfouf-mahshi",
-          "orig": "ملفوف محشي",
-          "translit": "malfūf maḥshī",
-          "kana": "マルフーフ・マフシー",
-          "desc": "キャベツに米と挽き肉を巻いて煮た料理",
-          "title_ja": "マルフーフ・マフシー（キャベツに米と挽き肉を巻いて煮た料理）"
+          "slug": "thiou-tiir",
+          "wo": "",
+          "fr": "Thiou tiir",
+          "aliases": [
+            "Tiou tiir",
+            "Poisson à l'huile de palme rouge"
+          ],
+          "kana": "チウ・ティール",
+          "desc": "赤いパーム油で魚を煮たカザマンスの料理",
+          "title_ja": "チウ・ティール（赤いパーム油で魚を煮たカザマンスの料理）"
         },
         {
-          "slug": "mdardara",
-          "orig": "مدرّدرة",
-          "translit": "mdardara",
-          "kana": "ムダルダラ",
-          "desc": "レンズ豆と米の炊き込みご飯",
-          "title_ja": "ムダルダラ（レンズ豆と米の炊き込みご飯）"
+          "slug": "firire",
+          "wo": "",
+          "fr": "Firire",
+          "aliases": [
+            "Fiiriré",
+            "Poisson frit mariné"
+          ],
+          "kana": "フィリレ",
+          "desc": "マリネした魚を揚げた料理",
+          "title_ja": "フィリレ（マリネした魚を揚げた料理）"
         },
         {
-          "slug": "sayyadiyeh",
-          "orig": "صيّاديّة",
-          "translit": "ṣayyādiyya",
-          "kana": "サイヤーディーヤ",
-          "desc": "白身魚と玉ねぎ風味の炊き込みご飯",
-          "title_ja": "サイヤーディーヤ（白身魚と玉ねぎ風味の炊き込みご飯）"
+          "slug": "pepessou",
+          "wo": "Pepeesu",
+          "fr": "Pepessou",
+          "aliases": [
+            "Pepesoup",
+            "Ndiabeu",
+            "Soupe de poisson pimentée"
+          ],
+          "kana": "ペペッス",
+          "desc": "唐辛子を効かせた魚のスープ",
+          "title_ja": "ペペッス（唐辛子を効かせた魚のスープ）"
         },
         {
-          "slug": "samke-harra",
-          "orig": "سمكة حرّة",
-          "translit": "samaka ḥarra",
-          "kana": "サムケ・ハッラ",
-          "desc": "焼き魚にタヒニと松の実の辛いソースをかけた料理",
-          "title_ja": "サムケ・ハッラ（焼き魚にタヒニと松の実の辛いソースをかけた料理）"
+          "slug": "mboxxu-jen",
+          "wo": "Mboxxu jën",
+          "fr": "Maïs au poisson",
+          "aliases": [
+            "Mboxxu jen",
+            "Brisures de maïs au poisson"
+          ],
+          "kana": "ンボッシュ・ジェン",
+          "desc": "砕いたトウモロコシと魚の料理",
+          "title_ja": "ンボッシュ・ジェン（砕いたトウモロコシと魚の料理）"
         },
         {
-          "slug": "manakish-jibneh",
-          "orig": "مناقيش جبنة",
-          "translit": "manāqīsh jibna",
-          "kana": "マナキーシュ・ジブネ",
-          "desc": "チーズをのせた平焼きパン",
-          "title_ja": "マナキーシュ・ジブネ（チーズをのせた平焼きパン）"
+          "slug": "gneleng",
+          "wo": "",
+          "fr": "Niélenguè",
+          "aliases": [
+            "Gneleng",
+            "Nielengue",
+            "Niélengué"
+          ],
+          "kana": "ニエレング",
+          "desc": "肉を使うセネガルの伝統料理",
+          "title_ja": "ニエレング（肉を使うセネガルの伝統料理）"
         },
         {
-          "slug": "lahm-bi-ajeen",
-          "orig": "لحم بعجين",
-          "translit": "laḥm bi-ʿajīn",
-          "kana": "ラハム・ビ・アジーン",
-          "desc": "味つけ挽き肉をのせた小さな平焼きパン",
-          "title_ja": "ラハム・ビ・アジーン（味つけ挽き肉をのせた小さな平焼きパン）"
+          "slug": "salade-niebe",
+          "wo": "Salaat ñebbe",
+          "fr": "Salade de niébé",
+          "aliases": [
+            "Salatu niebe",
+            "Niébé salad",
+            "Black-eyed pea salad"
+          ],
+          "kana": "サラード・ニエベ",
+          "desc": "ゆでたササゲの冷たいサラダ",
+          "title_ja": "サラード・ニエベ（ゆでたササゲの冷たいサラダ）"
         },
         {
-          "slug": "sfiha-baalbakiyeh",
-          "orig": "صفيحة بعلبكيّة",
-          "translit": "ṣfīḥa baʿlabakkiyya",
-          "kana": "スフィーハ・バアルバキーヤ",
-          "desc": "羊肉と玉ねぎをのせたバアルベックの肉パイ",
-          "title_ja": "スフィーハ・バアルバキーヤ（羊肉と玉ねぎをのせたバアルベックの肉パイ）"
+          "slug": "thiere-mboum",
+          "wo": "",
+          "fr": "Thiéré mboum",
+          "aliases": [
+            "Thiere mboum",
+            "Couscous sauce moringa"
+          ],
+          "kana": "チェレ・ンブーム",
+          "desc": "モリンガとキャベツのソースを添えたクスクス",
+          "title_ja": "チェレ・ンブーム（モリンガとキャベツのソースを添えたクスクス）"
         },
         {
-          "slug": "kaak-asrouni",
-          "orig": "كعك عصروني",
-          "translit": "kaʿk ʿaṣrūnī",
-          "kana": "カアク・アスルーニ",
-          "desc": "ごまをまぶした輪形のパン",
-          "title_ja": "カアク・アスルーニ（ごまをまぶした輪形のパン）"
+          "slug": "ngourbane",
+          "wo": "Ngurbaan",
+          "fr": "Ngourbane",
+          "aliases": [
+            "Lakhou bissap",
+            "Ngurbaan",
+            "Ngourbane lakhou bissap"
+          ],
+          "kana": "ンゴルバヌ",
+          "desc": "ミレットの粥にビサップを合わせた料理",
+          "title_ja": "ンゴルバヌ（ミレットの粥にビサップを合わせた料理）"
         },
         {
-          "slug": "markouk",
-          "orig": "خبز مرقوق",
-          "translit": "khubz marqūq",
-          "kana": "マルクーク",
-          "desc": "鉄板で焼く極薄のパン",
-          "title_ja": "マルクーク（鉄板で焼く極薄のパン）"
+          "slug": "rouy-suuf",
+          "wo": "Ruy suuf",
+          "fr": "Rouy suuf",
+          "aliases": [
+            "Rui suuf",
+            "Bouillie de farine de mil"
+          ],
+          "kana": "ルイ・スーフ",
+          "desc": "ミレット粉の粥",
+          "title_ja": "ルイ・スーフ（ミレット粉の粥）"
         },
         {
-          "slug": "shorbet-adas",
-          "orig": "شوربة عدس",
-          "translit": "shūrbat ʿadas",
-          "kana": "ショルバット・アダス",
-          "desc": "レンズ豆とフダンソウのレモンとにんにくのスープ",
-          "title_ja": "ショルバット・アダス（レンズ豆とフダンソウのレモンとにんにくのスープ）"
+          "slug": "laakhou-neuteuri",
+          "wo": "Laax nëtëri",
+          "fr": "Laakhou neuteuri",
+          "aliases": [
+            "Lakhou neuteuri",
+            "Lakh de mil fermenté"
+          ],
+          "kana": "ラク・ヌートゥリ",
+          "desc": "発酵させたミレットのラック",
+          "title_ja": "ラク・ヌートゥリ（発酵させたミレットのラック）"
         },
         {
-          "slug": "shorbet-kishk",
-          "orig": "شوربة كشك",
-          "translit": "shūrbat kishk",
-          "kana": "ショルバット・キシュク",
-          "desc": "発酵ブルグルとヨーグルトの粉のスープ",
-          "title_ja": "ショルバット・キシュク（発酵ブルグルとヨーグルトの粉のスープ）"
+          "slug": "dugubu-jen",
+          "wo": "Dugub jën",
+          "fr": "Mil au poisson",
+          "aliases": [
+            "Dugub dieun",
+            "Dugubu jen",
+            "Millet and fish"
+          ],
+          "kana": "ドゥグブ・ジェン",
+          "desc": "ミレットと魚を炊き合わせた料理",
+          "title_ja": "ドゥグブ・ジェン（ミレットと魚を炊き合わせた料理）"
         },
         {
-          "slug": "sfouf",
-          "orig": "سفوف",
-          "translit": "sfūf",
-          "kana": "スフーフ",
-          "desc": "ターメリック色のセモリナのケーキ",
-          "title_ja": "スフーフ（ターメリック色のセモリナのケーキ）"
+          "slug": "fonio-jen",
+          "wo": "Fonio jën",
+          "fr": "Fonio au poisson",
+          "aliases": [
+            "Fonio jen",
+            "Fonio with fish"
+          ],
+          "kana": "フォニオ・ジェン",
+          "desc": "フォニオと魚を炊き合わせた料理",
+          "title_ja": "フォニオ・ジェン（フォニオと魚を炊き合わせた料理）"
         },
         {
-          "slug": "halawet-el-jibn",
-          "orig": "حلاوة الجبن",
-          "translit": "ḥalāwat al-jibn",
-          "kana": "ハラーウェット・ジブン",
-          "desc": "チーズ生地にアシュタとシロップを添えた菓子",
-          "title_ja": "ハラーウェット・ジブン（チーズ生地にアシュタとシロップを添えた菓子）"
+          "slug": "couscous-sale-fadiouth",
+          "wo": "",
+          "fr": "Couscous salé de mil de Fadiouth",
+          "aliases": [
+            "Fadiouth millet couscous",
+            "Couscous de Fadiouth"
+          ],
+          "kana": "クスクス・サレ・ド・ファディウト",
+          "desc": "ファディウト島の塩味のミレットのクスクス",
+          "title_ja": "クスクス・サレ・ド・ファディウト（ファディウト島の塩味のミレットのクスクス）"
         },
         {
-          "slug": "znoud-el-sitt",
-          "orig": "زنود الست",
-          "translit": "zunūd al-sitt",
-          "kana": "ズヌード・エル・シット",
-          "desc": "アシュタを巻いて揚げた薄いパイ菓子",
-          "title_ja": "ズヌード・エル・シット（アシュタを巻いて揚げた薄いパイ菓子）"
+          "slug": "beignet-dougoub",
+          "wo": "Dugub",
+          "fr": "Beignets dougoub",
+          "aliases": [
+            "Dougoub",
+            "Beignet de mil"
+          ],
+          "kana": "ベニェ・ドゥグブ",
+          "desc": "ミレット粉で作る揚げ菓子",
+          "title_ja": "ベニェ・ドゥグブ（ミレット粉で作る揚げ菓子）"
         },
         {
-          "slug": "riz-bi-haleeb",
-          "orig": "رز بحليب",
-          "translit": "ruzz bi-ḥalīb",
-          "kana": "リズ・ビ・ハリーブ",
-          "desc": "ミルクと米のライスプディング",
-          "title_ja": "リズ・ビ・ハリーブ（ミルクと米のライスプディング）"
+          "slug": "beignet-coco",
+          "wo": "",
+          "fr": "Beignet coco",
+          "aliases": [
+            "Coconut fritters",
+            "Beignets de noix de coco"
+          ],
+          "kana": "ベニェ・ココ",
+          "desc": "ココナッツを入れた揚げ菓子",
+          "title_ja": "ベニェ・ココ（ココナッツを入れた揚げ菓子）"
         },
         {
-          "slug": "meghli",
-          "orig": "مغلي",
-          "translit": "mughlī",
-          "kana": "ムグリ",
-          "desc": "香辛料入りの米粉プディング",
-          "title_ja": "ムグリ（香辛料入りの米粉プディング）"
+          "slug": "beignet-banane",
+          "wo": "",
+          "fr": "Beignet banane",
+          "aliases": [
+            "Banana fritters",
+            "Beignets de banane"
+          ],
+          "kana": "ベニェ・バナナ",
+          "desc": "バナナを使った揚げ菓子",
+          "title_ja": "ベニェ・バナナ（バナナを使った揚げ菓子）"
         },
         {
-          "slug": "makdous",
-          "orig": "مكدوس",
-          "translit": "makdūs",
-          "kana": "マクドゥース",
-          "desc": "なすにくるみと唐辛子を詰めた油漬け",
-          "title_ja": "マクドゥース（なすにくるみと唐辛子を詰めた油漬け）"
+          "slug": "galette-de-mil",
+          "wo": "",
+          "fr": "Galette de mil",
+          "aliases": [
+            "Beignet grand-mère",
+            "Millet galette"
+          ],
+          "kana": "ガレット・ド・ミル",
+          "desc": "ミレットの伝統的な焼き揚げ菓子",
+          "title_ja": "ガレット・ド・ミル（ミレットの伝統的な焼き揚げ菓子）"
         },
         {
-          "slug": "kishk",
-          "orig": "كشك",
-          "translit": "kishk",
-          "kana": "キシュク",
-          "desc": "発酵させたブルグルとヨーグルトの乾燥粉",
-          "title_ja": "キシュク（発酵させたブルグルとヨーグルトの乾燥粉）"
+          "slug": "bounkay",
+          "wo": "",
+          "fr": "Bounkay",
+          "aliases": [
+            "Bunkay",
+            "Boisson de Casamance"
+          ],
+          "kana": "ブンカイ",
+          "desc": "カザマンスの甘い飲み物",
+          "title_ja": "ブンカイ（カザマンスの甘い飲み物）"
         },
         {
-          "slug": "shankleesh",
-          "orig": "شنكليش",
-          "translit": "shanklīsh",
-          "kana": "シャンクリーシュ",
-          "desc": "丸く固めて熟成させたチーズ",
-          "title_ja": "シャンクリーシュ（丸く固めて熟成させたチーズ）"
+          "slug": "mbourou-fass",
+          "wo": "",
+          "fr": "Mbourou fass",
+          "aliases": [
+            "Mburu fas",
+            "Pain perdu sénégalais"
+          ],
+          "kana": "ンブールフォス",
+          "desc": "パンを使った甘いフレンチトースト風の菓子",
+          "title_ja": "ンブールフォス（パンを使った甘いフレンチトースト風の菓子）"
         },
         {
-          "slug": "samak-bil-summaq",
-          "orig": "سمك بالسماق",
-          "translit": "samak bi-s-summāq",
-          "kana": "サマク・ビッスンマーク",
-          "desc": "スマックで味付けして焼く魚料理",
-          "title_ja": "サマク・ビッスンマーク（スマックで味付けして焼く魚料理）"
+          "slug": "mbourake",
+          "wo": "",
+          "fr": "Mbouraké",
+          "aliases": [
+            "Mburaake",
+            "Dessert de mil et pâte d'arachide"
+          ],
+          "kana": "ンブーラケ",
+          "desc": "ミレットとピーナッツペーストの甘い菓子",
+          "title_ja": "ンブーラケ（ミレットとピーナッツペーストの甘い菓子）"
         },
         {
-          "slug": "kibbeh-mishwiyyeh",
-          "orig": "كبة مشوية",
-          "translit": "kibbe mashwiyye",
-          "kana": "キッベ・マシュウィーエ",
-          "desc": "炭火で焼くキッベ",
-          "title_ja": "キッベ・マシュウィーエ（炭火で焼くキッベ）"
+          "slug": "jus-de-ditakh",
+          "wo": "Ditax",
+          "fr": "Jus de ditakh",
+          "aliases": [
+            "Ditakh juice",
+            "Ditax",
+            "Jus de ditax"
+          ],
+          "kana": "ジュ・ド・ディタク",
+          "desc": "ディタクの実で作るとろりとした飲み物",
+          "title_ja": "ジュ・ド・ディタク（ディタクの実で作るとろりとした飲み物）"
         },
         {
-          "slug": "kibbet-rahib",
-          "orig": "كبة الراهب",
-          "translit": "kibbet ar-rāhib",
-          "kana": "キッベト・ラヒブ",
-          "desc": "肉を使わない修道士のキッベの煮込み",
-          "title_ja": "キッベト・ラヒブ（肉を使わない修道士のキッベの煮込み）"
+          "slug": "jus-de-madd",
+          "wo": "Mad",
+          "fr": "Jus de madd",
+          "aliases": [
+            "Madd juice",
+            "Jus de mad"
+          ],
+          "kana": "ジュ・ド・マッド",
+          "desc": "マッドの果実で作る酸味のある飲み物",
+          "title_ja": "ジュ・ド・マッド（マッドの果実で作る酸味のある飲み物）"
         },
         {
-          "slug": "makhlouta",
-          "orig": "مخلوطة",
-          "translit": "makhlūṭa",
-          "kana": "マフルータ",
-          "desc": "豆と穀物をあわせた煮込み",
-          "title_ja": "マフルータ（豆と穀物をあわせた煮込み）"
+          "slug": "woog-sousal",
+          "wo": "Woog",
+          "fr": "Woog ou sousal",
+          "aliases": [
+            "Woog",
+            "Sousal",
+            "Farine de mil et arachide"
+          ],
+          "kana": "ウォーグ・スサル",
+          "desc": "ミレット粉とピーナッツの甘い菓子",
+          "title_ja": "ウォーグ・スサル（ミレット粉とピーナッツの甘い菓子）"
         },
         {
-          "slug": "loubieh-bi-zait",
-          "orig": "لوبياء بزيت",
-          "translit": "lūbiyā bi-zayt",
-          "kana": "ルービエ・ビ・ザイト",
-          "desc": "さやいんげんのオリーブ油煮",
-          "title_ja": "ルービエ・ビ・ザイト（さやいんげんのオリーブ油煮）"
-        },
-        {
-          "slug": "shakriyeh",
-          "orig": "شاكرية",
-          "translit": "shākriyya",
-          "kana": "シャーキリーヤ",
-          "desc": "ヨーグルトで煮る羊肉の料理",
-          "title_ja": "シャーキリーヤ（ヨーグルトで煮る羊肉の料理）"
-        },
-        {
-          "slug": "layali-lubnan",
-          "orig": "ليالي لبنان",
-          "translit": "layālī lubnān",
-          "kana": "ラヤーリー・ルブナーン",
-          "desc": "セモリナのプディングにクリームを重ねた菓子",
-          "title_ja": "ラヤーリー・ルブナーン（セモリナのプディングにクリームを重ねた菓子）"
-        },
-        {
-          "slug": "bayd-ala-toum",
-          "orig": "بيض على توم",
-          "translit": "bayḍ ʿala tūm",
-          "kana": "ベイド・アラ・トゥーム",
-          "desc": "にんにくの葉を炒めて卵でとじた朝食",
-          "title_ja": "ベイド・アラ・トゥーム（にんにくの葉を炒めて卵でとじた朝食）",
-          "note": "出典の綴り “Bayd ala Toum”"
-        },
-        {
-          "slug": "zaatar-mix",
-          "orig": "زعتر",
-          "translit": "zaʿtar",
-          "kana": "ザータル",
-          "desc": "乾燥タイムとスマックとごまの混合香辛料",
-          "title_ja": "ザータル（乾燥タイムとスマックとごまの混合香辛料）"
-        },
-        {
-          "slug": "musaqqaa-batinjan",
-          "orig": "مسقّعة باذنجان",
-          "translit": "musaqqaʿat bātinjān",
-          "kana": "ムサッカア・バティンジャーン",
-          "desc": "なすとトマトの冷たい煮込み",
-          "title_ja": "ムサッカア・バティンジャーン（なすとトマトの冷たい煮込み）",
-          "note": "出典の綴り “Musakka3at Batinjan”"
-        },
-        {
-          "slug": "marshousheh",
-          "orig": "مرشوشة",
-          "translit": "marshūshe",
-          "kana": "マルシューシェ",
-          "desc": "キャベツとブルグルの唐辛子炒め煮",
-          "title_ja": "マルシューシェ（キャベツとブルグルの唐辛子炒め煮）",
-          "note": "出典の綴り “Marshoosheh”（発音 mur-shoo-she）"
-        },
-        {
-          "slug": "batata-bi-kizbara",
-          "orig": "بطاطا بالكزبرة",
-          "translit": "baṭāṭa bi-kizbara",
-          "kana": "バターター・ビ・キズバラ",
-          "desc": "じゃがいものにんにくとパクチー炒め",
-          "title_ja": "バターター・ビ・キズバラ（じゃがいものにんにくとパクチー炒め）",
-          "note": "出典 URL の綴り “batata kizbra”（kizbara＝コリアンダー）"
-        },
-        {
-          "slug": "salatet-zaatar",
-          "orig": "سلطة زعتر",
-          "translit": "salaṭat zaʿtar",
-          "kana": "サラタット・ザータル",
-          "desc": "生の野生タイムのサラダ",
-          "title_ja": "サラタット・ザータル（生の野生タイムのサラダ）"
-        },
-        {
-          "slug": "shawarma-lahm",
-          "orig": "شاورما لحمة",
-          "translit": "shāwirma laḥme",
-          "kana": "シャワルマ・ラフメ",
-          "desc": "漬けた牛肉を焼いてほぐし、ピタで巻いた料理",
-          "title_ja": "シャワルマ・ラフメ（漬けた牛肉を焼いてほぐし、ピタで巻いた料理）",
-          "note": "牛肉版。鶏肉版は shawarma-djej"
-        },
-        {
-          "slug": "shawarma-djej",
-          "orig": "شاورما دجاج",
-          "translit": "shāwirma djēj",
-          "kana": "シャワルマ・ジャージュ",
-          "desc": "漬けた鶏肉を焼いてほぐし、ピタで巻いた料理",
-          "title_ja": "シャワルマ・ジャージュ（漬けた鶏肉を焼いてほぐし、ピタで巻いた料理）",
-          "note": "鶏肉版。牛肉版は shawarma-lahm"
-        },
-        {
-          "slug": "djej-mishwi",
-          "orig": "دجاج مشوي",
-          "translit": "djēj mishwī",
-          "kana": "ジャージュ・ミシュウィ",
-          "desc": "レモンと酢とにんにくに漬けた焼き鶏",
-          "title_ja": "ジャージュ・ミシュウィ（レモンと酢とにんにくに漬けた焼き鶏）",
-          "note": "出典の綴り “Djej Mishweh” に従う（旧シードの farouj-mishwi と同じ料理）"
-        },
-        {
-          "slug": "yakhnet-batata",
-          "orig": "يخنة بطاطا",
-          "translit": "yakhnet baṭāṭa",
-          "kana": "ヤフネット・バターター",
-          "desc": "牛肉とじゃがいものトマト煮込み",
-          "title_ja": "ヤフネット・バターター（牛肉とじゃがいものトマト煮込み）",
-          "note": "出典は英語題のみ。アラビア語名は採録者が付けた（ヤフネ＝煮込み）"
-        },
-        {
-          "slug": "fasolia-bi-lahme",
-          "orig": "فاصوليا بلحمة",
-          "translit": "fāṣūliya bi-laḥme",
-          "kana": "ファソリア・ビ・ラフメ",
-          "desc": "牛肉と赤いんげん豆の煮込み、米を添えて",
-          "title_ja": "ファソリア・ビ・ラフメ（牛肉と赤いんげん豆の煮込み、米を添えて）"
-        },
-        {
-          "slug": "fasolia-bi-zait",
-          "orig": "فاصوليا بزيت",
-          "translit": "fāṣūliya bi-zayt",
-          "kana": "ファソリア・ビ・ザイト",
-          "desc": "赤いんげん豆のオリーブ油煮込み",
-          "title_ja": "ファソリア・ビ・ザイト（赤いんげん豆のオリーブ油煮込み）"
-        },
-        {
-          "slug": "ashta",
-          "orig": "قشطة",
-          "translit": "qishṭa",
-          "kana": "アシュタ",
-          "desc": "牛乳から作る濃厚なクロテッドクリーム",
-          "title_ja": "アシュタ（牛乳から作る濃厚なクロテッドクリーム）",
-          "note": "出典の説明：クラシカル・アラビア語の kashta、口語で ashta"
-        },
-        {
-          "slug": "maacaron-bi-toum",
-          "orig": "معكرون بثوم",
-          "translit": "maʿkarōn bi-thūm",
-          "kana": "マアクローン・ビ・トゥーム",
-          "desc": "手でつくる麺とじゃがいものにんにくレモン和え",
-          "title_ja": "マアクローン・ビ・トゥーム（手でつくる麺とじゃがいものにんにくレモン和え）",
-          "note": "出典の綴り “Maacaron / Maacroun bi Toum”"
-        },
-        {
-          "slug": "kibbet-batata",
-          "orig": "كبة بطاطا",
-          "translit": "kibbet baṭāṭa",
-          "kana": "キッベト・バターター",
-          "desc": "四旬節に作る、じゃがいもとひよこ豆の焼きキッベ",
-          "title_ja": "キッベト・バターター（四旬節に作る、じゃがいもとひよこ豆の焼きキッベ）",
-          "note": "出典の英語題は “Kibbeh Aat’aa”（四旬節のじゃがいものキッベ）"
-        },
-        {
-          "slug": "mujaddara-bi-fasolia",
-          "orig": "مجدّرة بالفاصوليا",
-          "translit": "mujaddara bi-l-fāṣūliya",
-          "kana": "ムジャッダラ・ビ・ファソリア",
-          "desc": "赤いんげん豆とブルグルの煮込み",
-          "title_ja": "ムジャッダラ・ビ・ファソリア（赤いんげん豆とブルグルの煮込み）"
-        },
-        {
-          "slug": "batata-mleayeh",
-          "orig": "بطاطا مقلاية",
-          "translit": "baṭāṭa mleʾāye",
-          "kana": "バターター・ムレアーイェ",
-          "desc": "じゃがいもと玉ねぎの唐辛子入りトマト煮",
-          "title_ja": "バターター・ムレアーイェ（じゃがいもと玉ねぎの唐辛子入りトマト煮）",
-          "note": "出典のローマ字 “Mle’aayeh” からの推定（アラビア文字は採録者が補った）"
-        },
-        {
-          "slug": "kishk-el-foukara",
-          "orig": "كشك الفقراء",
-          "translit": "kishk al-fuqarāʾ",
-          "kana": "キシュク・エル・フカラ",
-          "desc": "オレンジフラワーウォーターのミルクプディングにナッツを重ねた菓子",
-          "title_ja": "キシュク・エル・フカラ（オレンジフラワーウォーターのミルクプディングにナッツを重ねた菓子）",
-          "note": "出典の綴り “Kishk el Foukara”。発酵ブルグルのキシュクとは別物（ミルクプディング）"
+          "slug": "cinq-centimes",
+          "wo": "",
+          "fr": "Cinq centimes",
+          "aliases": [
+            "5 centimes",
+            "Peanut cookies",
+            "Biscuits d'arachide"
+          ],
+          "kana": "サンクサンティーム",
+          "desc": "ピーナッツを使った素朴な菓子",
+          "title_ja": "サンクサンティーム（ピーナッツを使った素朴な菓子）"
         }
       ]
     }

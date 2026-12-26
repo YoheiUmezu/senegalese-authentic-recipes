@@ -60,7 +60,7 @@ async function session(name, viewport) {
 
   // 2) ingredient reverse lookup: hiragana, katakana and English input paths
   const input = page.locator('#ing-input');
-  for (const q of ['ひよこ豆', 'タヒニ', 'lemon']) { await input.fill(q); await page.waitForSelector('#ing-list .opt[data-add]'); await input.press('Enter'); }
+  for (const q of ['ササゲ', '玉ねぎ', 'peanut']) { await input.fill(q); await page.waitForSelector('#ing-list .opt[data-add]'); await input.press('Enter'); }
   await page.waitForTimeout(900);
   await page.mouse.move(0, 0);
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -79,15 +79,15 @@ async function session(name, viewport) {
   await overflowCheck(page, `${name} detail`);
   report.push(`${name}: expanded recipe = ${slug}`);
 
-  // 4) dish-name search in katakana / hiragana / Arabic / transliteration all find フムス
+  // 4) dish-name search in katakana / hiragana / Wolof / French / English spellings all find チェブジェン
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.locator('#clear-all').click().catch(() => {});
   if (viewport.width < 700) await page.locator('#filters summary').click().catch(() => {});
-  for (const q of ['フムス', 'ふむす', 'حمص', 'ḥummuṣ']) {
+  for (const q of ['チェブジェン', 'ちぇぶじぇん', 'ceebu jën', 'Thiéboudienne', 'thieboudienne']) {
     await page.locator('#f-name').fill(q);
     await page.waitForTimeout(250);
-    const hit = await page.locator('.card[data-slug="hummus"]').count();
-    report.push(`${name}: name search "${q}" → hummus ${hit ? 'found' : 'MISSING'}`);
+    const hit = await page.locator('.card[data-slug="ceebu-jen"]').count();
+    report.push(`${name}: name search "${q}" → ceebu-jen ${hit ? 'found' : 'MISSING'}`);
     if (!hit) problems.push(`name search "${q}" at ${name}`);
   }
   await page.locator('#f-name').fill('');
@@ -102,13 +102,13 @@ async function session(name, viewport) {
     await page.evaluate(() => document.querySelector('.regions').scrollIntoView());
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(400);
-    if (['bekaa', 'national'].includes(k)) await shot(`region-${k}`);
+    if (['casamance-sud', 'national'].includes(k)) await shot(`region-${k}`);
     const n = await page.locator('.card').count();
     const leak = await page.locator(`.card:not([data-region="${k}"])`).count();
     report.push(`${name}: region=${k} cards=${n} other-region=${leak}`);
     if (leak) problems.push(`region filter ${k} leaks at ${name}`);
   }
-  for (const k of ['beirut-coast', 'mount-lebanon', 'bekaa', 'north', 'south', 'national']) if (!regions.includes(k)) problems.push(`region tab ${k} missing`);
+  for (const k of ['dakar-cap-vert', 'saint-louis-nord', 'casamance-sud', 'sine-saloum-centre', 'est-interieur', 'national']) if (!regions.includes(k)) problems.push(`region tab ${k} missing`);
 
   // 6) 区分（category）filter: every category option narrows the list to that category only; one screenshot
   await page.locator('.patch[data-region=""]').click().catch(() => {});
@@ -123,12 +123,12 @@ async function session(name, viewport) {
     const tags = await page.$$eval('.card .tag--plain', (els) => [...new Set(els.map((e) => e.textContent.trim()))]);
     report.push(`${name}: category=${c} cards=${n} tags=${tags.join('/')}`);
     if (n === 0 || tags.length !== 1) problems.push(`category filter ${c} at ${name}`);
-    if (c === 'meze') { await page.evaluate(() => document.querySelector('.toolbar').scrollIntoView()); await page.waitForTimeout(200); await shot('category-meze'); await overflowCheck(page, `${name} category`); }
+    if (c === 'rice') { await page.evaluate(() => document.querySelector('.toolbar').scrollIntoView()); await page.waitForTimeout(200); await shot('category-rice'); await overflowCheck(page, `${name} category`); }
   }
   await page.locator('#f-category').selectOption('');
 
   // 7) the dish with the longest title: expanded detail (checks wrapping of long names, chips and the source block)
-  const longest = await page.evaluate(async () => { const r = await (await fetch('./data/recipes.json')).json(); return r.sort((a, b) => (b.title_ja + b.title_orig).length - (a.title_ja + a.title_orig).length)[0].slug; });
+  const longest = await page.evaluate(async () => { const r = await (await fetch('./data/recipes.json')).json(); return r.sort((a, b) => (b.title_ja + b.title_wo).length - (a.title_ja + a.title_wo).length)[0].slug; });
   await page.locator('#f-name').fill('');
   await page.evaluate((s) => { const q = document.querySelector(`.card[data-slug="${s}"]`); return q; }, longest);
   const card = page.locator(`.card[data-slug="${longest}"]`);
@@ -145,20 +145,20 @@ async function session(name, viewport) {
     // fresh context: photos already loaded by the pages above would otherwise come from the browser cache and bypass the route
     const ctx2 = await browser.newContext({ viewport, locale: 'ja-JP' });
     const p2 = await ctx2.newPage();
-    await p2.route('**/lebanese/recipes/**', (r) => r.abort());
+    await p2.route('**/senegalese/recipes/**', (r) => r.abort());
     await p2.goto(base, { waitUntil: 'networkidle' });
     await p2.waitForSelector('html[data-ready="true"]');
     // images are lazy: bring the first three into view so their (blocked) request fires and the fallback swap happens
     await p2.evaluate(() => document.querySelectorAll('.card__media img')[2]?.scrollIntoView());
-    await p2.waitForFunction(() => [...document.querySelectorAll('.card__media img')].slice(0, 3).every((i) => /\/lebanese\/fallbacks\//.test(i.currentSrc)), null, { timeout: 4000 }).catch(() => {});
+    await p2.waitForFunction(() => [...document.querySelectorAll('.card__media img')].slice(0, 3).every((i) => /\/senegalese\/fallbacks\//.test(i.currentSrc)), null, { timeout: 4000 }).catch(() => {});
     const srcs = await p2.evaluate(() => [...document.querySelectorAll('.card__media img')].slice(0, 3).map((i) => i.currentSrc));
-    const okFb = srcs.length > 0 && srcs.every((s) => /\/lebanese\/fallbacks\/[a-z-]+\.webp$/.test(s));
+    const okFb = srcs.length > 0 && srcs.every((s) => /\/senegalese\/fallbacks\/[a-z-]+\.webp$/.test(s));
     report.push(`fallback check (recipe images blocked): ${okFb ? 'OK ' : 'FAILED '}${srcs.join(', ')}`);
     if (!okFb) problems.push('image fallback chain failed');
     await ctx2.close();
   }
-  for (const l of logs.filter((x) => !/lebanese\/recipes\//.test(x))) problems.push(`${name}: ${l}`);
-  report.push(`${name}: console/network problems: ${logs.filter((x) => !/lebanese\/recipes\//.test(x)).length}`);
+  for (const l of logs.filter((x) => !/senegalese\/recipes\//.test(x))) problems.push(`${name}: ${l}`);
+  report.push(`${name}: console/network problems: ${logs.filter((x) => !/senegalese\/recipes\//.test(x)).length}`);
   await ctx.close();
 }
 

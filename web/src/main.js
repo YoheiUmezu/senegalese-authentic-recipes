@@ -16,10 +16,9 @@ const ICON = {
 };
 
 const state = { recipes: [], ingredients: {}, categories: {}, regions: {}, index: [], selected: new Set(), region: '', kind: '', area: '', course: '', name: '', sort: '', sortTouched: false, browseCat: '', expanded: new Set(), active: -1, suggestions: [] };
-// Display order is fixed here (the exported regions.json has stable-sorted keys): the coast, the mountains, the plateau, then north and south, then 全国.
-const REGION_ORDER = ['beirut-coast', 'mount-lebanon', 'bekaa', 'north', 'south', 'national'];
-const regionKeys = () => REGION_ORDER.filter((k) => state.regions.regions[k]);
-const FALLBACK_PREFIX = 'lebanese/fallbacks/';
+// Display order comes from regions.json (`order`): the exported object keys are stable-sorted, the array is not.
+const regionKeys = () => (state.regions.order ?? Object.keys(state.regions.regions)).filter((k) => state.regions.regions[k]);
+const FALLBACK_PREFIX = 'senegalese/fallbacks/';
 
 /* ---------- images: R2_BASE_URL + "/" + image_key → category fallback → recipe fallback ---------- */
 function imgTag({ key, category, alt, cls = '', w, h, eager = false }) {
@@ -100,10 +99,10 @@ function renderBrowse() {
   const keys = Object.keys(cats).filter((k) => used.has(k));
   if (!state.browseCat || !keys.includes(state.browseCat)) state.browseCat = keys.includes('vegetable') ? 'vegetable' : keys[0];
   $('#cat-tabs').innerHTML = keys.map((k) => `<button type="button" class="tab" data-cat="${k}" aria-pressed="${k === state.browseCat}">${esc(cats[k])}</button>`).join('');
-  const items = Object.entries(state.ingredients).filter(([, i]) => i.category === state.browseCat).sort((a, b) => fold(a[1].translit).localeCompare(fold(b[1].translit)));
+  const items = Object.entries(state.ingredients).filter(([, i]) => i.category === state.browseCat).sort((a, b) => fold(a[1].label_fr).localeCompare(fold(b[1].label_fr)));
   $('#cat-chips').innerHTML = items.map(([c, i]) => {
     const on = state.selected.has(c);
-    return `<li><button type="button" class="pick" data-pick="${esc(c)}" aria-pressed="${on}">${ingThumb(c)}<span class="pick__label"><span>${esc(plain(i.label_ja))}</span><small><span class="ar" lang="ar" dir="rtl">${esc(i.label_ar)}</span></small></span>${ICON.pickCheck}</button></li>`;
+    return `<li><button type="button" class="pick" data-pick="${esc(c)}" aria-pressed="${on}">${ingThumb(c)}<span class="pick__label"><span>${esc(plain(i.label_ja))}</span><small lang="fr">${esc(i.label_fr)}</small></span>${ICON.pickCheck}</button></li>`;
   }).join('');
 }
 
@@ -127,7 +126,7 @@ function renderList() {
     list.innerHTML = state.suggestions.map((s, n) => {
       const i = state.ingredients[s.canonical];
       const via = s.hit.kind === 'alias' ? `<b>${esc(s.hit.raw)}</b> · ` : '';
-      return `<li id="opt-${n}" class="opt" role="option" aria-selected="${n === state.active}" data-add="${esc(s.canonical)}">${ingThumb(s.canonical)}<div><div class="opt__name">${esc(i.label_ja)} <span class="opt__reading ar" lang="ar" dir="rtl">${esc(i.label_ar)}</span></div><div class="opt__sub">${via}<span class="rom">${esc(i.translit)}</span></div></div></li>`;
+      return `<li id="opt-${n}" class="opt" role="option" aria-selected="${n === state.active}" data-add="${esc(s.canonical)}">${ingThumb(s.canonical)}<div><div class="opt__name">${esc(i.label_ja)} <span class="opt__reading rom" lang="fr">${esc(i.label_fr)}</span></div><div class="opt__sub">${via}${i.label_wo ? `<span class="rom" lang="wo">${esc(i.label_wo)}</span>` : ''}</div></div></li>`;
     }).join('');
   }
   list.hidden = false;
@@ -196,7 +195,7 @@ function cardHtml(m, hasSel) {
   const ings = r.ingredients.map((x) => {
     const i = state.ingredients[x.canonical];
     const own = state.selected.has(x.canonical);
-    return `<li>${ingThumb(x.canonical, 'thumb thumb--md')}<div><div class="ing__ja">${esc(i.label_ja)}${x.required ? '' : '<span class="ing__flag ing__flag--opt">任意</span>'}${own ? '<span class="ing__flag ing__flag--own">手持ち</span>' : ''}</div><div class="ing__sub"><span class="ar" lang="ar" dir="rtl">${esc(i.label_ar)}</span> <span class="rom">${esc(i.translit)}</span></div></div><div class="ing__amt">${esc(x.amount_label)}</div></li>`;
+    return `<li>${ingThumb(x.canonical, 'thumb thumb--md')}<div><div class="ing__ja">${esc(i.label_ja)}${x.required ? '' : '<span class="ing__flag ing__flag--opt">任意</span>'}${own ? '<span class="ing__flag ing__flag--own">手持ち</span>' : ''}</div><div class="ing__sub"><span class="rom" lang="fr">${esc(i.label_fr)}</span>${i.label_wo ? ` <span class="rom" lang="wo">${esc(i.label_wo)}</span>` : ''}</div></div><div class="ing__amt">${esc(x.amount_label)}</div></li>`;
   }).join('');
   const sample = r.data_status === 'sample';
   const source = r.source_url
@@ -215,7 +214,7 @@ function cardHtml(m, hasSel) {
       <span class="tag tag--kind" data-kind="${r.source_kind}" title="${esc(kind.note_ja)}">${esc(kind.label_ja)}</span>`;
   const kindLine = `<p class="kind-note"><span>出典の種別:</span> <strong>${esc(kind.label_ja)}</strong> — ${esc(kind.note_ja)}</p>`;
   const basis = `<p class="kind-note"><span>地域の根拠:</span> ${esc(r.region_basis)}</p>`;
-  const orig = `<p class="card__orig"><span class="ar" lang="ar" dir="rtl">${esc(r.title_orig)}</span><span class="rom card__translit">${esc(r.title_translit)}</span></p>`;
+  const orig = `<p class="card__orig">${r.title_wo && fold(r.title_wo) !== fold(r.title_fr) ? `<span class="orig orig--wo" lang="wo">${esc(r.title_wo)}</span>` : ''}<span class="orig orig--fr" lang="fr">${esc(r.title_fr)}</span></p>`;
   return `<li><article class="card" data-slug="${esc(r.slug)}" data-region="${r.region}">
     <div class="card__media">${imgTag({ key: r.image_key, category: r.category, alt: isFallback ? `${r.title_kana}のイメージ（区分共通の代替イラスト）` : `${r.title_kana}の料理写真`, w: 184, h: 138 })}</div>
     <div class="card__head"><div class="card__titles"><h3 class="card__ja">${titleHtml(r)}</h3>${orig}
@@ -278,7 +277,7 @@ function bind() {
   input.addEventListener('input', () => { state.active = -1; renderList(); });
   input.addEventListener('focus', () => { if (input.value.trim()) renderList(); });
   input.addEventListener('keydown', (e) => {
-    if (e.isComposing) return; // IME conversion in progress (Japanese / Arabic input)
+    if (e.isComposing) return; // IME conversion in progress (Japanese input)
     if (e.key === 'ArrowDown') { e.preventDefault(); if ($('#ing-list').hidden) renderList(); moveActive(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); moveActive(-1); }
     else if (e.key === 'Enter') {
@@ -311,7 +310,7 @@ function bind() {
   });
   $('#f-name').value = state.name;
   $('#f-name').addEventListener('input', (e) => {
-    if (e.isComposing) return; // wait for the IME to commit (kana / Arabic input)
+    if (e.isComposing) return; // wait for the IME to commit (kana input)
     state.name = e.target.value; renderResults(); writeHash();
   });
   $('#f-name').addEventListener('compositionend', (e) => { state.name = e.target.value; renderResults(); writeHash(); });

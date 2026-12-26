@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# Remove ONLY this project's Docker leftovers (compose project "lebanese-recipes"). Dry-run by default.
+# Remove ONLY this project's Docker leftovers (compose project "senegalese-recipes"). Dry-run by default.
 #
 #   scripts/cleanup-docker.sh                 # dry-run: print what would be removed
 #   scripts/cleanup-docker.sh --apply         # actually remove (explicit names only)
 #   scripts/cleanup-docker.sh --list-targets  # print the name/label scope and exit (never calls docker)
 #
 # Scope (by exact name / label only — no prune commands, ever):
-#   containers : label com.docker.compose.project=lebanese-recipes  or name lebanese-recipes-*
-#   image      : lebanese-recipes-collector:local
-#   volumes    : lebanese-recipes_*  (compose-created)
-#   networks   : lebanese-recipes_*  (compose-created)
+#   containers : label com.docker.compose.project=senegalese-recipes  or name senegalese-recipes-*
+#   image      : senegalese-recipes-collector:local
+#   volumes    : senegalese-recipes_*  (compose-created)
+#   networks   : senegalese-recipes_*  (compose-created)
 # Never touched: shared base images (node, mcr.microsoft.com/playwright …), qmcgaw/gluetun, other projects.
 set -euo pipefail
 
-PROJECT="lebanese-recipes"
-IMAGE="lebanese-recipes-collector:local"
+PROJECT="senegalese-recipes"
+IMAGE="senegalese-recipes-collector:local"
 APPLY=0
 for a in "$@"; do
   case "$a" in

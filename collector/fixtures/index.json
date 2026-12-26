@@ -1,5 +1,5 @@
 {
-  "https://fixtures.example/recipe/hummus": { "html": "hummus.html", "images": { "https://fixtures.example/img/hummus.jpg": "images/hummus.jpg" } },
-  "https://fixtures.example/recipe/tabbouleh": { "html": "tabbouleh.html", "images": { "https://fixtures.example/img/tabbouleh.jpg": "images/tabbouleh.jpg" } },
-  "https://fixtures.example/recipe/mujaddara": { "html": "mujaddara.html", "images": {} }
+  "https://fixtures.example/recipe/mafe": { "html": "mafe.html", "images": { "https://fixtures.example/img/mafe.jpg": "images/mafe.jpg" } },
+  "https://fixtures.example/recipe/yassa": { "html": "yassa.html", "images": { "https://fixtures.example/img/yassa.jpg": "images/yassa.jpg" } },
+  "https://fixtures.example/recipe/ndambe": { "html": "ndambe.html", "images": {} }
 }

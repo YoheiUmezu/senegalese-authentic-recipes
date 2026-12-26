@@ -9,19 +9,20 @@
 export const SOURCE_KINDS = {
   official: { label_ja: '公的・文化観光機関', note_ja: '政府・観光省・自治体・国際機関・大学など、公的機関が公開している出典' },
   reference: { label_ja: '百科事典・クックブック', note_ja: 'Wikipedia・Wikibooks など、多数の編集者が出典付きで書く共同編集の事典・レシピ集（CC BY-SA）' },
-  blog: { label_ja: '料理サイト・個人', note_ja: 'レバノン料理の個人・家庭のレシピサイト（公的な裏付けはない。出典名と URL を明示）' },
+  blog: { label_ja: '料理サイト・個人', note_ja: 'セネガル・西アフリカ料理の情報サイト・個人や家庭のレシピサイト（公的な裏付けはない。出典名と URL を明示）' },
   sample: { label_ja: 'サンプル', note_ja: '自作の見本（収集した出典ではない・未検証）' },
 };
 export const SOURCE_KIND_ORDER = ['official', 'reference', 'blog', 'sample'];
 
 // Host table. Keep in sync with collector/seeds.txt (every seeded host must be decidable).
 const HOST_RULES = [
-  ['official', /(^|\.)gov\.lb$/],                                          // Lebanese government (ministries, Ministry of Tourism, …)
+  ['official', /(^|\.)gouv\.sn$|(^|\.)visitezlesenegal\.com$/],         // Senegalese government and the national tourism board (ASPT)
   ['official', /(^|\.)(unesco\.org|fao\.org|unwto\.org)$/],                // international bodies
-  ['official', /(^|\.)edu(\.[a-z]{2})?$|(^|\.)ac\.[a-z]{2}$|(^|\.)aub\.edu\.lb$/], // universities
+  ['official', /(^|\.)edu(\.[a-z]{2})?$|(^|\.)ac\.[a-z]{2}$|(^|\.)ucad\.sn$/], // universities
   ['reference', /(^|\.)(wikipedia|wikibooks|wikimedia|wikisource|wikidata)\.org$/],
   ['reference', /(^|\.)britannica\.com$/],
-  ['blog', /(^|\.)(mamaslebanesekitchen\.com|tasteofbeirut\.com|anissas\.com|196flavors\.com|lebanesetraveler\.com|lebanontraveler\.com)$/],
+  ['reference', /(^|\.)inter-reseaux\.org$/],                              // CNCR (farmers' federation) recipe booklet hosted by Inter-réseaux
+  ['blog', /(^|\.)(au-senegal\.com|afrifoodnetwork\.com|dumplingsandmore\.fr|whats4eats\.com|theafricangourmet\.com|seggfaye\.com|heritage\.sn)$/],
   ['blog', /(^|\.)(blogspot\.[a-z.]+|wordpress\.com|medium\.com|substack\.com|hatenablog\.com|ameblo\.jp|note\.com|tumblr\.com)$/],
   ['blog', /(^|\.)(cookpad\.com|allrecipes\.com|food\.com|recipetineats\.com|youtube\.com)$/],
 ];

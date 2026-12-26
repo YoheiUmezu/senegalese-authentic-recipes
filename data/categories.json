@@ -1,29 +1,27 @@
 {
   "ingredient_categories": {
-    "vegetable": "野菜",
-    "herb": "香草",
-    "legume": "豆",
-    "grain": "米・ブルグル・穀類",
-    "bread": "粉・パン・生地",
+    "vegetable": "野菜・根菜",
+    "herb": "香草・葉・茶",
+    "legume": "豆・落花生",
+    "grain": "米・ミレット・穀類",
+    "bread": "粉・パン",
     "meat": "肉",
     "seafood": "魚介",
     "dairy": "乳製品・卵",
-    "fruit-nut": "果実・ナッツ・種",
+    "fruit-nut": "果実・種",
     "spice": "香辛料",
     "condiment": "油・調味料",
-    "sweet": "甘味・シロップ",
-    "preserved": "漬物・保存食"
+    "sweet": "甘味",
+    "preserved": "発酵・干物・保存食"
   },
   "recipe_categories": {
-    "meze": "メゼ・前菜",
-    "salad": "サラダ",
-    "kibbeh-meat": "キッベ・肉料理",
-    "fish": "魚料理",
-    "stew": "煮込み（ヤハネ）",
-    "rice-bulgur": "米・ブルグル料理",
-    "flatbread": "パン・マナキーシュ",
-    "soup": "スープ",
-    "sweets": "伝統菓子",
-    "preserve": "乳製品・保存食・ソース"
+    "rice": "米料理",
+    "stew": "煮込み・ソース",
+    "fish": "魚介",
+    "meat-poultry": "肉・鶏肉",
+    "legume-veg": "豆・野菜",
+    "porridge": "粥・ミレット",
+    "fried-snack": "揚げ物・軽食",
+    "sweets-drinks": "伝統菓子・飲み物"
   }
 }

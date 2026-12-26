@@ -7,7 +7,7 @@ import path from 'node:path';
 import { startStaticServer } from './serve-static.mjs';
 
 export async function startLocalDist(distDir) {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lrd-dist-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'srd-dist-'));
   fs.cpSync(distDir, tmp, { recursive: true });
   const mediaRoot = path.join(tmp, 'media');
   const media = await startStaticServer(mediaRoot);

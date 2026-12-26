@@ -4,14 +4,14 @@ import { SOURCE_KIND_ORDER } from './source-kind.js';
 
 export { fold };
 
-/** Build the autocomplete index from ingredients.json (label_ja, label_ar, translit, canonical, every alias). */
+/** Build the autocomplete index from ingredients.json (label_ja, label_fr, label_wo, canonical, every alias). */
 export function buildIndex(ingredients) {
   return Object.entries(ingredients).map(([canonical, i]) => ({
     canonical,
     fields: [
       { text: fold(i.label_ja), raw: i.label_ja, kind: 'ja' },
-      { text: fold(i.label_ar), raw: i.label_ar, kind: 'ar' },
-      { text: fold(i.translit), raw: i.translit, kind: 'translit' },
+      { text: fold(i.label_fr), raw: i.label_fr, kind: 'fr' },
+      { text: fold(i.label_wo), raw: i.label_wo, kind: 'wo' },
       { text: fold(canonical), raw: canonical, kind: 'canonical' },
       ...i.aliases.map((a) => ({ text: fold(a), raw: a, kind: 'alias' })),
     ],
@@ -31,7 +31,7 @@ export function suggest(index, query, exclude = new Set(), limit = 8) {
       let rank = null;
       if (f.text === q) rank = 0;
       else if (f.text.startsWith(q)) rank = 1;
-      else if (nonAscii ? [...q].length >= 2 && f.text.includes(q) : q.length >= 3 && f.text.includes(q)) rank = 2; // Latin needs 3 chars; a single kana/kanji/Arabic letter is too loose as a substring
+      else if (nonAscii ? [...q].length >= 2 && f.text.includes(q) : q.length >= 3 && f.text.includes(q)) rank = 2; // Latin needs 3 chars; a single kana/kanji letter is too loose as a substring
       if (rank !== null && (!best || rank < best.rank)) best = { rank, hit: f };
     }
     if (best) out.push({ canonical: entry.canonical, rank: best.rank, hit: best.hit });
@@ -41,12 +41,12 @@ export function suggest(index, query, exclude = new Set(), limit = 8) {
 }
 
 /**
- * Dish-name search: katakana reading (title_kana), the whole Japanese title incl. its description (title_ja), the Arabic name (title_orig) and the
- * Latin transcription (title_translit). Input is folded like the ingredient search (hiragana → katakana, ー / spaces / ・ ignored, Arabic vowel marks and
- * Latin diacritics removed), so "ふむす", "フムス", "حمص", "hummus" and "ḥummuṣ" all find フムス. Several words (space separated) must all match.
+ * Dish-name search: katakana reading (title_kana), the whole Japanese title incl. its description (title_ja), the Wolof name (title_wo), the
+ * French name (title_fr) and the English / spelling variants (title_aliases). Input is folded like the ingredient search (hiragana → katakana, ー / spaces / ・ ignored,
+ * Latin diacritics removed), so "ちぇぶじぇん", "チェブジェン", "ceebu jën", "ceebu jen", "thieboudienne" and "Thiéboudienne" all find チェブジェン. Several words (space separated) must all match.
  */
 export function nameMatches(recipe, query) {
-  const hay = fold([recipe.title_kana ?? '', recipe.title_ja, recipe.title_orig ?? '', recipe.title_translit ?? ''].join(' '));
+  const hay = fold([recipe.title_kana ?? '', recipe.title_ja, recipe.title_wo ?? '', recipe.title_fr ?? '', ...(recipe.title_aliases ?? [])].join(' '));
   const words = String(query ?? '').normalize('NFKC').split(/[\s　]+/).map(fold).filter(Boolean);
   return words.length > 0 && words.every((w) => hay.includes(w));
 }
@@ -111,8 +111,8 @@ export function areasFor(regions, recipes, region = '') {
   return Object.entries(regions.areas).filter(([k]) => used.has(k));
 }
 
-/** Image URL resolution: R2_BASE_URL + "/" + image_key, plus the ordered fallback chain (all under lebanese/). */
+/** Image URL resolution: R2_BASE_URL + "/" + image_key, plus the ordered fallback chain (all under senegalese/). */
 export function imageChain(base, key, category) {
   const b = String(base ?? '').replace(/\/+$/, '');
-  return [`${b}/${key}`, `${b}/lebanese/fallbacks/${category}.webp`, `${b}/lebanese/fallbacks/recipe.webp`];
+  return [`${b}/${key}`, `${b}/senegalese/fallbacks/${category}.webp`, `${b}/senegalese/fallbacks/recipe.webp`];
 }

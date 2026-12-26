@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Generates all WebP media into web/public/media. EVERY output path lives under lebanese/ (recipes/, ingredients/, fallbacks/),
+// Generates all WebP media into web/public/media. EVERY output path lives under senegalese/ (recipes/, ingredients/, fallbacks/),
 // so the keys can be uploaded to the shared R2 bucket without touching the other projects' objects.
 // - Recipes: ONLY real, re-usable photos (originals at <originals>/recipes/<slug>.(jpg|png|webp), converted to 720×540 WebP).
-//   A recipe without a usable photo gets NO recipes/<slug>.webp: the app falls back to lebanese/fallbacks/<category>.webp.
+//   A recipe without a usable photo gets NO recipes/<slug>.webp: the app falls back to senegalese/fallbacks/<category>.webp.
 //   A photo whose licence/credit is not recorded (image_credit) must not be placed in originals/ — see docs/sources.md.
 //   (--placeholders writes a non-photographic placeholder for such recipes; only the sample/test build uses it.)
 // - Ingredients: one 192×192 thumbnail each (real original at <originals>/ingredients/<canonical>.* else a drawn placeholder).
-// - Fallbacks: one per ingredient category, per dish category, and lebanese/fallbacks/recipe.webp.
-// - Prune: *.webp under <out>/lebanese/{recipes,ingredients,fallbacks} that the served data does not reference are deleted, so the
+// - Fallbacks: one per ingredient category, per dish category, and senegalese/fallbacks/recipe.webp.
+// - Prune: *.webp under <out>/senegalese/{recipes,ingredients,fallbacks} that the served data does not reference are deleted, so the
 //   directory (and `media/upload-r2.mjs --dry-run`) lists exactly the keys the served data needs.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,10 +22,10 @@ const REAL_EXT = ['.jpg', '.jpeg', '.png', '.webp', '.avif'];
 function pruneMedia(out, keep) {
   const removed = [];
   for (const sub of ['recipes', 'ingredients', 'fallbacks']) {
-    const dir = path.join(out, 'lebanese', sub);
+    const dir = path.join(out, 'senegalese', sub);
     if (!fs.existsSync(dir)) continue;
     for (const f of fs.readdirSync(dir)) {
-      const key = `lebanese/${sub}/${f}`;
+      const key = `senegalese/${sub}/${f}`;
       if (f.endsWith('.webp') && !keep.has(key)) { fs.unlinkSync(path.join(dir, f)); removed.push(key); }
     }
   }
@@ -49,7 +49,7 @@ export async function generateMedia({
 
   for (const r of recipes) {
     // A recipe's photo always lives at recipes/<slug>.webp, even when the exported image_key already points at a category fallback.
-    const photoKey = `lebanese/recipes/${r.slug}.webp`;
+    const photoKey = `senegalese/recipes/${r.slug}.webp`;
     const file = path.join(out, photoKey);
     const real = findOriginal('recipes', r.slug);
     if (real) {
@@ -67,11 +67,11 @@ export async function generateMedia({
     keep.add(i.image_key);
     stats.ingredients++;
   }
-  const fb = (key) => path.join(out, 'lebanese', 'fallbacks', `${key}.webp`);
-  const fallback = async (key, spec, size) => { note(await svgToWebp(fallbackSvg({ key, ...spec }, size.width, size.height), fb(key))); keep.add(`lebanese/fallbacks/${key}.webp`); stats.fallbacks++; };
+  const fb = (key) => path.join(out, 'senegalese', 'fallbacks', `${key}.webp`);
+  const fallback = async (key, spec, size) => { note(await svgToWebp(fallbackSvg({ key, ...spec }, size.width, size.height), fb(key))); keep.add(`senegalese/fallbacks/${key}.webp`); stats.fallbacks++; };
   for (const [key, label] of Object.entries(categories.ingredient_categories)) await fallback(key, { label, kind: 'ingredient' }, SIZES.fallbackCategory);
   for (const [key, label] of Object.entries(categories.recipe_categories)) await fallback(key, { label, kind: 'course' }, SIZES.fallbackCourse);
-  await fallback('recipe', { label: 'レバノン料理辞典', kind: 'recipe' }, SIZES.fallbackCourse);
+  await fallback('recipe', { label: 'セネガル料理辞典', kind: 'recipe' }, SIZES.fallbackCourse);
   stats.pruned = pruneMedia(out, keep);
   return stats;
 }

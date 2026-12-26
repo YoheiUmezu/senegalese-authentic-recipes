@@ -31,7 +31,7 @@ export function startStaticServer(root, { host = '127.0.0.1', port = 0, cors = f
 
 // CLI: node scripts/serve-static.mjs <root> <host> <port>
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [root = 'web/dist', host = '127.0.0.1', port = '8094'] = process.argv.slice(2);
+  const [root = 'web/dist', host = '127.0.0.1', port = '8095'] = process.argv.slice(2);
   const { server, port: p } = await startStaticServer(path.resolve(root), { host, port: Number(port) });
   console.log(`serving ${root} on http://${host}:${p}/  (Ctrl-C to stop)`);
   for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => server.close(() => process.exit(0)));

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Idempotent Cloudflare R2 uploader (S3-compatible API) for the レバノン料理辞典 project.
+// Idempotent Cloudflare R2 uploader (S3-compatible API) for the セネガル料理辞典 project.
 //
 // SHARED BUCKET SAFETY: the bucket (italian-recipe) and its public URL are shared with other recipe projects whose objects live under
 // their own prefixes. This uploader therefore
-//   * only accepts keys that start with "lebanese/" (and match lebanese/(recipes|ingredients|fallbacks)/<name>.webp);
+//   * only accepts keys that start with "senegalese/" (and match senegalese/(recipes|ingredients|fallbacks)/<name>.webp);
 //     ANY other key makes the whole run refuse before a single request is made (exit 3);
-//   * has NO remove operation at all (put / head only) — it can add or overwrite lebanese/* objects, nothing else;
+//   * has NO remove operation at all (put / head only) — it can add or overwrite senegalese/* objects, nothing else;
 //   * defaults to --dry-run.
 //
 //   node media/upload-r2.mjs --dry-run            (DEFAULT: no network, lists what would be uploaded)
@@ -25,8 +25,8 @@ import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const KEY_PREFIX = 'lebanese/';
-export const KEY_RE = /^lebanese\/(?:recipes|ingredients|fallbacks)\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
+export const KEY_PREFIX = 'senegalese/';
+export const KEY_RE = /^senegalese\/(?:recipes|ingredients|fallbacks)\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
 export const DEFAULT_BUCKET = 'italian-recipe';
 export const DEFAULT_PUBLIC_URL = 'https://pub-620dfbea37484e3db86c6b716f7f07d8.r2.dev';
 const REQUIRED_ENV = ['R2_ACCOUNT_ID', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY', 'R2_BUCKET'];
@@ -47,7 +47,7 @@ export function listMedia(dir) {
   return out;
 }
 
-/** Keys that are NOT allowed to be uploaded (anything outside lebanese/…). Empty array = OK. */
+/** Keys that are NOT allowed to be uploaded (anything outside senegalese/…). Empty array = OK. */
 export function offendingKeys(items) {
   return items.filter((it) => !it.key.startsWith(KEY_PREFIX) || !KEY_RE.test(it.key)).map((it) => it.key);
 }
@@ -162,7 +162,7 @@ export async function main(argv = process.argv.slice(2), env = process.env, log 
   const items = listMedia(o.dir);
   const bad = offendingKeys(items);
   if (bad.length) {
-    log(`REFUSED: ${bad.length} key(s) are outside lebanese/ (the bucket is shared with the other recipe projects). Nothing was uploaded.`);
+    log(`REFUSED: ${bad.length} key(s) are outside senegalese/ (the bucket is shared with the other recipe projects). Nothing was uploaded.`);
     for (const k of bad.slice(0, 10)) log(`  not allowed: ${k}`);
     return 3;
   }

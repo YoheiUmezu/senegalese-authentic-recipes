@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# normalize → SQLite upsert & integrity check → JSON export → WebP placeholders → tests → web build
+# normalize → SQLite upsert & integrity check → JSON export → WebP placeholders → web build → tests
 # (+ screenshots with --screenshots). Local only: no VPN, no scraping, no R2 upload, no docker.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -11,15 +11,15 @@ if compgen -G "data/collected/*.json" > /dev/null; then SRC=data/collected; else
 echo "source: $SRC"
 step "1-3/6 normalize → SQLite + integrity check → JSON export"
 node pipeline/cli.mjs all --source "$SRC"
-step "4/6 WebP generation (sample placeholders under lebanese/)"
+step "4/6 WebP generation (sample placeholders under senegalese/)"
 node media/generate.mjs
-# image_key follows the photos that now exist under web/public/media/lebanese/recipes (a photo's recipe points at recipes/<slug>.webp, the rest at a category fallback): re-export (idempotent).
+# image_key follows the photos that now exist under web/public/media/senegalese/recipes (a photo's recipe points at recipes/<slug>.webp, the rest at a category fallback): re-export (idempotent).
 node pipeline/cli.mjs all --source "$SRC" > /dev/null
-step "5/6 tests"
-npm test --silent
-step "6/6 web production build"
+step "5/6 web production build"
 npx vite build web
-test -s web/dist/data/recipes.json && test -s web/dist/data/ingredients.json && test -f web/dist/media/lebanese/fallbacks/recipe.webp
-echo "dist contains data/*.json and media/lebanese/**: OK"
+test -s web/dist/data/recipes.json && test -s web/dist/data/ingredients.json && test -f web/dist/media/senegalese/fallbacks/recipe.webp
+echo "dist contains data/*.json and media/senegalese/**: OK"
+step "6/6 tests"
+npm test --silent
 if (( SHOTS )); then step "screenshots"; node scripts/screenshots.mjs; fi
 echo; echo "✔ all steps passed"

@@ -1,4 +1,4 @@
-// Step handling: every step is one Japanese string (the traditional procedure in the curator's own words, with the Arabic / transliterated term of a technique or tool in
+// Step handling: every step is one Japanese string (the traditional procedure in the curator's own words, with the Wolof / French term of a technique or tool in
 // parentheses; a short quotation only where the source's terms allow it, with the source named in the record). Notes/alternatives live ONLY in notes_alt (never in the steps).
 
 // Substitution / arrangement commentary that must not sit inside a step.

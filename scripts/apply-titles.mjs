@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Applies data/title-readings.json to source records: sets title_orig / title_translit / title_kana / title_ja for every record whose slug is in the table.
+// Applies data/title-readings.json to source records: sets title_wo / title_fr / title_aliases / title_kana / title_ja for every record whose slug is in the table.
 //   node scripts/apply-titles.mjs [--dir data/source] [--check]
 // --check only reports differences (exit 1 when any record differs) and writes nothing.
 import fs from 'node:fs';
@@ -23,8 +23,8 @@ for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
   for (const r of data) {
     const t = bySlug.get(r.slug);
     if (!t) continue;
-    const want = { title_orig: t.orig, title_translit: t.translit, title_kana: t.kana, title_ja: t.title_ja };
-    for (const [k, v] of Object.entries(want)) if (r[k] !== v) { diffs++; changed = true; if (!check) r[k] = v; else console.log(`${f}: ${r.slug}.${k}: ${r[k]} → ${v}`); }
+    const want = { title_wo: t.wo ?? '', title_fr: t.fr, title_aliases: t.aliases ?? [], title_kana: t.kana, title_ja: t.title_ja };
+    for (const [k, v] of Object.entries(want)) if (JSON.stringify(r[k]) !== JSON.stringify(v)) { diffs++; changed = true; if (!check) r[k] = v; else console.log(`${f}: ${r.slug}.${k}: ${r[k]} → ${v}`); }
   }
   if (changed && !check) fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
 }

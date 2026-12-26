@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../collector/fixtures/images');
 fs.mkdirSync(dir, { recursive: true });
-for (const [name, bg] of [['hummus', '#d9c7a1'], ['tabbouleh', '#8fa66f']]) {
+for (const [name, bg] of [['mafe', '#b88a52'], ['yassa', '#d6b24a']]) {
   await sharp({ create: { width: 640, height: 480, channels: 3, background: bg } }).jpeg().toFile(path.join(dir, `${name}.jpg`));
 }
 console.log('fixture images written');

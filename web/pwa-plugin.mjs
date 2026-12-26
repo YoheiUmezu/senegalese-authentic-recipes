@@ -17,7 +17,7 @@ function walk(dir, base = dir) {
 /** → { version, shell[], fresh[] } for a built dist directory (paths relative to the scope root). */
 export function collectPrecache(dist) {
   const all = walk(dist);
-  const shell = all.filter((f) => /^(assets|fonts|icons)\//.test(f) || /^media\/lebanese\/fallbacks\//.test(f));
+  const shell = all.filter((f) => /^(assets|fonts|icons)\//.test(f) || /^media\/senegalese\/fallbacks\//.test(f));
   const fresh = ['./', 'config.js', 'manifest.webmanifest', ...all.filter((f) => /^data\/[^/]+\.json$/.test(f))].filter((f) => f === './' || all.includes(f));
   const h = crypto.createHash('sha256');
   h.update(fs.readFileSync(path.join(HERE, 'sw.template.js')));
@@ -38,7 +38,7 @@ export function generateSw(dist) {
 export default function pwaPlugin() {
   let outDir;
   return {
-    name: 'lrd-pwa-sw',
+    name: 'srd-pwa-sw',
     apply: 'build',
     configResolved(cfg) { outDir = path.resolve(cfg.root, cfg.build.outDir); },
     closeBundle() { generateSw(outDir); },

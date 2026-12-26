@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Build (optional) and serve web/dist on 127.0.0.1 ONLY — never 0.0.0.0. Default port 8094.
+# Build (optional) and serve web/dist on 127.0.0.1 ONLY — never 0.0.0.0. Default port 8095.
 # Publishing to the tailnet is the operator's own step (this script never calls `tailscale`):
-#   tailscale serve --bg --https=<port> http://127.0.0.1:8094     # see docs/pre-live-checklist.md
+#   tailscale serve --bg --https=<port> http://127.0.0.1:8095     # see docs/pre-live-checklist.md
 #
-#   scripts/serve-local.sh [--port 8094] [--no-build] [--dry-run]
+#   scripts/serve-local.sh [--port 8095] [--no-build] [--dry-run]
 #   PORT=9000 scripts/serve-local.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 HOST="127.0.0.1"
-PORT="${PORT:-8094}"
+PORT="${PORT:-8095}"
 BUILD=1
 DRY=0
 while [[ $# -gt 0 ]]; do

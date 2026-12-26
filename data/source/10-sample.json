@@ -1,438 +1,344 @@
 [
   {
-    "slug": "hummus",
-    "title_kana": "フムス",
-    "title_ja": "フムス（ひよこ豆とタヒニのなめらかなペースト）",
-    "title_orig": "حمّص بالطحينة",
-    "title_translit": "ḥummuṣ bi-ṭaḥīna",
-    "region": "national",
-    "region_basis": "由来を特定の地域に絞れない料理として扱う（サンプルの仮置き）。",
-    "category": "meze",
+    "slug": "ceebu-jen",
+    "title_kana": "チェブジェン",
+    "title_ja": "チェブジェン（魚と野菜を炊き込んだセネガル風の米料理）",
+    "title_wo": "Ceebu jën",
+    "title_fr": "Thiéboudienne",
+    "title_aliases": [
+      "Thieboudienne",
+      "Thiebou dieune",
+      "Thiéboudiène",
+      "Riz au poisson",
+      "Ceebu jen"
+    ],
+    "region": "saint-louis-nord",
+    "area": "saint-louis",
+    "region_basis": "サンプルの仮置き（サン＝ルイの漁村が発祥とされる）。",
+    "category": "rice",
     "data_status": "sample",
     "source_url": null,
     "source_name": "自作サンプル（テスト用・未検証）",
     "source_tier": "blog",
-    "text_ja": "茹でたひよこ豆にタヒニとレモン、にんにくを合わせたなめらかなペースト。中東の食卓の前菜（メゼ）の定番。",
+    "text_ja": "白身魚と野菜をトマトの煮汁で煮て、その汁で米を炊き上げるセネガルの国民食。",
     "ingredients": [
       {
-        "name": "ひよこ豆（乾燥）",
+        "name": "白身魚（ティオフなど）",
         "required": true,
-        "amount_label": "250g"
+        "amount_label": "1尾"
       },
       {
-        "name": "タヒニ",
-        "required": true,
-        "amount_label": "120g"
-      },
-      {
-        "name": "レモン",
-        "required": true,
-        "amount_label": "2個"
-      },
-      {
-        "name": "にんにく",
-        "required": true,
-        "amount_label": "2かけ"
-      },
-      {
-        "name": "塩",
-        "required": true,
-        "amount_label": "小さじ1"
-      },
-      {
-        "name": "オリーブオイル",
-        "required": false,
-        "amount_label": "適量"
-      },
-      {
-        "name": "クミン",
-        "required": false,
-        "amount_label": "少々"
-      }
-    ],
-    "steps": [
-      "ひよこ豆（حمّص ḥummuṣ）をたっぷりの水に一晩浸し、水を替えてやわらかくなるまで茹でる。",
-      "茹でたひよこ豆とにんにく、塩を、すり鉢（مهباج mihbaj）で滑らかになるまで潰す。",
-      "タヒニ（طحينة ṭaḥīna）とレモン汁を加えて練り、茹で汁で好みの固さにのばす。",
-      "皿に広げて中央をくぼませ、オリーブ油をかけて供する。"
-    ],
-    "notes_alt": [
-      "市販の缶詰のひよこ豆は代用として使えるが、伝統の作り方は乾燥豆を茹でる。"
-    ]
-  },
-  {
-    "slug": "tabbouleh",
-    "title_kana": "タブーレ",
-    "title_ja": "タブーレ（パセリとブルグルのレモン風味サラダ）",
-    "title_orig": "تبّولة",
-    "title_translit": "tabbūle",
-    "area": "metn",
-    "region_basis": "サンプルの仮置き（テスト用）。",
-    "category": "salad",
-    "data_status": "sample",
-    "source_url": null,
-    "source_name": "自作サンプル（テスト用・未検証）",
-    "source_tier": "blog",
-    "text_ja": "パセリが主役の、ブルグルとトマトのレモン風味サラダ。",
-    "ingredients": [
-      {
-        "name": "パセリ",
-        "required": true,
-        "amount_label": "4束"
-      },
-      {
-        "name": "トマト",
-        "required": true,
-        "amount_label": "4個"
-      },
-      {
-        "name": "ブルグル（細挽き）",
-        "required": true,
-        "amount_label": "大さじ3"
-      },
-      {
-        "name": "ミント",
-        "required": true,
-        "amount_label": "1束"
-      },
-      {
-        "name": "青ねぎ",
-        "required": true,
-        "amount_label": "4本"
-      },
-      {
-        "name": "レモン",
-        "required": true,
-        "amount_label": "2個"
-      },
-      {
-        "name": "オリーブオイル",
-        "required": true,
-        "amount_label": "大さじ4"
-      },
-      {
-        "name": "塩",
-        "required": true,
-        "amount_label": "適量"
-      },
-      {
-        "name": "オールスパイス",
-        "required": false,
-        "amount_label": "少々"
-      }
-    ],
-    "steps": [
-      "ブルグル（برغل burghul）を洗い、刻んだトマトの汁に浸してふやかす。",
-      "パセリとミント（نعناع naʿnāʿ）をごく細かく刻み、青ねぎも刻む。",
-      "全体をレモン汁・オリーブ油・塩で和え、供する直前に混ぜる。"
-    ],
-    "notes_alt": []
-  },
-  {
-    "slug": "fattoush",
-    "title_kana": "ファトゥーシュ",
-    "title_ja": "ファトゥーシュ（揚げパンとスマックの野菜サラダ）",
-    "title_orig": "فتّوش",
-    "title_translit": "fattūsh",
-    "region": "national",
-    "region_basis": "由来を特定の地域に絞れない料理として扱う（サンプルの仮置き）。",
-    "category": "salad",
-    "data_status": "sample",
-    "source_url": null,
-    "source_name": "自作サンプル（テスト用・未検証）",
-    "source_tier": "blog",
-    "text_ja": "揚げたパンの食感とスマックの酸味が特徴の、野菜のサラダ。",
-    "ingredients": [
-      {
-        "name": "ロメインレタス",
-        "required": true,
-        "amount_label": "1個"
-      },
-      {
-        "name": "トマト",
-        "required": true,
-        "amount_label": "3個"
-      },
-      {
-        "name": "きゅうり",
-        "required": true,
-        "amount_label": "2本"
-      },
-      {
-        "name": "ラディッシュ",
-        "required": true,
-        "amount_label": "6個"
-      },
-      {
-        "name": "青ねぎ",
-        "required": true,
-        "amount_label": "4本"
-      },
-      {
-        "name": "ピタ（アラブパン）",
-        "required": true,
-        "amount_label": "2枚"
-      },
-      {
-        "name": "スマック",
-        "required": true,
-        "amount_label": "大さじ1"
-      },
-      {
-        "name": "レモン",
-        "required": true,
-        "amount_label": "1個"
-      },
-      {
-        "name": "オリーブオイル",
-        "required": true,
-        "amount_label": "大さじ4"
-      },
-      {
-        "name": "ざくろの濃縮シロップ",
-        "required": false,
-        "amount_label": "小さじ1"
-      },
-      {
-        "name": "スベリヒユ",
-        "required": false,
-        "amount_label": "ひとつかみ"
-      }
-    ],
-    "steps": [
-      "ピタを小さくちぎり、油で揚げるかオーブンで焼いてカリッとさせる。",
-      "野菜を食べやすく切り、スマック（سماق summāq）、レモン汁、オリーブ油で作ったドレッシングで和える。",
-      "食べる直前にパンを加えて混ぜる。"
-    ],
-    "notes_alt": []
-  },
-  {
-    "slug": "mujaddara",
-    "title_kana": "ムジャッダラ",
-    "title_ja": "ムジャッダラ（レンズ豆とブルグルと揚げ玉ねぎの料理）",
-    "title_orig": "مجدّرة",
-    "title_translit": "mujaddara",
-    "region": "national",
-    "region_basis": "由来を特定の地域に絞れない料理として扱う（サンプルの仮置き）。",
-    "category": "rice-bulgur",
-    "data_status": "sample",
-    "source_url": null,
-    "source_name": "自作サンプル（テスト用・未検証）",
-    "source_tier": "blog",
-    "text_ja": "レンズ豆とブルグル、茶色く揚げた玉ねぎを合わせる料理。肉を使わない家庭料理。",
-    "ingredients": [
-      {
-        "name": "茶レンズ豆",
-        "required": true,
-        "amount_label": "1カップ"
-      },
-      {
-        "name": "ブルグル（粗挽き）",
-        "required": true,
-        "amount_label": "1カップ"
-      },
-      {
-        "name": "玉ねぎ",
-        "required": true,
-        "amount_label": "4個"
-      },
-      {
-        "name": "オリーブオイル",
-        "required": true,
-        "amount_label": "1/2カップ"
-      },
-      {
-        "name": "塩",
-        "required": true,
-        "amount_label": "適量"
-      },
-      {
-        "name": "クミン",
-        "required": false,
-        "amount_label": "小さじ1"
-      }
-    ],
-    "steps": [
-      "レンズ豆（عدس ʿadas）を洗い、水からやわらかくなる手前まで茹でる。",
-      "玉ねぎを薄切りにして、深い茶色になるまでじっくり揚げ焼きにする。",
-      "ブルグルと玉ねぎの半量を茹でたレンズ豆に加え、蓋をして水気がなくなるまで炊く。",
-      "残りの玉ねぎをのせて供する。"
-    ],
-    "notes_alt": []
-  },
-  {
-    "slug": "toum",
-    "title_kana": "トゥーム",
-    "title_ja": "トゥーム（にんにくと油と酸味のなめらかなソース）",
-    "title_orig": "ثوم",
-    "title_translit": "tūm",
-    "region": "national",
-    "region_basis": "由来を特定の地域に絞れない料理として扱う（サンプルの仮置き）。",
-    "category": "preserve",
-    "data_status": "sample",
-    "source_url": null,
-    "source_name": "自作サンプル（テスト用・未検証）",
-    "source_tier": "blog",
-    "text_ja": "にんにくと油とレモンで作る、白くなめらかなソース。焼き鶏に添える。",
-    "ingredients": [
-      {
-        "name": "にんにく",
-        "required": true,
-        "amount_label": "1玉"
-      },
-      {
-        "name": "サラダ油（揚げ油）",
-        "required": true,
-        "amount_label": "1カップ"
-      },
-      {
-        "name": "レモン",
-        "required": true,
-        "amount_label": "1個"
-      },
-      {
-        "name": "塩",
-        "required": true,
-        "amount_label": "小さじ1"
-      },
-      {
-        "name": "氷",
-        "required": false,
-        "amount_label": "少々"
-      }
-    ],
-    "steps": [
-      "にんにくの芽を除いて塩とすり潰し、白いペースト状にする。",
-      "油を細い糸のように少しずつ加えながら、乳化させるように練り続ける。",
-      "レモン汁を加えて固さを整える。"
-    ],
-    "notes_alt": []
-  },
-  {
-    "slug": "kafta",
-    "title_kana": "カフタ",
-    "title_ja": "カフタ（香辛料とパセリを混ぜた挽き肉の串焼き）",
-    "title_orig": "كفتة مشوية",
-    "title_translit": "kafta mashwiyye",
-    "area": "beirut",
-    "region_basis": "サンプルの仮置き（テスト用）。",
-    "category": "kibbeh-meat",
-    "data_status": "sample",
-    "source_url": null,
-    "source_name": "自作サンプル（テスト用・未検証）",
-    "source_tier": "blog",
-    "text_ja": "羊の挽き肉に玉ねぎとパセリ、香辛料を練り込んで串焼きにする。",
-    "ingredients": [
-      {
-        "name": "ラム挽き肉",
+        "name": "米（長粒米）",
         "required": true,
         "amount_label": "500g"
       },
       {
+        "name": "トマトペースト",
+        "required": true,
+        "amount_label": "大さじ3"
+      },
+      {
+        "name": "玉ねぎ",
+        "required": true,
+        "amount_label": "2個"
+      },
+      {
+        "name": "にんにく",
+        "required": true,
+        "amount_label": "3かけ"
+      },
+      {
+        "name": "パセリ",
+        "required": true,
+        "amount_label": "ひとつかみ"
+      },
+      {
+        "name": "ニンジン",
+        "required": true,
+        "amount_label": "2本"
+      },
+      {
+        "name": "キャベツ",
+        "required": true,
+        "amount_label": "¼個"
+      },
+      {
+        "name": "キャッサバ",
+        "required": true,
+        "amount_label": "1本"
+      },
+      {
+        "name": "ナス",
+        "required": true,
+        "amount_label": "2本"
+      },
+      {
+        "name": "唐辛子（激辛）",
+        "required": true,
+        "amount_label": "1本"
+      },
+      {
+        "name": "ゲッジ（発酵乾燥魚）",
+        "required": false,
+        "amount_label": "少々"
+      },
+      {
+        "name": "ケティアク（発酵干し魚）",
+        "required": false,
+        "amount_label": "少々"
+      },
+      {
+        "name": "タマリンド",
+        "required": false,
+        "amount_label": "少々"
+      },
+      {
+        "name": "植物油",
+        "required": true,
+        "amount_label": "150ml"
+      },
+      {
+        "name": "塩",
+        "required": true,
+        "amount_label": "適量"
+      }
+    ],
+    "steps": [
+      "魚（jën）の腹に、パセリとにんにく、唐辛子を刻んだ詰め物（rof ロフ）を挟み込む。",
+      "鍋で玉ねぎを油で炒め、トマトペーストと水を加えて煮汁を作り、魚を入れて軽く火を通して取り出す。",
+      "同じ煮汁で野菜を柔らかく煮て取り出し、煮汁を残す。",
+      "洗った米を残した煮汁で炊き、底にできたおこげ（xooñ ホーニュ）を大切にして盛り付ける。"
+    ],
+    "notes_alt": [
+      "固形ブイヨンで味を補う家庭もあるが、伝統の作り方は魚と発酵魚の旨みを使う。"
+    ]
+  },
+  {
+    "slug": "yassa-poulet",
+    "title_kana": "ヤッサ・プレ",
+    "title_ja": "ヤッサ・プレ（玉ねぎとレモンで煮込んだ鶏肉）",
+    "title_wo": "Yassa ginaar",
+    "title_fr": "Poulet yassa",
+    "title_aliases": [
+      "Chicken yassa",
+      "Yassa poulet",
+      "Yassa au poulet",
+      "Yassa"
+    ],
+    "region": "casamance-sud",
+    "area": "ziguinchor",
+    "region_basis": "サンプルの仮置き（カザマンス発祥とされる）。",
+    "category": "meat-poultry",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "自作サンプル（テスト用・未検証）",
+    "source_tier": "blog",
+    "text_ja": "たっぷりの玉ねぎとレモン、マスタードに漬けた鶏を焼いて煮込み、白いご飯にかける。",
+    "ingredients": [
+      {
+        "name": "鶏肉",
+        "required": true,
+        "amount_label": "1羽"
+      },
+      {
+        "name": "玉ねぎ",
+        "required": true,
+        "amount_label": "1kg"
+      },
+      {
+        "name": "レモン",
+        "required": true,
+        "amount_label": "4個"
+      },
+      {
+        "name": "マスタード",
+        "required": true,
+        "amount_label": "大さじ2"
+      },
+      {
+        "name": "にんにく",
+        "required": true,
+        "amount_label": "3かけ"
+      },
+      {
+        "name": "唐辛子（激辛）",
+        "required": true,
+        "amount_label": "1本"
+      },
+      {
+        "name": "植物油",
+        "required": true,
+        "amount_label": "100ml"
+      },
+      {
+        "name": "塩",
+        "required": true,
+        "amount_label": "適量"
+      },
+      {
+        "name": "黒こしょう",
+        "required": false,
+        "amount_label": "少々"
+      },
+      {
+        "name": "ローリエ",
+        "required": false,
+        "amount_label": "1枚"
+      }
+    ],
+    "steps": [
+      "鶏をレモン汁・マスタード・にんにくと玉ねぎの輪切りに数時間漬ける（marinade マリナード）。",
+      "鶏肉を取り出して炭火か鍋で焼き色をつける。",
+      "玉ねぎを油で柔らかくなるまで煮て、漬け汁と焼いた鶏を戻し、汁気が濃くなるまで煮る。",
+      "白いご飯に添える。"
+    ],
+    "notes_alt": [
+      "固形ブイヨンを加える家庭もある。"
+    ]
+  },
+  {
+    "slug": "thiere",
+    "title_kana": "チェレ",
+    "title_ja": "チェレ（ミレットのクスクスを蒸した料理）",
+    "title_wo": "Cere",
+    "title_fr": "Thiéré",
+    "title_aliases": [
+      "Thieré",
+      "Thiere",
+      "Couscous de mil",
+      "Ceere"
+    ],
+    "region": "sine-saloum-centre",
+    "area": "fatick",
+    "region_basis": "サンプルの仮置き（セレールの料理とされる）。",
+    "category": "porridge",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "自作サンプル（テスト用・未検証）",
+    "source_tier": "blog",
+    "text_ja": "ミレットの粒を湿らせて蒸し、ソースや発酵乳を添えて食べるセネガル中部の主食。",
+    "ingredients": [
+      {
+        "name": "ミレットのクスクス（ティエレ）",
+        "required": true,
+        "amount_label": "500g"
+      },
+      {
+        "name": "発酵乳（レ・カイエ）",
+        "required": true,
+        "amount_label": "500ml"
+      },
+      {
+        "name": "砂糖",
+        "required": false,
+        "amount_label": "大さじ3"
+      },
+      {
+        "name": "塩",
+        "required": true,
+        "amount_label": "少々"
+      }
+    ],
+    "steps": [
+      "ミレットのクスクス（cere ceré）を水で湿らせ、蒸し器（couscoussier クスクスィエ）で蒸す。",
+      "途中でほぐして空気を入れ、もう一度蒸す。",
+      "器に盛り、甘みを付けた発酵乳をかけて食べる。"
+    ],
+    "notes_alt": []
+  },
+  {
+    "slug": "domoda",
+    "title_kana": "ドモダ",
+    "title_ja": "ドモダ（ピーナッツペーストで煮込んだ肉と野菜のシチュー）",
+    "title_wo": "Domoda",
+    "title_fr": "Domoda",
+    "title_aliases": [
+      "Domodah",
+      "Peanut stew",
+      "Mafé de Gambie"
+    ],
+    "region": "est-interieur",
+    "area": "tambacounda",
+    "region_basis": "サンプルの仮置き（東部の料理とされる）。",
+    "category": "stew",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "自作サンプル（テスト用・未検証）",
+    "source_tier": "blog",
+    "text_ja": "ピーナッツペーストとトマトで牛肉と根菜を煮込み、ご飯にかけるシチュー。",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "required": true,
+        "amount_label": "500g"
+      },
+      {
+        "name": "ピーナッツペースト",
+        "required": true,
+        "amount_label": "大さじ5"
+      },
+      {
         "name": "玉ねぎ",
         "required": true,
         "amount_label": "1個"
       },
       {
-        "name": "パセリ",
+        "name": "トマトペースト",
         "required": true,
-        "amount_label": "1束"
+        "amount_label": "大さじ2"
       },
       {
-        "name": "オールスパイス",
+        "name": "サツマイモ",
         "required": true,
-        "amount_label": "小さじ1"
+        "amount_label": "2本"
       },
       {
-        "name": "シナモン",
+        "name": "カボチャ",
+        "required": true,
+        "amount_label": "¼個"
+      },
+      {
+        "name": "唐辛子（激辛）",
         "required": false,
-        "amount_label": "少々"
+        "amount_label": "1本"
+      },
+      {
+        "name": "植物油",
+        "required": true,
+        "amount_label": "大さじ3"
       },
       {
         "name": "塩",
         "required": true,
-        "amount_label": "小さじ1"
-      },
-      {
-        "name": "黒こしょう",
-        "required": true,
-        "amount_label": "少々"
-      }
-    ],
-    "steps": [
-      "玉ねぎとパセリをごく細かく刻む。",
-      "挽き肉と香味野菜、スパイス、塩を、粘りが出るまでよく練る。",
-      "串に細長く握りつけ、炭火か網で転がしながら焼く。"
-    ],
-    "notes_alt": []
-  },
-  {
-    "slug": "halawet-el-jibn",
-    "title_kana": "ハラーウェット・ジブン",
-    "title_ja": "ハラーウェット・ジブン（チーズ生地にアシュタとシロップを添えた菓子）",
-    "title_orig": "حلاوة الجبن",
-    "title_translit": "ḥalāwat al-jibn",
-    "area": "tripoli",
-    "region_basis": "サンプルの仮置き（テスト用）。",
-    "category": "sweets",
-    "data_status": "sample",
-    "source_url": null,
-    "source_name": "自作サンプル（テスト用・未検証）",
-    "source_tier": "blog",
-    "text_ja": "セモリナ粉とチーズの生地を巻いた、シロップがけの菓子。",
-    "ingredients": [
-      {
-        "name": "セモリナ粉",
-        "required": true,
-        "amount_label": "1カップ"
-      },
-      {
-        "name": "アッカーウィ（塩抜きチーズ）",
-        "required": true,
-        "amount_label": "250g"
-      },
-      {
-        "name": "砂糖",
-        "required": true,
-        "amount_label": "1カップ"
-      },
-      {
-        "name": "水",
-        "required": true,
-        "amount_label": "2カップ"
-      },
-      {
-        "name": "オレンジフラワーウォーター",
-        "required": true,
-        "amount_label": "小さじ1"
-      },
-      {
-        "name": "クリーム（アシュタ）",
-        "required": false,
         "amount_label": "適量"
       }
     ],
     "steps": [
-      "砂糖と水でシロップ（قطر qaṭr）を作り、オレンジフラワーウォーターで香りをつける。",
-      "セモリナ粉を水で煮て練り、塩抜きしたチーズを加えて溶かしながら混ぜる。",
-      "生地を巻いて切り、アシュタを添えてシロップをかけて供する。"
+      "牛肉を玉ねぎと油で炒め、水を加えて柔らかくなるまで煮る。",
+      "トマトペーストを溶き、野菜を加えて煮る。",
+      "ピーナッツペースト（tiga ティガ）を湯で溶いて加え、油が浮くまで煮詰める。"
     ],
     "notes_alt": []
   },
   {
-    "slug": "sfiha-baalbakiyeh",
-    "title_kana": "スフィーハ・バアルバキーヤ",
-    "title_ja": "スフィーハ・バアルバキーヤ（羊肉と玉ねぎをのせたバアルベックの肉パイ）",
-    "title_orig": "صفيحة بعلبكيّة",
-    "title_translit": "ṣfīḥa baʿlabakkiyya",
-    "area": "baalbek",
-    "region_basis": "サンプルの仮置き（テスト用）。",
-    "category": "flatbread",
+    "slug": "fataya",
+    "title_kana": "ファタヤ",
+    "title_ja": "ファタヤ（魚や肉を詰めて揚げた半月形のパイ）",
+    "title_wo": "Fataya",
+    "title_fr": "Fataya",
+    "title_aliases": [
+      "Fatayer",
+      "Pastel"
+    ],
+    "region": "dakar-cap-vert",
+    "area": "dakar",
+    "region_basis": "サンプルの仮置き。",
+    "category": "fried-snack",
     "data_status": "sample",
     "source_url": null,
     "source_name": "自作サンプル（テスト用・未検証）",
     "source_tier": "blog",
-    "text_ja": "羊肉と玉ねぎをのせた小さな肉パイ。",
+    "text_ja": "小麦粉の生地に魚と玉ねぎのフィリングを詰め、半月形に折って揚げた軽食。",
     "ingredients": [
       {
         "name": "小麦粉",
@@ -440,34 +346,29 @@
         "amount_label": "500g"
       },
       {
-        "name": "イースト",
-        "required": true,
-        "amount_label": "小さじ2"
-      },
-      {
-        "name": "ラム挽き肉",
+        "name": "白身魚（ティオフなど）",
         "required": true,
         "amount_label": "300g"
       },
       {
         "name": "玉ねぎ",
         "required": true,
-        "amount_label": "1個"
+        "amount_label": "2個"
       },
       {
-        "name": "トマト",
+        "name": "パセリ",
         "required": true,
-        "amount_label": "1個"
-      },
-      {
-        "name": "ざくろの濃縮シロップ",
-        "required": true,
-        "amount_label": "大さじ1"
-      },
-      {
-        "name": "松の実",
-        "required": false,
         "amount_label": "少々"
+      },
+      {
+        "name": "唐辛子（激辛）",
+        "required": false,
+        "amount_label": "1本"
+      },
+      {
+        "name": "植物油",
+        "required": true,
+        "amount_label": "揚げ油"
       },
       {
         "name": "塩",
@@ -476,110 +377,329 @@
       }
     ],
     "steps": [
-      "小麦粉、イースト、塩、水を練って生地をつくり、発酵させる。",
-      "挽き肉、刻んだ玉ねぎとトマト、ざくろの濃縮シロップ、塩を混ぜて具にする。",
-      "生地を小さな円形か四角にのばして具をのせ、高温のオーブンで焼く。"
+      "小麦粉に水と塩、油少々を加えて生地を練り、休ませる。",
+      "魚と玉ねぎ、パセリ、唐辛子を刻んで炒め、フィリングにする。",
+      "生地を丸く伸ばして具をのせ、半月形に閉じる。",
+      "熱した油できつね色に揚げる。"
     ],
     "notes_alt": []
   },
   {
-    "slug": "sayyadiyeh",
-    "title_kana": "サイヤーディーヤ",
-    "title_ja": "サイヤーディーヤ（白身魚と玉ねぎ風味の炊き込みご飯）",
-    "title_orig": "صيّاديّة",
-    "title_translit": "ṣayyādiyya",
-    "area": "sidon",
-    "region_basis": "サンプルの仮置き（テスト用）。",
-    "category": "rice-bulgur",
+    "slug": "soupou-kandja",
+    "title_kana": "スプ・カンジャ",
+    "title_ja": "スプ・カンジャ（オクラと魚介を煮込んだ赤いスープ）",
+    "title_wo": "Supu kanja",
+    "title_fr": "Soupou kandja",
+    "title_aliases": [
+      "Soupe kandia",
+      "Soupou kandia",
+      "Supukanja",
+      "Okra stew",
+      "Soupe de gombo"
+    ],
+    "region": "national",
+    "region_basis": "特定の地域に絞れない料理として扱う（サンプルの仮置き）。",
+    "category": "fish",
     "data_status": "sample",
     "source_url": null,
     "source_name": "自作サンプル（テスト用・未検証）",
     "source_tier": "blog",
-    "text_ja": "魚と茶色の玉ねぎで炊く、香辛料の効いた炊き込みご飯。",
+    "text_ja": "オクラ、パーム油、干し魚と燻製魚を煮込んだ、とろみのあるスープ。",
     "ingredients": [
       {
-        "name": "白身魚",
+        "name": "オクラ",
         "required": true,
-        "amount_label": "600g"
+        "amount_label": "300g"
       },
       {
-        "name": "米（短粒米）",
+        "name": "パーム油（赤）",
         "required": true,
-        "amount_label": "2カップ"
+        "amount_label": "100ml"
+      },
+      {
+        "name": "燻製魚",
+        "required": true,
+        "amount_label": "200g"
+      },
+      {
+        "name": "干しエビ",
+        "required": false,
+        "amount_label": "大さじ3"
       },
       {
         "name": "玉ねぎ",
         "required": true,
-        "amount_label": "4個"
+        "amount_label": "1個"
       },
       {
-        "name": "クミン",
+        "name": "唐辛子（激辛）",
         "required": true,
-        "amount_label": "小さじ2"
+        "amount_label": "1本"
       },
       {
-        "name": "サラダ油（揚げ油）",
+        "name": "塩",
         "required": true,
-        "amount_label": "1/2カップ"
+        "amount_label": "適量"
+      }
+    ],
+    "steps": [
+      "オクラを刻み、玉ねぎ・唐辛子と水で煮る。",
+      "燻製魚と干しエビを加えて煮込む。",
+      "パーム油（diw nen）を加え、とろみと赤い色が出るまで煮る。",
+      "ご飯と一緒に供する。"
+    ],
+    "notes_alt": []
+  },
+  {
+    "slug": "ndambe",
+    "title_kana": "ンダンベ",
+    "title_ja": "ンダンベ（ササゲの煮込みをパンにはさんだ朝食）",
+    "title_wo": "Ndambe",
+    "title_fr": "Ndambé",
+    "title_aliases": [
+      "Ndambe",
+      "Haricots niébé",
+      "Black-eyed pea stew"
+    ],
+    "region": "national",
+    "region_basis": "特定の地域に絞れない料理として扱う（サンプルの仮置き）。",
+    "category": "legume-veg",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "自作サンプル（テスト用・未検証）",
+    "source_tier": "blog",
+    "text_ja": "柔らかく煮たササゲを玉ねぎと油で味付けし、バゲットにはさむ朝食。",
+    "ingredients": [
+      {
+        "name": "ササゲ（ブラックアイドピー）",
+        "required": true,
+        "amount_label": "300g"
       },
       {
-        "name": "松の実",
+        "name": "玉ねぎ",
+        "required": true,
+        "amount_label": "2個"
+      },
+      {
+        "name": "植物油",
+        "required": true,
+        "amount_label": "大さじ4"
+      },
+      {
+        "name": "唐辛子（激辛）",
+        "required": false,
+        "amount_label": "1本"
+      },
+      {
+        "name": "バゲット（パン）",
+        "required": false,
+        "amount_label": "1本"
+      },
+      {
+        "name": "塩",
+        "required": true,
+        "amount_label": "適量"
+      }
+    ],
+    "steps": [
+      "ササゲ（ñebbe ニェベ）を柔らかくなるまで煮る。",
+      "玉ねぎを油で炒めて煮汁と合わせ、豆を加えて煮詰める。",
+      "バゲットに挟むか、パンに添えて食べる。"
+    ],
+    "notes_alt": [
+      "缶詰の豆でも作れるが、伝統の作り方は乾燥豆を煮る。"
+    ]
+  },
+  {
+    "slug": "bissap",
+    "title_kana": "ビサップ",
+    "title_ja": "ビサップ（ハイビスカスの花を煮出した赤い冷たい飲み物）",
+    "title_wo": "Bisaab",
+    "title_fr": "Bissap",
+    "title_aliases": [
+      "Hibiscus juice",
+      "Jus de bissap",
+      "Wonjo",
+      "Bissap rouge"
+    ],
+    "region": "national",
+    "region_basis": "特定の地域に絞れない料理として扱う（サンプルの仮置き）。",
+    "category": "sweets-drinks",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "自作サンプル（テスト用・未検証）",
+    "source_tier": "blog",
+    "text_ja": "ハイビスカスの萼を煮出し、砂糖とミントで味付けして冷やした飲み物。",
+    "ingredients": [
+      {
+        "name": "ハイビスカス（ローゼル）",
+        "required": true,
+        "amount_label": "100g"
+      },
+      {
+        "name": "水",
+        "required": true,
+        "amount_label": "1L"
+      },
+      {
+        "name": "砂糖",
+        "required": true,
+        "amount_label": "150g"
+      },
+      {
+        "name": "ミント",
+        "required": false,
+        "amount_label": "ひとつかみ"
+      },
+      {
+        "name": "オレンジフラワーウォーター",
+        "required": false,
+        "amount_label": "少々"
+      }
+    ],
+    "steps": [
+      "乾燥したハイビスカスの萼（bissap）を洗い、水で煮出す。",
+      "こして砂糖を溶かし、ミントなどで香りをつける。",
+      "よく冷やして供する。"
+    ],
+    "notes_alt": []
+  },
+  {
+    "slug": "mafe",
+    "title_kana": "マフェ",
+    "title_ja": "マフェ（ピーナッツのソースで肉と野菜を煮込んだシチュー）",
+    "title_wo": "",
+    "title_fr": "Mafé",
+    "title_aliases": [
+      "Maafe",
+      "Maffe",
+      "Peanut stew",
+      "Sauce arachide",
+      "Ragoût d'arachide"
+    ],
+    "region": "national",
+    "region_basis": "特定の地域に絞れない料理として扱う（サンプルの仮置き）。",
+    "category": "stew",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "自作サンプル（テスト用・未検証）",
+    "source_tier": "blog",
+    "text_ja": "牛肉や羊肉とジャガイモ、ニンジンをピーナッツペーストでとろりと煮込み、白いご飯と食べる。",
+    "ingredients": [
+      {
+        "name": "羊肉",
+        "required": true,
+        "amount_label": "500g"
+      },
+      {
+        "name": "ピーナッツペースト",
+        "required": true,
+        "amount_label": "大さじ5"
+      },
+      {
+        "name": "玉ねぎ",
+        "required": true,
+        "amount_label": "2個"
+      },
+      {
+        "name": "トマトペースト",
+        "required": true,
+        "amount_label": "大さじ2"
+      },
+      {
+        "name": "ジャガイモ",
+        "required": true,
+        "amount_label": "2個"
+      },
+      {
+        "name": "ニンジン",
+        "required": true,
+        "amount_label": "2本"
+      },
+      {
+        "name": "キャベツ",
+        "required": false,
+        "amount_label": "¼個"
+      },
+      {
+        "name": "植物油",
+        "required": true,
+        "amount_label": "大さじ3"
+      },
+      {
+        "name": "唐辛子（激辛）",
+        "required": false,
+        "amount_label": "1本"
+      },
+      {
+        "name": "塩",
+        "required": true,
+        "amount_label": "適量"
+      }
+    ],
+    "steps": [
+      "肉を玉ねぎと油で焼き付け、水を加えて煮る。",
+      "トマトペーストと野菜を加える。",
+      "ピーナッツペーストを湯で溶いて加え、油が浮いてとろみがつくまで煮込む。",
+      "白いご飯にかける。"
+    ],
+    "notes_alt": []
+  },
+  {
+    "slug": "lakh",
+    "title_kana": "ラック",
+    "title_ja": "ラック（ミレット粥に発酵乳を合わせた甘い粥）",
+    "title_wo": "Laax",
+    "title_fr": "Lakh",
+    "title_aliases": [
+      "Laax",
+      "Lakh",
+      "Millet porridge"
+    ],
+    "region": "national",
+    "region_basis": "特定の地域に絞れない料理として扱う（サンプルの仮置き）。",
+    "category": "porridge",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "自作サンプル（テスト用・未検証）",
+    "source_tier": "blog",
+    "text_ja": "ミレット粉の粥を煮て、発酵乳と砂糖、バニラを加えた祝祭日の朝食。",
+    "ingredients": [
+      {
+        "name": "ミレット粉",
+        "required": true,
+        "amount_label": "250g"
+      },
+      {
+        "name": "発酵乳（レ・カイエ）",
+        "required": true,
+        "amount_label": "500ml"
+      },
+      {
+        "name": "砂糖",
+        "required": true,
+        "amount_label": "大さじ4"
+      },
+      {
+        "name": "バニラシュガー",
+        "required": false,
+        "amount_label": "1袋"
+      },
+      {
+        "name": "コンデンスミルク",
         "required": false,
         "amount_label": "大さじ2"
       },
       {
         "name": "塩",
         "required": true,
-        "amount_label": "適量"
-      }
-    ],
-    "steps": [
-      "魚にクミンと塩をまぶして揚げ焼きにし、取り出す。",
-      "同じ油で玉ねぎを濃い茶色になるまで炒め、水を加えて魚の煮汁（ストック）をつくる。",
-      "洗った米を煮汁で炊き、魚と松の実をのせて供する。"
-    ],
-    "notes_alt": []
-  },
-  {
-    "slug": "labneh",
-    "title_kana": "ラブネ",
-    "title_ja": "ラブネ（にんにくとミントを混ぜた水切りヨーグルトのディップ）",
-    "title_orig": "لبنة",
-    "title_translit": "labna",
-    "region": "national",
-    "region_basis": "由来を特定の地域に絞れない料理として扱う（サンプルの仮置き）。",
-    "category": "preserve",
-    "data_status": "sample",
-    "source_url": null,
-    "source_name": "自作サンプル（テスト用・未検証）",
-    "source_tier": "blog",
-    "text_ja": "ヨーグルトの水を切って固くした、クリームチーズ状の乳製品。",
-    "ingredients": [
-      {
-        "name": "ヨーグルト",
-        "required": true,
-        "amount_label": "1kg"
-      },
-      {
-        "name": "塩",
-        "required": true,
-        "amount_label": "小さじ1"
-      },
-      {
-        "name": "オリーブオイル",
-        "required": false,
-        "amount_label": "適量"
-      },
-      {
-        "name": "乾燥ミント",
-        "required": false,
         "amount_label": "少々"
       }
     ],
     "steps": [
-      "ヨーグルトに塩を混ぜ、さらしの袋に入れる。",
-      "冷蔵庫で一晩〜二晩つるして水切りする。",
-      "皿に塗り広げてオリーブ油を垂らし、ミントを散らして供する。"
+      "ミレット粉を水で溶いて火にかけ、練りながら粥状にする。",
+      "冷まして発酵乳と砂糖、バニラを混ぜる。",
+      "器に盛り、冷たいまま食べる。"
     ],
     "notes_alt": []
   }

@@ -1,4 +1,4 @@
-// Ingredient normalization engine: maps free-form ingredient strings (Japanese / Arabic script / Latin transliteration / English / French) onto canonical keys.
+// Ingredient normalization engine: maps free-form ingredient strings (Japanese / Wolof / French / English spellings) onto canonical keys.
 import fs from 'node:fs';
 import { fold, stripNoise } from '../../web/src/fold.js';
 
@@ -10,7 +10,7 @@ export function loadDictionary(file) {
 
 /**
  * Build the resolver. Returns { resolve(raw) -> canonical|null, index, collisions }.
- * Claimed keys per entry: canonical, label_ja, label_ar, translit and every alias (all folded, see web/src/fold.js), plus the label without its parenthetical as a weak claim.
+ * Claimed keys per entry: canonical, label_ja, label_fr, label_wo and every alias (all folded, see web/src/fold.js), plus the label without its parenthetical as a weak claim.
  * collisions: keys claimed by two different canonicals (a dictionary bug).
  */
 export function buildResolver(dictionary) {
@@ -29,8 +29,8 @@ export function buildResolver(dictionary) {
     const e = dictionary[canonical];
     claim(fold(canonical), canonical, 'canonical');
     claim(fold(e.label_ja), canonical, 'label_ja');
-    claim(fold(e.label_ar), canonical, 'label_ar');
-    claim(fold(e.translit), canonical, 'translit');
+    claim(fold(e.label_fr), canonical, 'label_fr');
+    claim(fold(e.label_wo), canonical, 'label_wo');
     for (const a of e.aliases ?? []) claim(fold(a), canonical, 'alias');
     const k = fold(stripNoise(e.label_ja));
     if (k) (weak.get(k) ?? weak.set(k, new Set()).get(k)).add(canonical);

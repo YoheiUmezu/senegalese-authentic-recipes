@@ -1,4 +1,4 @@
-// Media: everything under lebanese/, sizes, per-category fallbacks; uploader safety (prefix gate, no delete, dry-run default); photo credit gate.
+// Media: everything under senegalese/, sizes, per-category fallbacks; uploader safety (prefix gate, no delete, dry-run default); photo credit gate.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,40 +9,40 @@ import { listMedia, offendingKeys, KEY_RE, KEY_PREFIX, DEFAULT_BUCKET, DEFAULT_P
 
 const MEDIA = path.join(ROOT, 'web/public/media');
 
-test('generated media: only under lebanese/, fallbacks for every category, valid keys', () => {
-  assert.deepEqual(fs.readdirSync(MEDIA), ['lebanese']);
+test('generated media: only under senegalese/, fallbacks for every category, valid keys', () => {
+  assert.deepEqual(fs.readdirSync(MEDIA), ['senegalese']);
   const items = listMedia(MEDIA);
   assert.ok(items.length > 100);
   assert.deepEqual(offendingKeys(items), []);
   assert.ok(items.every((i) => KEY_RE.test(i.key)));
   const keys = new Set(items.map((i) => i.key));
   const cats = readJson('data/categories.json');
-  for (const k of [...Object.keys(cats.recipe_categories), ...Object.keys(cats.ingredient_categories)]) assert.ok(keys.has(`lebanese/fallbacks/${k}.webp`), `fallback ${k}`);
-  assert.ok(keys.has('lebanese/fallbacks/recipe.webp'));
+  for (const k of [...Object.keys(cats.recipe_categories), ...Object.keys(cats.ingredient_categories)]) assert.ok(keys.has(`senegalese/fallbacks/${k}.webp`), `fallback ${k}`);
+  assert.ok(keys.has('senegalese/fallbacks/recipe.webp'));
   const dict = readJson('data/ingredients.dictionary.json');
-  for (const k of Object.keys(dict)) assert.ok(keys.has(`lebanese/ingredients/${k}.webp`), `ingredient image ${k}`);
+  for (const k of Object.keys(dict)) assert.ok(keys.has(`senegalese/ingredients/${k}.webp`), `ingredient image ${k}`);
 });
 
 test('image sizes: dishes 600–800px wide, ingredients 128–256px', async () => {
-  const dish = await sharp(path.join(MEDIA, 'lebanese/fallbacks/recipe.webp')).metadata();
+  const dish = await sharp(path.join(MEDIA, 'senegalese/fallbacks/recipe.webp')).metadata();
   assert.ok(dish.width >= 600 && dish.width <= 800, `recipe fallback ${dish.width}`);
-  const ing = await sharp(path.join(MEDIA, `lebanese/ingredients/${Object.keys(readJson('data/ingredients.dictionary.json'))[0]}.webp`)).metadata();
+  const ing = await sharp(path.join(MEDIA, `senegalese/ingredients/${Object.keys(readJson('data/ingredients.dictionary.json'))[0]}.webp`)).metadata();
   assert.ok(ing.width >= 128 && ing.width <= 256, `ingredient ${ing.width}`);
   assert.equal(ing.format, 'webp');
 });
 
-test('uploader: key regex only accepts lebanese/(recipes|ingredients|fallbacks)/<kebab>.webp', () => {
-  assert.equal(KEY_PREFIX, 'lebanese/');
-  for (const ok of ['lebanese/recipes/ishikari-nabe.webp', 'lebanese/ingredients/miso.webp', 'lebanese/fallbacks/nabe-shiru.webp']) assert.match(ok, KEY_RE);
-  for (const bad of ['korean/recipes/a.webp', 'chinese/recipes/a.webp', 'italian/x.webp', 'recipes/a.webp', 'lebanese/other/a.webp', 'lebanese/recipes/A.webp', 'lebanese/recipes/a.png', 'lebanese/../x.webp', '/lebanese/recipes/a.webp', 'lebanese/recipes/a/b.webp']) assert.doesNotMatch(bad, KEY_RE, bad);
-  assert.deepEqual(offendingKeys([{ key: 'lebanese/recipes/a.webp' }, { key: 'italian/pasta.webp' }]), ['italian/pasta.webp']);
+test('uploader: key regex only accepts senegalese/(recipes|ingredients|fallbacks)/<kebab>.webp', () => {
+  assert.equal(KEY_PREFIX, 'senegalese/');
+  for (const ok of ['senegalese/recipes/ceebu-jen.webp', 'senegalese/ingredients/peanut.webp', 'senegalese/fallbacks/stew.webp']) assert.match(ok, KEY_RE);
+  for (const bad of ['korean/recipes/a.webp', 'chinese/recipes/a.webp', 'italian/x.webp', 'recipes/a.webp', 'senegalese/other/a.webp', 'senegalese/recipes/A.webp', 'senegalese/recipes/a.png', 'senegalese/../x.webp', '/senegalese/recipes/a.webp', 'senegalese/recipes/a/b.webp']) assert.doesNotMatch(bad, KEY_RE, bad);
+  assert.deepEqual(offendingKeys([{ key: 'senegalese/recipes/a.webp' }, { key: 'italian/pasta.webp' }]), ['italian/pasta.webp']);
 });
 
-test('uploader refuses (exit 3) any media dir containing a key outside lebanese/, even with --live', async () => {
+test('uploader refuses (exit 3) any media dir containing a key outside senegalese/, even with --live', async () => {
   const d = tmpDir();
   try {
-    fs.mkdirSync(path.join(d, 'lebanese/recipes'), { recursive: true }); fs.mkdirSync(path.join(d, 'italian/recipes'), { recursive: true });
-    fs.writeFileSync(path.join(d, 'lebanese/recipes/ok.webp'), 'x'); fs.writeFileSync(path.join(d, 'italian/recipes/no.webp'), 'x');
+    fs.mkdirSync(path.join(d, 'senegalese/recipes'), { recursive: true }); fs.mkdirSync(path.join(d, 'italian/recipes'), { recursive: true });
+    fs.writeFileSync(path.join(d, 'senegalese/recipes/ok.webp'), 'x'); fs.writeFileSync(path.join(d, 'italian/recipes/no.webp'), 'x');
     const logs = [];
     assert.equal(await uploadMain(['--dir', d], {}, (m) => logs.push(m)), 3);
     assert.equal(await uploadMain(['--dir', d, '--live'], { R2_ACCOUNT_ID: 'a', R2_ACCESS_KEY_ID: 'b', R2_SECRET_ACCESS_KEY: 'c', R2_BUCKET: 'italian-recipe' }, (m) => logs.push(m)), 3);
@@ -80,7 +80,7 @@ test('photo policy: a recipe with a photo must carry image_credit (media/generat
   const gen = read('media/generate.mjs');
   assert.match(gen, /photosWithoutCredit/);
   assert.match(gen, /image_credit/);
-  const photosDir = path.join(MEDIA, 'lebanese/recipes');
+  const photosDir = path.join(MEDIA, 'senegalese/recipes');
   const photos = fs.existsSync(photosDir) ? fs.readdirSync(photosDir) : [];
   const recipes = readJson('web/public/data/recipes.json');
   for (const f of photos) {
@@ -89,7 +89,7 @@ test('photo policy: a recipe with a photo must carry image_credit (media/generat
   }
 });
 
-test('recipes.json image keys all start with lebanese/', () => {
-  for (const r of readJson('web/public/data/recipes.json')) assert.ok(r.image_key.startsWith('lebanese/'), r.slug);
-  for (const i of Object.values(readJson('web/public/data/ingredients.json'))) assert.ok(i.image_key.startsWith('lebanese/'));
+test('recipes.json image keys all start with senegalese/', () => {
+  for (const r of readJson('web/public/data/recipes.json')) assert.ok(r.image_key.startsWith('senegalese/'), r.slug);
+  for (const i of Object.values(readJson('web/public/data/ingredients.json'))) assert.ok(i.image_key.startsWith('senegalese/'));
 });

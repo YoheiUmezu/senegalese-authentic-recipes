@@ -1,85 +1,37 @@
 [
   {
-    "slug": "excluded-easy-hummus",
-    "title_kana": "カンタンフムス",
-    "title_ja": "カンタンフムス（簡単フムス）",
-    "title_orig": "حمّص",
-    "title_translit": "ḥummuṣ",
+    "slug": "excluded-easy-thieb",
+    "title_kana": "カンタンチェブジェン",
+    "title_ja": "カンタンチェブジェン（簡単チェブジェン）",
+    "title_wo": "",
+    "title_fr": "Thiéboudienne facile",
+    "title_aliases": [],
     "region": "national",
     "region_basis": "フィルタ検査用",
-    "category": "meze",
+    "category": "rice",
     "data_status": "sample",
     "source_url": null,
     "source_name": "フィルタ検査用",
     "text_ja": "",
     "ingredients": [
       {
-        "name": "ひよこ豆（乾燥）",
+        "name": "米（長粒米）",
         "required": true,
         "amount_label": "200g"
       }
     ],
     "steps": [
-      "潰す。"
+      "炊く。"
     ],
     "notes_alt": []
   },
   {
-    "slug": "excluded-vegan-kibbeh",
-    "title_kana": "ビーガンキッベ",
-    "title_ja": "ビーガンキッベ（ビーガン版のキッベ）",
-    "title_orig": "كبة",
-    "title_translit": "kibba",
-    "region": "national",
-    "region_basis": "フィルタ検査用",
-    "category": "kibbeh-meat",
-    "data_status": "sample",
-    "source_url": null,
-    "source_name": "フィルタ検査用",
-    "text_ja": "",
-    "ingredients": [
-      {
-        "name": "ブルグル（細挽き）",
-        "required": true,
-        "amount_label": "200g"
-      }
-    ],
-    "steps": [
-      "練る。"
-    ],
-    "notes_alt": []
-  },
-  {
-    "slug": "excluded-microwave-mujaddara",
-    "title_kana": "レンジムジャッダラ",
-    "title_ja": "レンジムジャッダラ（レンズ豆とブルグル）",
-    "title_orig": "مجدّرة",
-    "title_translit": "mujaddara",
-    "region": "national",
-    "region_basis": "フィルタ検査用",
-    "category": "rice-bulgur",
-    "data_status": "sample",
-    "source_url": null,
-    "source_name": "フィルタ検査用",
-    "text_ja": "",
-    "ingredients": [
-      {
-        "name": "茶レンズ豆",
-        "required": true,
-        "amount_label": "1カップ"
-      }
-    ],
-    "steps": [
-      "耐熱容器に入れ、電子レンジで加熱する。"
-    ],
-    "notes_alt": []
-  },
-  {
-    "slug": "excluded-maggi-stew",
-    "title_kana": "マギーシチュー",
-    "title_ja": "マギーシチュー（マギーキューブで煮る煮込み）",
-    "title_orig": "يخنة",
-    "title_translit": "yakhna",
+    "slug": "excluded-vegan-mafe",
+    "title_kana": "ビーガンマフェ",
+    "title_ja": "ビーガンマフェ（ビーガン版のマフェ）",
+    "title_wo": "",
+    "title_fr": "Mafé vegan",
+    "title_aliases": [],
     "region": "national",
     "region_basis": "フィルタ検査用",
     "category": "stew",
@@ -89,114 +41,171 @@
     "text_ja": "",
     "ingredients": [
       {
-        "name": "鶏肉",
+        "name": "米（長粒米）",
         "required": true,
         "amount_label": "200g"
       }
     ],
     "steps": [
-      "マギーのキューブを溶かして煮る。"
+      "炊く。"
     ],
     "notes_alt": []
   },
   {
-    "slug": "excluded-canned-chickpeas",
-    "title_kana": "カンヅメフムス",
-    "title_ja": "カンヅメフムス（缶詰のひよこ豆で作るペースト）",
-    "title_orig": "حمّص",
-    "title_translit": "ḥummuṣ",
+    "slug": "excluded-microwave-ndambe",
+    "title_kana": "ンダンベ",
+    "title_ja": "ンダンベ（電子レンジで作る豆料理）",
+    "title_wo": "",
+    "title_fr": "Ndambé",
+    "title_aliases": [],
     "region": "national",
     "region_basis": "フィルタ検査用",
-    "category": "meze",
+    "category": "legume-veg",
     "data_status": "sample",
     "source_url": null,
     "source_name": "フィルタ検査用",
     "text_ja": "",
     "ingredients": [
       {
-        "name": "ひよこ豆",
+        "name": "米（長粒米）",
         "required": true,
-        "amount_label": "缶詰1個"
+        "amount_label": "200g"
       }
     ],
     "steps": [
-      "潰す。"
+      "電子レンジで5分加熱する。"
+    ],
+    "notes_alt": []
+  },
+  {
+    "slug": "excluded-instant-mix",
+    "title_kana": "チェブジェン",
+    "title_ja": "チェブジェン（インスタントの素で作る米料理）",
+    "title_wo": "",
+    "title_fr": "Thiéboudienne",
+    "title_aliases": [],
+    "region": "national",
+    "region_basis": "フィルタ検査用",
+    "category": "rice",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "フィルタ検査用",
+    "text_ja": "",
+    "ingredients": [
+      {
+        "name": "米（長粒米）",
+        "required": true,
+        "amount_label": "200g"
+      }
+    ],
+    "steps": [
+      "炊く。"
+    ],
+    "notes_alt": []
+  },
+  {
+    "slug": "excluded-canned-beans",
+    "title_kana": "ンダンベ",
+    "title_ja": "ンダンベ（缶詰のササゲで作る豆料理）",
+    "title_wo": "",
+    "title_fr": "Ndambé",
+    "title_aliases": [],
+    "region": "national",
+    "region_basis": "フィルタ検査用",
+    "category": "legume-veg",
+    "data_status": "sample",
+    "source_url": null,
+    "source_name": "フィルタ検査用",
+    "text_ja": "",
+    "ingredients": [
+      {
+        "name": "ササゲの缶詰",
+        "required": true,
+        "amount_label": "1缶"
+      }
+    ],
+    "steps": [
+      "炊く。"
     ],
     "notes_alt": []
   },
   {
     "slug": "excluded-fusion",
-    "title_kana": "ヨウフウファトゥーシュ",
-    "title_ja": "ヨウフウファトゥーシュ（洋風ファトゥーシュ）",
-    "title_orig": "فتّوش",
-    "title_translit": "fattūsh",
+    "title_kana": "フュージョンヤッサ",
+    "title_ja": "フュージョンヤッサ（イタリアン風アレンジ）",
+    "title_wo": "",
+    "title_fr": "Yassa fusion",
+    "title_aliases": [],
     "region": "national",
     "region_basis": "フィルタ検査用",
-    "category": "salad",
+    "category": "meat-poultry",
     "data_status": "sample",
     "source_url": null,
     "source_name": "フィルタ検査用",
     "text_ja": "",
     "ingredients": [
       {
-        "name": "トマト",
+        "name": "米（長粒米）",
         "required": true,
-        "amount_label": "2個"
+        "amount_label": "200g"
       }
     ],
     "steps": [
-      "混ぜる。"
+      "炊く。"
     ],
     "notes_alt": []
   },
   {
     "slug": "excluded-en-source-title",
-    "title_kana": "ソースタイトルイジ",
-    "title_ja": "ソースタイトルイジ（原題に easy が付くページの料理）",
-    "title_orig": "تبّولة",
-    "title_translit": "tabbūla",
+    "title_kana": "チェブジェン",
+    "title_ja": "チェブジェン（魚と野菜の米料理）",
+    "title_wo": "",
+    "title_fr": "Thiéboudienne",
+    "title_aliases": [
+      "Easy Thieboudienne in 30 minutes"
+    ],
     "region": "national",
     "region_basis": "フィルタ検査用",
-    "category": "salad",
+    "category": "rice",
     "data_status": "sample",
     "source_url": null,
     "source_name": "フィルタ検査用",
     "text_ja": "",
     "ingredients": [
       {
-        "name": "パセリ",
+        "name": "米（長粒米）",
         "required": true,
-        "amount_label": "1束"
+        "amount_label": "200g"
       }
     ],
     "steps": [
-      "刻む。"
+      "炊く。"
     ],
-    "notes_alt": [],
-    "source_title": "Easy 15-Minute Tabbouleh"
+    "notes_alt": []
   },
   {
-    "slug": "excluded-ar-title",
-    "title_kana": "アラビアゴダイトル",
-    "title_ja": "アラビアゴダイトル（アラビア語の題名に「速い」が付く）",
-    "title_orig": "تبولة سريعة",
-    "title_translit": "tabbūla sarīʿa",
+    "slug": "excluded-fr-title",
+    "title_kana": "ヤッサ",
+    "title_ja": "ヤッサ（鶏の玉ねぎ煮込み）",
+    "title_wo": "",
+    "title_fr": "Poulet yassa rapide",
+    "title_aliases": [],
     "region": "national",
     "region_basis": "フィルタ検査用",
-    "category": "salad",
+    "category": "meat-poultry",
     "data_status": "sample",
     "source_url": null,
     "source_name": "フィルタ検査用",
     "text_ja": "",
     "ingredients": [
       {
-        "name": "パセリ",
+        "name": "米（長粒米）",
         "required": true,
-        "amount_label": "1束"
+        "amount_label": "200g"
       }
     ],
     "steps": [
-      "刻む。"
+      "炊く。"
     ],
     "notes_alt": []
   }

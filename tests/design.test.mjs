@@ -9,7 +9,7 @@ const lum = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 
 const ratio = (a, b) => { const [x, y] = [lum(vars[a]), lum(vars[b])].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
 test('text pairs reach WCAG AA (4.5:1)', () => {
-  for (const [fg, bg] of [['ink', 'ground'], ['ink', 'surface'], ['ink-2', 'ground'], ['ink-2', 'surface'], ['ink-2', 'surface-2'], ['cedar', 'surface'], ['cedar', 'cedar-wash'], ['cedar-ink', 'cedar-wash'], ['surface', 'cedar-ink'], ['surface', 'cedar'], ['pomegranate', 'surface'], ['pomegranate-ink', 'pomegranate-wash'], ['ink', 'cedar-wash']]) {
+  for (const [fg, bg] of [['ink', 'ground'], ['ink', 'surface'], ['ink-2', 'ground'], ['ink-2', 'surface'], ['ink-2', 'surface-2'], ['indigo', 'surface'], ['indigo', 'indigo-wash'], ['indigo-ink', 'indigo-wash'], ['surface', 'indigo-ink'], ['surface', 'indigo'], ['hibiscus', 'surface'], ['hibiscus-ink', 'hibiscus-wash'], ['ink', 'indigo-wash'], ['hibiscus-ink', 'surface']]) {
     assert.ok(ratio(fg, bg) >= 4.5, `${fg} on ${bg}: ${ratio(fg, bg).toFixed(2)}`);
   }
 });
@@ -28,8 +28,17 @@ test('craft floor: no gradients, glass, one-sided border bars, hard offset shado
   assert.ok(!/border-(left|right):\s*[2-9]px/.test(css));
   assert.ok(!/box-shadow:\s*-?\d+px\s+-?\d+px\s+0\s/.test(css));
   assert.match(css, /prefers-reduced-motion: reduce/);
-  assert.ok(!/https?:\/\//.test(css.replace(/\/\*[\s\S]*?\*\//g, '')), 'no external URLs in CSS');
+  assert.ok(!/https?:\/\//.test(css.replace(/\/\*[\s\S]*?\*\//g, '').replaceAll('http://www.w3.org/2000/svg', '')), 'no external URLs in CSS (the SVG namespace of an inline data URI is not a request)');
   const html = read('web/index.html');
   assert.ok(!/fonts\.googleapis|fonts\.gstatic/.test(html + css));
   assert.ok(!/class="kicker"|eyebrow/.test(html));
+});
+
+test('world: Senegal palette (sand ground, indigo, hibiscus, laterite), self-hosted Fraunces, woven-strip rule; nothing left of the sister projects', () => {
+  for (const k of ['ground', 'indigo', 'hibiscus', 'laterite']) assert.ok(vars[k], k);
+  assert.ok(!vars.cedar && !vars.pomegranate, 'sister-project colour names are gone');
+  assert.match(css, /font-family: "Fraunces"/);
+  assert.match(css, /\.strip i/);
+  assert.ok(!/Amiri|\.ar\b|rtl|arcade/i.test(css));
+  assert.ok(!/arcade|dir="rtl"|lang="ar"/.test(read('web/index.html') + read('web/src/main.js')));
 });

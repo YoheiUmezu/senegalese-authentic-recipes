@@ -11,7 +11,7 @@ import { startStaticServer, cacheControl } from '../scripts/serve-static.mjs';
 
 test('manifest: name, short_name, lang, scope/start_url, standalone, icons any + maskable', () => {
   const m = readJson('web/public/manifest.webmanifest');
-  assert.equal(m.name, 'レバノン料理辞典'); assert.ok(m.short_name); assert.equal(m.lang, 'ja');
+  assert.equal(m.name, 'セネガル料理辞典'); assert.ok(m.short_name); assert.equal(m.lang, 'ja');
   assert.equal(m.start_url, '/'); assert.equal(m.scope, '/'); assert.equal(m.display, 'standalone');
   for (const [size, purpose] of [['192x192', 'any'], ['512x512', 'any'], ['192x192', 'maskable'], ['512x512', 'maskable']]) assert.ok(m.icons.some((i) => i.sizes === size && i.purpose === purpose), `${size} ${purpose}`);
   assert.match(m.theme_color, /^#[0-9a-f]{6}$/i);
@@ -30,12 +30,13 @@ test('icons: real PNGs of the declared sizes, apple-touch 180, favicon; index.ht
   assert.ok(!/@import|url\(\s*['"]?https?:/.test(read('web/src/styles.css')), 'no external fonts/assets in CSS');
 });
 
-test('no Korean remnants in the app: no Hangul, no 조각보 patchwork, no korean/ keys, no port 8092', () => {
+test('no remnants of the sister projects in the app: no Hangul, no Arabic script, no RTL handling, no lebanese/korean keys, no old ports', () => {
   const files = ['web/index.html', 'web/src/main.js', 'web/src/styles.css', 'web/src/search.js', 'web/src/fold.js', 'web/sw.template.js', 'web/pwa-plugin.mjs', 'web/public/config.js', 'web/public/manifest.webmanifest', 'web/public/icons/favicon.svg'];
   for (const f of files) {
     const t = read(f);
     assert.ok(!/[가-힣]/.test(t), `${f}: Hangul`);
-    assert.ok(!/korean|krd-|8092|韓国|조각보/i.test(t), `${f}: Korean remnant`);
+    assert.ok(!/[\u0600-\u06ff]/.test(t), `${f}: Arabic script`);
+    assert.ok(!/korean|krd-|lrd-|lebanese|8092|8094|8448|rtl/i.test(t), `${f}: sister-project remnant`);
   }
 });
 
@@ -43,7 +44,7 @@ function fakeDist() {
   const d = tmpDir();
   const w = (rel, c) => { fs.mkdirSync(path.dirname(path.join(d, rel)), { recursive: true }); fs.writeFileSync(path.join(d, rel), c); };
   w('index.html', '<html>1</html>'); w('manifest.webmanifest', '{}'); w('config.js', '//'); w('assets/a-12345678.js', 'a'); w('icons/icon-192.png', 'p');
-  w('data/recipes.json', '[]'); w('media/lebanese/fallbacks/recipe.webp', 'w'); w('media/lebanese/recipes/x.webp', 'w');
+  w('data/recipes.json', '[]'); w('media/senegalese/fallbacks/recipe.webp', 'w'); w('media/senegalese/recipes/x.webp', 'w');
   return d;
 }
 
@@ -51,13 +52,13 @@ test('SW generation: per-build version, shell/fresh lists, no photos precached, 
   const d = fakeDist();
   try {
     const a = generateSw(d);
-    assert.ok(a.shell.includes('assets/a-12345678.js') && a.shell.includes('media/lebanese/fallbacks/recipe.webp'));
-    assert.ok(!a.shell.some((f) => f.includes('lebanese/recipes/')));
+    assert.ok(a.shell.includes('assets/a-12345678.js') && a.shell.includes('media/senegalese/fallbacks/recipe.webp'));
+    assert.ok(!a.shell.some((f) => f.includes('senegalese/recipes/')));
     assert.deepEqual(a.fresh, ['./', 'config.js', 'manifest.webmanifest', 'data/recipes.json']);
     const sw = fs.readFileSync(path.join(d, 'sw.js'), 'utf8');
     assert.ok(!sw.includes('__VERSION__') && !sw.includes('__SHELL__') && !sw.includes('__FRESH__'));
     assert.ok(sw.includes(a.version));
-    assert.match(sw, /name\.startsWith\('lrd-shell-'\) && name !== SHELL_CACHE/);
+    assert.match(sw, /name\.startsWith\('srd-shell-'\) && name !== SHELL_CACHE/);
     fs.writeFileSync(path.join(d, 'assets/a-12345678.js'), 'changed');
     assert.notEqual(collectPrecache(d).version, a.version); // a new build = a new cache version
   } finally { rm(d); }
@@ -95,11 +96,11 @@ const opaque = () => ({ type: 'opaque', status: 0, ok: false, clone() { return o
 const okImg = () => ({ type: 'cors', status: 200, ok: true, clone() { return okImg(); }, async text() { return 'x'; } });
 
 test('SW images: cross-origin opaque response is returned AND cached; second load is served from cache without network', async () => {
-  const t = loadSw(); const url = 'https://pub-abc.r2.dev/lebanese/recipes/a.webp';
+  const t = loadSw(); const url = 'https://pub-abc.r2.dev/senegalese/recipes/a.webp';
   t.ctx.__next = async () => opaque();
   const r1 = await t.send(url);
   assert.equal(r1.type, 'opaque');
-  assert.ok(t.store.get('lrd-img').has(url));
+  assert.ok(t.store.get('srd-img').has(url));
   t.ctx.__next = async () => { throw new Error('offline'); };
   const r2 = await t.send(url);
   assert.equal(r2.type, 'opaque'); // offline, still served
@@ -108,34 +109,34 @@ test('SW images: cross-origin opaque response is returned AND cached; second loa
 test('SW images: put failure (quota) never breaks the response', async () => {
   const t = loadSw({ failPut: true });
   t.ctx.__next = async () => opaque();
-  const r = await t.send('https://pub-abc.r2.dev/lebanese/recipes/b.webp');
+  const r = await t.send('https://pub-abc.r2.dev/senegalese/recipes/b.webp');
   assert.equal(r.type, 'opaque');
 });
 
 test('SW images: 404 is not cached; fetch failure yields an error response, not a throw', async () => {
-  const t = loadSw(); const url = 'https://pub-abc.r2.dev/lebanese/recipes/missing.webp';
+  const t = loadSw(); const url = 'https://pub-abc.r2.dev/senegalese/recipes/missing.webp';
   t.ctx.__next = async () => ({ type: 'cors', status: 404, ok: false, clone() { return this; } });
   const r = await t.send(url);
   assert.equal(r.status, 404);
-  assert.ok(!t.store.get('lrd-img')?.has(url));
+  assert.ok(!t.store.get('srd-img')?.has(url));
   t.ctx.__next = async () => { throw new Error('net'); };
-  assert.ok(await t.send('https://pub-abc.r2.dev/lebanese/recipes/other.webp'));
+  assert.ok(await t.send('https://pub-abc.r2.dev/senegalese/recipes/other.webp'));
 });
 
 test('SW images: eviction caps the cache, serialized under concurrent loads', async () => {
   const t = loadSw({ cacheMax: 5 });
   t.ctx.__next = async () => okImg();
-  await Promise.all(Array.from({ length: 12 }, (_, i) => t.send(`https://pub-abc.r2.dev/lebanese/ingredients/i${i}.webp`)));
-  assert.ok(t.store.get('lrd-img').size <= 5, `size ${t.store.get('lrd-img').size}`);
+  await Promise.all(Array.from({ length: 12 }, (_, i) => t.send(`https://pub-abc.r2.dev/senegalese/ingredients/i${i}.webp`)));
+  assert.ok(t.store.get('srd-img').size <= 5, `size ${t.store.get('srd-img').size}`);
 });
 
-test('SW source: no mode:cors, cap above the list size, serialized trim, opaque handled, R2 lebanese/ only', () => {
+test('SW source: no mode:cors, cap above the list size, serialized trim, opaque handled, R2 senegalese/ only', () => {
   const sw = read('web/sw.template.js');
   assert.ok(!/mode:\s*['"]cors['"]/.test(sw.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')));
   const cap = Number(sw.match(/IMG_MAX_ENTRIES = (\d+)/)[1]);
   const dict = Object.keys(readJson('data/ingredients.dictionary.json')).length;
   assert.ok(cap > dict + 100 && cap >= 300, `cap ${cap}`);
-  assert.match(sw, /trimRunning/); assert.match(sw, /type === 'opaque'/); assert.match(sw, /\.r2\.dev\/lebanese\//);
+  assert.match(sw, /trimRunning/); assert.match(sw, /type === 'opaque'/); assert.match(sw, /\.r2\.dev\/senegalese\//);
   assert.match(sw, /pathname\.endsWith\('\/sw\.js'\)\) return/);
 });
 

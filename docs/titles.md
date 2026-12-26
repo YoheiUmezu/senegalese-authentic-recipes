@@ -4,109 +4,101 @@
 
 ## 表記のルール
 
-- `title_ja` は **「カタカナ読み（日本語の説明）」**。例: 「フムス（ひよこ豆とタヒニのなめらかなペースト）」。ルビ（`<ruby>`）は使わない。
-- 原語の料理名（`title_orig`、アラビア文字。例: 「حمّص بالطحينة」）は `title_ja` の下に `lang="ar" dir="rtl"` で、ラテン文字の転写（`title_translit`。例: 「ḥummuṣ bi-ṭaḥīna」）はその横に並べて表示する。
-- 検索は、カタカナ・ひらがな・日本語の説明・アラビア文字（母音記号の有無、أ/ا、ة/ه の揺れを吸収）・ラテン文字（ḥ→h、ʿ は無視）・英語名のどれで入力しても同じ料理・食材に当たる（`web/src/fold.js`）。長音符「ー」は照合では無視する（フムス＝フームス）。
+- `title_ja` は **「カタカナ読み（日本語の説明）」**。例: 「チェブジェン（魚と野菜を炊き込んだセネガル風の米料理）」。ルビ（`<ruby>`）は使わない。
+- 原語の料理名は `title_ja` の下に並べて表示する。ウォロフ語表記（`title_wo`。例: 「Ceebu jën」）は `lang="wo"`、フランス語表記（`title_fr`。例: 「Thiéboudienne」）は `lang="fr"`。ウォロフ語名が確認できない料理は `title_wo` を空にし、フランス語名だけを出す。
+- `title_aliases` は英語名・綴りの揺れ（例: 「Thieboudienne」「Chicken yassa」）。検索とフィルタの対象で、画面には出さない。
+- 検索は、カタカナ・ひらがな・日本語の説明・ウォロフ語・フランス語・英語のどれで入力しても同じ料理・食材に当たる（`web/src/fold.js`: 大文字小文字、é/ë/ñ などの分音記号、ŋ→n、スペースと記号を吸収。長音符「ー」は照合では無視する）。
 - 説明は料理の一般的な内容を短くまとめたもの。具体的な作り方や材料は収集した出典ページの記述に従い、説明と食い違う場合は出典側を優先して表を直す。
-- ラテン文字の転写は、アラビア語の大学式（ALA-LC に近い簡略形: ḥ ṭ ṣ ʿ と長母音 ā ī ū）。レバノン方言の発音に近い一般表記（hummus, tabbouleh など）は食材の別名・料理名の検索語として別に持つ。
+- ウォロフ語の綴りは、セネガルの公用正書法（CLAD/ISS の表記。ë, ñ, ŋ, x, c を使う）を基本とし、フランス語圏で広く使われる綴り（thiéboudienne, mafé など）は `title_fr` と別名に持つ。
 
 ## 根拠の区分
 
-- **established（日本で定着した読み）** — 日本語の料理書・レバノン料理店・報道で表記がほぼ定まっている料理名。
-- **standard（一般的な表記）** — 日本語の料理書やレストランで見られる表記があるが、揺れがある料理名。最も多い形を採った。
-- **phonetic（レバノン方言の発音からの転写）** — 日本語の定まった表記が見つからない料理名。レバノン（シャーム）方言の発音を、ラテン文字転写をもとに採録者が片仮名にした。長母音は「ー」、語頭の定冠詞は「エル」。
+- **established（日本で定着した読み）** — 日本語版 Wikipedia に項目があるなど、日本語での表記がほぼ定まっている料理名（チェブジェン、マフェ、ドモダ、ジョロフライス）。
+- **standard（標準的な綴りからの読み）** — ウォロフ語・フランス語の標準的な綴りを、日本語のセネガル料理の書き方（チェブ〜、ヤッサ、ンダンベなど）に沿ってカタカナにしたもの。日本語の定着表記は確認できていない。
+- **phonetic（音からの読み）** — 出典に綴りが 1 つしか無い、または現地語（ウォロフ語・セレール語・ジョラ語）の綴りの揺れがある料理名を、採録者が音に寄せて読んだもの。第2段階で出典の本文と照合して見直す。
 
-## 日本で定着した読み（established・12件）
+## 日本で定着した読み（established・4件）
 
-| slug | 原語（アラビア文字） | 転写 | カタカナ読み | 説明 | 備考 |
-| --- | --- | --- | --- | --- | --- |
-| hummus | حمّص بالطحينة | ḥummuṣ bi-ṭaḥīna | フムス | ひよこ豆とタヒニのなめらかなペースト |  |
-| baba-ghanoush | بابا غنوج | bābā ghanūj | ババガヌーシュ | 焼きなすを使った前菜のペースト |  |
-| falafel | فلافل | falāfil | ファラフェル | ひよこ豆と香草の揚げ団子 |  |
-| tabbouleh | تبّولة | tabbūle | タブーレ | パセリとブルグルのレモン風味サラダ |  |
-| fattoush | فتّوش | fattūsh | ファトゥーシュ | 揚げパンとスマックの野菜サラダ |  |
-| shawarma | شاورما | shāwirmā | シャワルマ | 薄切り肉を重ねて焼き、削いで巻いた料理 |  |
-| mujaddara | مجدّرة | mujaddara | ムジャッダラ | レンズ豆とブルグルと揚げ玉ねぎの料理 |  |
-| manakish-zaatar | مناقيش زعتر | manāqīsh zaʿtar | マナキーシュ・ザータル | ザータルとオリーブ油を塗った平焼きパン |  |
-| baklava | بقلاوة | baqlāwa | バクラヴァ | ナッツを重ねたフィロ生地のシロップ菓子 |  |
-| knafeh | كنافة | kunāfa | クナーファ | チーズに糸状の生地をのせて焼き、シロップをかけた菓子 |  |
-| maamoul | معمول | maʿmūl | マアムール | デーツやナッツを詰めたセモリナの焼き菓子 |  |
-| labneh | لبنة | labna | ラブネ | にんにくとミントを混ぜた水切りヨーグルトのディップ |  |
+| slug | ウォロフ語 | フランス語 | 別名 | カタカナ読み | 説明 | 備考 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ceebu-jen | Ceebu jën | Thiéboudienne | Thieboudienne / Thiebou dieune / Thiéboudiène / Riz au poisson / Ceebu jen | チェブジェン | 魚と野菜を炊き込んだセネガル風の米料理 |  |
+| riz-wolof | Benn cin | Riz wolof | Benachin / Benechin / Jollof rice / Riz au gras / Been cin | ジョロフライス | トマト味で一鍋炊きにしたウォロフ風の米料理 |  |
+| mafe |  | Mafé | Maafe / Maffe / Peanut stew / Sauce arachide / Ragoût d'arachide | マフェ | ピーナッツのソースで肉と野菜を煮込んだシチュー |  |
+| domoda | Domoda | Domoda | Domodah / Peanut stew / Mafé de Gambie | ドモダ | ピーナッツペーストで煮込んだ肉と野菜のシチュー |  |
 
-## 一般的な表記（standard・12件）
+## 標準的な綴りからの読み（standard・31件）
 
-| slug | 原語（アラビア文字） | 転写 | カタカナ読み | 説明 | 備考 |
-| --- | --- | --- | --- | --- | --- |
-| moutabal | متبّل | mutabbal | ムタッバル | 焼きなすとタヒニのなめらかなペースト |  |
-| warak-enab | ورق عنب | waraq ʿinab | ワラク・エナブ | 米とひよこ豆と香草をぶどうの葉で巻き、レモンとオリーブ油で煮た料理 |  |
-| foul-medames | فول مدمّس | fūl mudammas | フール・ムダンマス | 煮たそら豆のレモンとオリーブ油和え |  |
-| kibbeh-nayyeh | كبّة نيّة | kibba nayya | キッベ・ナイエ | 生の羊肉とブルグルの練りもの |  |
-| kafta | كفتة مشوية | kafta mashwiyye | カフタ | 香辛料とパセリを混ぜた挽き肉の串焼き |  |
-| shish-taouk | شيش طاووق | shīsh ṭāwūq | シーシュ・タウーク | ヨーグルトとにんにくに漬けた鶏の串焼き |  |
-| mloukhieh | ملوخيّة | mulūkhiyya | ムルーヒーヤ | モロヘイヤとにんにく・コリアンダーの煮込み |  |
-| fatayer-sabanekh | فطاير سبانخ | faṭāyir sabānikh | ファタイヤ・サバーネク | ほうれん草とスマックの三角パイ |  |
-| mhalabieh | مهلبيّة | muhallabiyya | ムハッラビーヤ | ミルクと米粉の冷たいプリン |  |
-| toum | ثوم | tūm | トゥーム | にんにくと油と酸味のなめらかなソース |  |
-| muhammara | محمّرة | muḥammara | ムハンマラ | 焼き赤パプリカとくるみのペースト |  |
-| sheikh-el-mahshi | شيخ المحشي | shaykh al-maḥshī | シェイク・エル・マハシー | 肉を詰めたなすの煮込み |  |
+| slug | ウォロフ語 | フランス語 | 別名 | カタカナ読み | 説明 | 備考 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ceebu-yapp | Ceebu yapp | Thiéboudienne yapp | Thiebou yapp / Thieb yapp / Ceebu yap / Riz à la viande | チェブヤップ | 肉と野菜を炊き込んだセネガル風の米料理 |  |
+| ceebu-ginaar | Ceebu ginaar | Thiébou guinar | Thiebou guinar / Riz rouge au poulet / Ceebu ginar | チェブ・ギナール | 鶏肉と野菜を炊き込んだ赤い米料理 |  |
+| mbaxal-saloum | Mbaxal | Mbaxal saloum | Mbakhal / Mbakhalou saloum / Mbaxalu saloum / Mbakhal jën / Mbaxal jën | ンバハル・サルーム | サルーム地方の干し魚と米の料理 |  |
+| soupou-kandja | Supu kanja | Soupou kandja | Soupe kandia / Soupou kandia / Supukanja / Okra stew / Soupe de gombo | スプ・カンジャ | オクラと魚介を煮込んだ赤いスープ |  |
+| thiou |  | Thiou | Tiou / Thiou viande / Thiou yapp / Sauce thiou | チウ | 野菜と肉や魚をトマトで煮込んだ料理 |  |
+| yassa-poisson | Yassa jën | Poisson yassa | Yassa poisson / Fish yassa / Yassa au poisson | ヤッサ・ポワソン | 玉ねぎとレモンで煮込んだ魚 |  |
+| caldou | Kaldu | Caldou | Kaldou / Caldou de poisson / Fish caldou | カルドゥ | 魚をレモンと玉ねぎで煮たカザマンスの料理 |  |
+| ketiakh | Kejax | Kéthiakh | Ketiakh / Kethiakh / Kejax / Poisson fermenté fumé | ケチャク | 発酵させた干し魚の保存食 |  |
+| poisson-braise |  | Poisson braisé | Grilled fish / Poisson grillé / Thiof grillé | ポワソン・ブレゼ | 炭火で焼いた魚の料理 |  |
+| yassa-poulet | Yassa ginaar | Poulet yassa | Chicken yassa / Yassa poulet / Yassa au poulet / Yassa | ヤッサ・プレ | 玉ねぎとレモンで煮込んだ鶏肉 |  |
+| dibi | Dibi | Dibi | Dibi agneau / Dibiterie / Grilled lamb | ディビ | 炭火で焼いた羊肉などの炙り肉 |  |
+| ndambe | Ndambe | Ndambé | Ndambe / Haricots niébé / Black-eyed pea stew | ンダンベ | ササゲの煮込みをパンにはさんだ朝食 |  |
+| dakhine | Daxin | Dakhine | Daxin / Dakhin / Dakhine gombo | ダキン | オクラを使う煮込み料理 |  |
+| thiere | Cere | Thiéré | Thieré / Thiere / Couscous de mil / Ceere | チェレ | ミレットのクスクスを蒸した料理 |  |
+| ngalakh | Ngalax | Ngalakh | Ngalax / Ngalakh de Pâques | ンガラック | ミレットとピーナッツペーストの祝祭の甘い料理 |  |
+| lakh | Laax | Lakh | Laax / Lakh / Millet porridge | ラック | ミレット粥に発酵乳を合わせた甘い粥 |  |
+| bassi-salte | Basi saalte | Bassi salté | Basi salte / Thiéré bassi salté / Thiere bassi salte | バシ・サルテ | ミレットのクスクスに具のソースをのせた料理 |  |
+| thiakry | Ceekeri | Thiakry | Chakery / Tiakry / Thiacry / Degue / Dégué | チャクリ | ミレットのクスクスを発酵乳と甘く和えたデザート |  |
+| fonde | Fondé | Fondé | Fonde / Araw / Bouillie de mil | フォンデ | ミレットなどで作る薄い粥 |  |
+| accara | Accara | Accara | Akara / Accras de niébé / Akkra / Black-eyed pea fritters | アクラ | ササゲの生地を揚げた軽食 |  |
+| fataya | Fataya | Fataya | Fatayer / Pastel | ファタヤ | 魚や肉を詰めて揚げた半月形のパイ |  |
+| pastel | Pastel | Pastel | Pastels de poisson / Pastel de poisson / Fish pastel | パステル | 魚を詰めて揚げたセネガルの揚げパイ |  |
+| tapalapa | Tapalapa | Tapalapa | Pain tapalapa / Senegalese bread | タパラパ | セネガルの伝統的なパン |  |
+| bissap | Bisaab | Bissap | Hibiscus juice / Jus de bissap / Wonjo / Bissap rouge | ビサップ | ハイビスカスの花を煮出した赤い冷たい飲み物 |  |
+| bouye | Buy | Bouye | Jus de bouye / Jus de pain de singe / Baobab juice | ブイ | バオバブの果肉で作る白い飲み物 |  |
+| ataya | Attaya | Ataya | Attaya / Thé à la menthe / Senegalese mint tea | アタヤ | ミントを入れた濃い緑茶の飲み物 |  |
+| cafe-touba | Kafe Tuuba | Café Touba | Cafe Touba / Touba coffee / Kafe tuuba | カフェ・トゥーバ | ジャールを加えたスパイス入りのコーヒー |  |
+| jus-de-tamarin | Daxaar | Jus de tamarin | Dakhar / Dakhar juice / Tamarind juice | ジュス・ド・タマラン | タマリンドの果肉で作る甘酸っぱい飲み物 |  |
+| gnamakoudji | Ñamaakudji | Gnamakoudji | Namakoudji / Jus de gingembre / Ginger juice | ニャマクジ | ショウガで作る辛みのある飲み物 |  |
+| kinkeliba | Kinkeliba | Tisane de kinkéliba | Kinkeliba tea / Kinkéliba | キンケリバ | キンケリバの葉を煮出したハーブティー |  |
+| sombi | Sombi | Sombi | Sonbi / Riz au lait sénégalais / Senegalese rice pudding | ソンビ | ココナッツミルクと米の甘いデザート |  |
 
-## レバノン方言の発音からの転写（phonetic・56件）
+## 音からの読み（phonetic・36件）
 
-| slug | 原語（アラビア文字） | 転写 | カタカナ読み | 説明 | 備考 |
-| --- | --- | --- | --- | --- | --- |
-| batata-harra | بطاطا حرّة | baṭāṭā ḥarra | バターター・ハッラ | じゃがいものにんにくと唐辛子炒め |  |
-| fattet-hummus | فتّة حمّص | fattit ḥummuṣ | ファッテ・フムス | 揚げパンとひよこ豆にヨーグルトソースをかけた料理 |  |
-| hindbeh | هندباء بزيت | hindbā bi-zayt | ヒンダベ | ゆでたタンポポの葉と玉ねぎのオリーブ油炒め |  |
-| salatet-raheb | سلطة الراهب | salaṭat al-rāhib | サラタ・ラーヘブ | 僧侶のサラダと呼ばれる焼きなすのサラダ |  |
-| khiyar-bi-laban | خيار بلبن | khiyār bi-laban | キヤール・ビ・ラバン | きゅうりのヨーグルトサラダ |  |
-| kibbeh-maqliyeh | كبّة مقليّة | kibba maqliyya | キッベ・マクリエ | 羊肉の詰めものを入れた揚げキッベ |  |
-| kibbeh-bil-sanieh | كبّة بالصينيّة | kibba bi-l-ṣaniyya | キッベ・ビル・サニエ | 天板で焼く層状のキッベ |  |
-| kibbeh-labanieh | كبّة لبنيّة | kibba labaniyya | キッベ・ラバニエ | キッベ団子のヨーグルト煮 |  |
-| farouj-mishwi | فرّوج مشوي | farrūj mashwī | ファルージュ・ミシュウィ | にんにくソースを添えた焼き鶏 |  |
-| makanek | مقانق | maqāniq | マカーニク | レモンで和えた羊の小さなソーセージ |  |
-| shish-barak | شيش برك | shīsh barak | シーシュ・バラク | 肉入りの小さな餃子のヨーグルト煮 |  |
-| yakhnet-bamia | يخنة بامية | yakhnat bāmya | ヤフネット・バミヤ | オクラとトマトの煮込み |  |
-| malfouf-mahshi | ملفوف محشي | malfūf maḥshī | マルフーフ・マフシー | キャベツに米と挽き肉を巻いて煮た料理 |  |
-| mdardara | مدرّدرة | mdardara | ムダルダラ | レンズ豆と米の炊き込みご飯 |  |
-| sayyadiyeh | صيّاديّة | ṣayyādiyya | サイヤーディーヤ | 白身魚と玉ねぎ風味の炊き込みご飯 |  |
-| samke-harra | سمكة حرّة | samaka ḥarra | サムケ・ハッラ | 焼き魚にタヒニと松の実の辛いソースをかけた料理 |  |
-| manakish-jibneh | مناقيش جبنة | manāqīsh jibna | マナキーシュ・ジブネ | チーズをのせた平焼きパン |  |
-| lahm-bi-ajeen | لحم بعجين | laḥm bi-ʿajīn | ラハム・ビ・アジーン | 味つけ挽き肉をのせた小さな平焼きパン |  |
-| sfiha-baalbakiyeh | صفيحة بعلبكيّة | ṣfīḥa baʿlabakkiyya | スフィーハ・バアルバキーヤ | 羊肉と玉ねぎをのせたバアルベックの肉パイ |  |
-| kaak-asrouni | كعك عصروني | kaʿk ʿaṣrūnī | カアク・アスルーニ | ごまをまぶした輪形のパン |  |
-| markouk | خبز مرقوق | khubz marqūq | マルクーク | 鉄板で焼く極薄のパン |  |
-| shorbet-adas | شوربة عدس | shūrbat ʿadas | ショルバット・アダス | レンズ豆とフダンソウのレモンとにんにくのスープ |  |
-| shorbet-kishk | شوربة كشك | shūrbat kishk | ショルバット・キシュク | 発酵ブルグルとヨーグルトの粉のスープ |  |
-| sfouf | سفوف | sfūf | スフーフ | ターメリック色のセモリナのケーキ |  |
-| halawet-el-jibn | حلاوة الجبن | ḥalāwat al-jibn | ハラーウェット・ジブン | チーズ生地にアシュタとシロップを添えた菓子 |  |
-| znoud-el-sitt | زنود الست | zunūd al-sitt | ズヌード・エル・シット | アシュタを巻いて揚げた薄いパイ菓子 |  |
-| riz-bi-haleeb | رز بحليب | ruzz bi-ḥalīb | リズ・ビ・ハリーブ | ミルクと米のライスプディング |  |
-| meghli | مغلي | mughlī | ムグリ | 香辛料入りの米粉プディング |  |
-| makdous | مكدوس | makdūs | マクドゥース | なすにくるみと唐辛子を詰めた油漬け |  |
-| kishk | كشك | kishk | キシュク | 発酵させたブルグルとヨーグルトの乾燥粉 |  |
-| shankleesh | شنكليش | shanklīsh | シャンクリーシュ | 丸く固めて熟成させたチーズ |  |
-| samak-bil-summaq | سمك بالسماق | samak bi-s-summāq | サマク・ビッスンマーク | スマックで味付けして焼く魚料理 |  |
-| kibbeh-mishwiyyeh | كبة مشوية | kibbe mashwiyye | キッベ・マシュウィーエ | 炭火で焼くキッベ |  |
-| kibbet-rahib | كبة الراهب | kibbet ar-rāhib | キッベト・ラヒブ | 肉を使わない修道士のキッベの煮込み |  |
-| makhlouta | مخلوطة | makhlūṭa | マフルータ | 豆と穀物をあわせた煮込み |  |
-| loubieh-bi-zait | لوبياء بزيت | lūbiyā bi-zayt | ルービエ・ビ・ザイト | さやいんげんのオリーブ油煮 |  |
-| shakriyeh | شاكرية | shākriyya | シャーキリーヤ | ヨーグルトで煮る羊肉の料理 |  |
-| layali-lubnan | ليالي لبنان | layālī lubnān | ラヤーリー・ルブナーン | セモリナのプディングにクリームを重ねた菓子 |  |
-| bayd-ala-toum | بيض على توم | bayḍ ʿala tūm | ベイド・アラ・トゥーム | にんにくの葉を炒めて卵でとじた朝食 | 出典の綴り “Bayd ala Toum” |
-| zaatar-mix | زعتر | zaʿtar | ザータル | 乾燥タイムとスマックとごまの混合香辛料 |  |
-| musaqqaa-batinjan | مسقّعة باذنجان | musaqqaʿat bātinjān | ムサッカア・バティンジャーン | なすとトマトの冷たい煮込み | 出典の綴り “Musakka3at Batinjan” |
-| marshousheh | مرشوشة | marshūshe | マルシューシェ | キャベツとブルグルの唐辛子炒め煮 | 出典の綴り “Marshoosheh”（発音 mur-shoo-she） |
-| batata-bi-kizbara | بطاطا بالكزبرة | baṭāṭa bi-kizbara | バターター・ビ・キズバラ | じゃがいものにんにくとパクチー炒め | 出典 URL の綴り “batata kizbra”（kizbara＝コリアンダー） |
-| salatet-zaatar | سلطة زعتر | salaṭat zaʿtar | サラタット・ザータル | 生の野生タイムのサラダ |  |
-| shawarma-lahm | شاورما لحمة | shāwirma laḥme | シャワルマ・ラフメ | 漬けた牛肉を焼いてほぐし、ピタで巻いた料理 | 牛肉版。鶏肉版は shawarma-djej |
-| shawarma-djej | شاورما دجاج | shāwirma djēj | シャワルマ・ジャージュ | 漬けた鶏肉を焼いてほぐし、ピタで巻いた料理 | 鶏肉版。牛肉版は shawarma-lahm |
-| djej-mishwi | دجاج مشوي | djēj mishwī | ジャージュ・ミシュウィ | レモンと酢とにんにくに漬けた焼き鶏 | 出典の綴り “Djej Mishweh” に従う（旧シードの farouj-mishwi と同じ料理） |
-| yakhnet-batata | يخنة بطاطا | yakhnet baṭāṭa | ヤフネット・バターター | 牛肉とじゃがいものトマト煮込み | 出典は英語題のみ。アラビア語名は採録者が付けた（ヤフネ＝煮込み） |
-| fasolia-bi-lahme | فاصوليا بلحمة | fāṣūliya bi-laḥme | ファソリア・ビ・ラフメ | 牛肉と赤いんげん豆の煮込み、米を添えて |  |
-| fasolia-bi-zait | فاصوليا بزيت | fāṣūliya bi-zayt | ファソリア・ビ・ザイト | 赤いんげん豆のオリーブ油煮込み |  |
-| ashta | قشطة | qishṭa | アシュタ | 牛乳から作る濃厚なクロテッドクリーム | 出典の説明：クラシカル・アラビア語の kashta、口語で ashta |
-| maacaron-bi-toum | معكرون بثوم | maʿkarōn bi-thūm | マアクローン・ビ・トゥーム | 手でつくる麺とじゃがいものにんにくレモン和え | 出典の綴り “Maacaron / Maacroun bi Toum” |
-| kibbet-batata | كبة بطاطا | kibbet baṭāṭa | キッベト・バターター | 四旬節に作る、じゃがいもとひよこ豆の焼きキッベ | 出典の英語題は “Kibbeh Aat’aa”（四旬節のじゃがいものキッベ） |
-| mujaddara-bi-fasolia | مجدّرة بالفاصوليا | mujaddara bi-l-fāṣūliya | ムジャッダラ・ビ・ファソリア | 赤いんげん豆とブルグルの煮込み |  |
-| batata-mleayeh | بطاطا مقلاية | baṭāṭa mleʾāye | バターター・ムレアーイェ | じゃがいもと玉ねぎの唐辛子入りトマト煮 | 出典のローマ字 “Mle’aayeh” からの推定（アラビア文字は採録者が補った） |
-| kishk-el-foukara | كشك الفقراء | kishk al-fuqarāʾ | キシュク・エル・フカラ | オレンジフラワーウォーターのミルクプディングにナッツを重ねた菓子 | 出典の綴り “Kishk el Foukara”。発酵ブルグルのキシュクとは別物（ミルクプディング） |
+| slug | ウォロフ語 | フランス語 | 別名 | カタカナ読み | 説明 | 備考 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ceebu-jen-rouge | Ceebu jën bu xonq | Thiéboudienne rouge | Thieboudienne rouge / Riz rouge au poisson | チェブジェン・ルージュ | トマトで赤く炊き上げた魚の米料理 |  |
+| ceebu-jen-blanc | Ceebu jën bu weex | Thiéboudienne blanc | Thieb bou tooy / Thiebou toy / Riz blanc au poisson / Céep bou wéex | チェブジェン・ブラン | トマトを使わず白く炊いた魚の米料理 |  |
+| thiebou-diola |  | Thiébou diola | Thiebou Diola / Ceebu Diola / Thiebou joola | チェブ・ジョラ | カザマンスのジョラ人の米料理 |  |
+| niankatang |  | Niankatang | Nyankatang / Riz de Casamance | ニャンカタン | カザマンスで食べられる白い米の料理 |  |
+| thiebou-diagga |  | Thiébou djeun diagga | Thiebou diagga / Thiebou djeun diaga / Thiep aux boulettes de poisson | チェブジェン・ジャガ | 魚のすり身団子を添えた赤い米料理 |  |
+| mboroxe | Mboroxe | Mboroxe | Mboroxe riz aux feuilles de manioc / Riz aux feuilles de manioc | ンボロッヘ | キャッサバの葉を加えて炊いた米料理 |  |
+| etodie |  | Étodié | Etodie / Etodié / Etodi | エトディエ | ジョラ人に好まれるカザマンスの伝統料理 |  |
+| sauce-kaani |  | Sauce kaani | Kaani / Kani / Sauce kani | ソース・カーニ | 唐辛子を効かせたセネガルのソース |  |
+| nafe | Nafe | Nafe | Nafé / Sauce de viande Nafe | ナフェ | 肉を煮込んだセネガルのソース料理 |  |
+| mboume-nevadaye |  | Mboume névadaye | Mboum nebedaye / Sauce de feuilles de moringa / Moringa leaf sauce | ンブーム・ネバダイ | モリンガの葉を煮たソース |  |
+| mulet-saint-louisienne |  | Mulet à la saint-louisienne | Mulet saint-louisien / Grey mullet Saint-Louis style | ミュレ・サンルイジェンヌ | サン＝ルイ風に調理したボラ料理 |  |
+| saussou-boulette |  | Saussou boulette | Saussou / Boulettes de poisson / Fish balls | ソウスー・ブレット | 魚のすり身団子の煮込み |  |
+| thiou-tiir |  | Thiou tiir | Tiou tiir / Poisson à l'huile de palme rouge | チウ・ティール | 赤いパーム油で魚を煮たカザマンスの料理 |  |
+| firire |  | Firire | Fiiriré / Poisson frit mariné | フィリレ | マリネした魚を揚げた料理 |  |
+| pepessou | Pepeesu | Pepessou | Pepesoup / Ndiabeu / Soupe de poisson pimentée | ペペッス | 唐辛子を効かせた魚のスープ |  |
+| mboxxu-jen | Mboxxu jën | Maïs au poisson | Mboxxu jen / Brisures de maïs au poisson | ンボッシュ・ジェン | 砕いたトウモロコシと魚の料理 |  |
+| gneleng |  | Niélenguè | Gneleng / Nielengue / Niélengué | ニエレング | 肉を使うセネガルの伝統料理 |  |
+| salade-niebe | Salaat ñebbe | Salade de niébé | Salatu niebe / Niébé salad / Black-eyed pea salad | サラード・ニエベ | ゆでたササゲの冷たいサラダ |  |
+| thiere-mboum |  | Thiéré mboum | Thiere mboum / Couscous sauce moringa | チェレ・ンブーム | モリンガとキャベツのソースを添えたクスクス |  |
+| ngourbane | Ngurbaan | Ngourbane | Lakhou bissap / Ngurbaan / Ngourbane lakhou bissap | ンゴルバヌ | ミレットの粥にビサップを合わせた料理 |  |
+| rouy-suuf | Ruy suuf | Rouy suuf | Rui suuf / Bouillie de farine de mil | ルイ・スーフ | ミレット粉の粥 |  |
+| laakhou-neuteuri | Laax nëtëri | Laakhou neuteuri | Lakhou neuteuri / Lakh de mil fermenté | ラク・ヌートゥリ | 発酵させたミレットのラック |  |
+| dugubu-jen | Dugub jën | Mil au poisson | Dugub dieun / Dugubu jen / Millet and fish | ドゥグブ・ジェン | ミレットと魚を炊き合わせた料理 |  |
+| fonio-jen | Fonio jën | Fonio au poisson | Fonio jen / Fonio with fish | フォニオ・ジェン | フォニオと魚を炊き合わせた料理 |  |
+| couscous-sale-fadiouth |  | Couscous salé de mil de Fadiouth | Fadiouth millet couscous / Couscous de Fadiouth | クスクス・サレ・ド・ファディウト | ファディウト島の塩味のミレットのクスクス |  |
+| beignet-dougoub | Dugub | Beignets dougoub | Dougoub / Beignet de mil | ベニェ・ドゥグブ | ミレット粉で作る揚げ菓子 |  |
+| beignet-coco |  | Beignet coco | Coconut fritters / Beignets de noix de coco | ベニェ・ココ | ココナッツを入れた揚げ菓子 |  |
+| beignet-banane |  | Beignet banane | Banana fritters / Beignets de banane | ベニェ・バナナ | バナナを使った揚げ菓子 |  |
+| galette-de-mil |  | Galette de mil | Beignet grand-mère / Millet galette | ガレット・ド・ミル | ミレットの伝統的な焼き揚げ菓子 |  |
+| bounkay |  | Bounkay | Bunkay / Boisson de Casamance | ブンカイ | カザマンスの甘い飲み物 |  |
+| mbourou-fass |  | Mbourou fass | Mburu fas / Pain perdu sénégalais | ンブールフォス | パンを使った甘いフレンチトースト風の菓子 |  |
+| mbourake |  | Mbouraké | Mburaake / Dessert de mil et pâte d'arachide | ンブーラケ | ミレットとピーナッツペーストの甘い菓子 |  |
+| jus-de-ditakh | Ditax | Jus de ditakh | Ditakh juice / Ditax / Jus de ditax | ジュ・ド・ディタク | ディタクの実で作るとろりとした飲み物 |  |
+| jus-de-madd | Mad | Jus de madd | Madd juice / Jus de mad | ジュ・ド・マッド | マッドの果実で作る酸味のある飲み物 |  |
+| woog-sousal | Woog | Woog ou sousal | Woog / Sousal / Farine de mil et arachide | ウォーグ・スサル | ミレット粉とピーナッツの甘い菓子 |  |
+| cinq-centimes |  | Cinq centimes | 5 centimes / Peanut cookies / Biscuits d'arachide | サンクサンティーム | ピーナッツを使った素朴な菓子 |  |

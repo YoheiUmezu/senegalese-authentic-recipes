@@ -14,7 +14,7 @@ const site = await startLocalDist(dist);
 const base = site.appUrl;
 // A persistent profile gets a normal storage quota. An in-memory context has a small one, and opaque (no-CORS) images are
 // padded to several MB each in Cache Storage, so some puts failed at random there.
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'lrd-prof-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'srd-prof-'));
 let failed = false;
 const check = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}`); if (!ok) failed = true; };
 const loadedImages = async (page) => {
@@ -35,7 +35,7 @@ try {
 
   const href = await page.getAttribute('link[rel=manifest]', 'href');
   const mf = await (await page.request.get(new URL(href, base).href)).json();
-  check(mf.name === 'レバノン料理辞典' && mf.display === 'standalone' && mf.lang === 'ja' && mf.start_url === '/' && mf.scope === '/', `manifest loaded (${mf.name}, ${mf.display}, ${mf.icons.length} icons)`);
+  check(mf.name === 'セネガル料理辞典' && mf.display === 'standalone' && mf.lang === 'ja' && mf.start_url === '/' && mf.scope === '/', `manifest loaded (${mf.name}, ${mf.display}, ${mf.icons.length} icons)`);
   check(mf.icons.some((i) => i.purpose === 'maskable' && i.sizes === '512x512') && mf.icons.some((i) => i.purpose === 'any' && i.sizes === '192x192'), 'manifest has any + maskable icons (192/512)');
   const iconOk = await Promise.all(mf.icons.map(async (i) => (await page.request.get(new URL(i.src, base).href)).ok()));
   check(iconOk.every(Boolean), 'all manifest icons respond 200');
@@ -46,16 +46,16 @@ try {
   const sw = await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return { active: r?.active?.state, controlled: !!navigator.serviceWorker.controller, scope: r?.scope }; });
   check(sw.active === 'activated' && sw.controlled, `service worker active & controlling (${sw.scope})`);
   const cacheNames = await page.evaluate(() => caches.keys());
-  check(cacheNames.some((n) => n.startsWith('lrd-shell-')) && cacheNames.includes('lrd-fresh'), `caches: ${cacheNames.join(', ')}`);
+  check(cacheNames.some((n) => n.startsWith('srd-shell-')) && cacheNames.includes('srd-fresh'), `caches: ${cacheNames.join(', ')}`);
 
   const online = await page.locator('#cards > li').count();
   check(online > 0, `online: ${online} dishes listed`);
   await page.waitForTimeout(800);
   const imgsOnline = await loadedImages(page);
   check(imgsOnline.total > 0 && imgsOnline.loaded === imgsOnline.total, `images display with the SW active, cross-origin (${imgsOnline.loaded}/${imgsOnline.total}; e.g. ${imgsOnline.srcs[0]})`);
-  check(imgsOnline.srcs.every((s) => s.startsWith(site.mediaBase + '/lebanese/')), 'image URLs are base + lebanese/… keys');
+  check(imgsOnline.srcs.every((s) => s.startsWith(site.mediaBase + '/senegalese/')), 'image URLs are base + senegalese/… keys');
   await page.waitForTimeout(500);
-  const imgCache = await page.evaluate(async () => { try { return (await (await caches.open('lrd-img')).keys()).length; } catch { return -1; } });
+  const imgCache = await page.evaluate(async () => { try { return (await (await caches.open('srd-img')).keys()).length; } catch { return -1; } });
   check(imgCache > 0, `runtime image cache filled (${imgCache} entries)`);
 
   await ctx.setOffline(true);

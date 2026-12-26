@@ -5,7 +5,7 @@
 //   Live (inside Docker, after the VPN gate):  node src/collect.mjs --seeds seeds.txt --out /data/raw
 //   Offline dry-run (fixtures only):           node collector/src/collect.mjs --dry-run --skip-vpn
 //
-// Gate: the egress must be verified as CY (Cyprus) AND as coming through the VPN tunnel (public IP ≠ HOST_PUBLIC_IP, which the operator passes
+// Gate: the egress must be verified as the expected country (SN, Senegal, unless VPN_EXPECT_COUNTRY selects a fallback exit) AND as coming through the VPN tunnel (public IP ≠ HOST_PUBLIC_IP, which the operator passes
 // in the environment; never stored or logged) BEFORE any request to a seed host; otherwise the run aborts with no request.
 // Politeness: robots.txt is obeyed. A robots disallow, HTTP 403/429, a captcha / bot challenge or a login wall is NEVER worked around:
 // the URL is skipped and the reason is appended to raw/skip-log.jsonl (a captcha or 403/429 also stops further requests to that host).
@@ -24,7 +24,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const COLLECTOR = path.resolve(HERE, '..');
 const ROOT = path.resolve(COLLECTOR, '..');
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 recipe-archive-oneoff';
-const LANG_HEADER = 'en-US,en;q=0.9,ar;q=0.6,fr;q=0.5';
+const LANG_HEADER = 'fr-FR,fr;q=0.9,en;q=0.8,wo;q=0.3';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 
@@ -57,7 +57,7 @@ async function downloadImages(rawDir, id, urls, fetchImage) {
 /**
  * Core loop (exported for tests). `fetchPage(url) → {html, status, finalUrl}`; `fetchImage(url) → {buf, ext}`;
  * `robots(url) → true | false | {allowed, note}` (optional).
- * Skip reasons written to raw/skip-log.jsonl: robots-disallow · http-403 · http-429 · captcha · login-wall · host-blocked.
+ * Skip reasons written to raw/skip-log.jsonl: robots-disallow · http-403 · http-429 · captcha · login-wall · host-blocked · pdf-manual-read.
  * A 403/429/captcha marks that host as blocked for the rest of the run: its remaining seeds are recorded as `skipped-host-blocked`
  * without any network request, while other hosts carry on.
  * Returns stats { fetched, skipped, failed, skippedBlocked, skippedWall, blockedHosts, aborted }.
@@ -78,6 +78,8 @@ export async function runCollect({ seeds, rawDir, fetchPage, fetchImage, delayMs
     if (!force && isFetched(manifest, seed.url, rawDir)) { stats.skipped++; log(`  = skip (already fetched) ${seed.url}`); continue; }
     if (stats.fetched >= limit) { log(`  limit ${limit} reached`); break; }
     const host = hostOf(seed.url);
+    // The collector stores HTML pages only. A PDF seed (FAO / CNCR booklets) is read by hand, once, in the curation step: skipped here with its reason, no request.
+    if (/\.pdf(?:$|[?#])/i.test(seed.url)) { skip(seed, 'skipped-manual', 'pdf-manual-read'); stats.skipped++; log(`  - skip (PDF: manual single read) ${seed.url}`); continue; }
     if (blocked.has(host)) { skip(seed, 'skipped-host-blocked', 'host-blocked', { host }); stats.skippedBlocked++; log(`  - skip (host blocked) ${seed.url}`); continue; }
     if (robots) {
       const verdict = await robots(seed.url);
@@ -144,7 +146,7 @@ async function liveFetchers() {
   const { chromium } = await import('playwright');
   const browser = await chromium.launch({ args: ['--disable-dev-shm-usage'] });
   // ignoreHTTPSErrors stays false: a certificate error is a skip, never something to click through.
-  const ctx = await browser.newContext({ userAgent: UA, locale: 'en-US', timezoneId: 'Asia/Nicosia', ignoreHTTPSErrors: false, extraHTTPHeaders: { 'accept-language': LANG_HEADER }, viewport: { width: 1280, height: 900 } });
+  const ctx = await browser.newContext({ userAgent: UA, locale: 'en-US', timezoneId: 'Africa/Dakar', ignoreHTTPSErrors: false, extraHTTPHeaders: { 'accept-language': LANG_HEADER }, viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
   const robotsCache = new Map();
   return {
@@ -179,7 +181,7 @@ async function liveFetchers() {
 /** Runs `work` only after the VPN gate (`vpn() → exit code`) passed; otherwise returns the gate's code and never calls `work`. */
 export async function gatedRun(vpn, work) {
   const code = await vpn();
-  if (code !== 0) { console.error('Aborting before any collection (VPN gate: egress must be CY and go through the VPN tunnel).'); return code; }
+  if (code !== 0) { console.error('Aborting before any collection (VPN gate: egress must be in the expected country and go through the VPN tunnel).'); return code; }
   return work();
 }
 

@@ -52,8 +52,9 @@ export function normalizeRecord(rec, dictionary, resolver, regions) {
       slug: rec.slug,
       title_ja: rec.title_ja,
       title_kana: rec.title_kana,
-      title_orig: rec.title_orig,
-      title_translit: rec.title_translit,
+      title_wo: rec.title_wo ?? '',
+      title_fr: rec.title_fr,
+      title_aliases: [...(rec.title_aliases ?? [])],
       region,
       area: rec.area ?? null,
       region_basis: rec.region_basis ?? '',
@@ -63,7 +64,7 @@ export function normalizeRecord(rec, dictionary, resolver, regions) {
       data_status,
       source_url: rec.source_url ?? null,
       source_name: rec.source_name ?? '',
-      image_key: rec.image_key ?? `lebanese/recipes/${rec.slug}.webp`,
+      image_key: rec.image_key ?? `senegalese/recipes/${rec.slug}.webp`,
       ingredients: [...merged.values()],
       steps: formatSteps(rec.steps),
       notes_alt: notes,
@@ -89,7 +90,7 @@ export function normalizeAll(sourceRecords, dictionary, regions) {
     // curator override: `"exclude": true` (+ optional `exclude_reason`) marks shortcut/light/substitute variants
     if (rec.exclude === true) { verdict.hits.push({ rule: 'curated-exclude', why: rec.exclude_reason ?? '採録者判断による除外', term: 'exclude:true', field: 'curation' }); verdict.excluded = true; }
     if (verdict.excluded) {
-      excluded.push({ slug: rec.slug ?? '(none)', title_orig: rec.title_orig ?? '', title_ja: rec.title_ja ?? '', file: rec.__file, hits: verdict.hits });
+      excluded.push({ slug: rec.slug ?? '(none)', title_wo: rec.title_wo ?? rec.title_fr ?? '', title_ja: rec.title_ja ?? '', file: rec.__file, hits: verdict.hits });
       continue;
     }
     const { recipe, meta } = normalizeRecord(rec, dictionary, resolver, regions);
@@ -105,7 +106,7 @@ export function excludedReportMarkdown(excluded, total) {
   if (!excluded.length) lines.push('除外対象はありません。');
   else {
     lines.push('| slug | 原語 | 除外理由（ルール: 検出語 @ フィールド） |', '| --- | --- | --- |');
-    for (const e of excluded) lines.push(`| ${e.slug} | ${e.title_orig} | ${e.hits.map((h) => `${h.rule}: “${h.term}” @ ${h.field}`).join('<br>')} |`);
+    for (const e of excluded) lines.push(`| ${e.slug} | ${e.title_wo} | ${e.hits.map((h) => `${h.rule}: “${h.term}” @ ${h.field}`).join('<br>')} |`);
   }
   return lines.join('\n') + '\n';
 }

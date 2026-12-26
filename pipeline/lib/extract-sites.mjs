@@ -1,7 +1,7 @@
 // Per-site recipe extraction for collected raw HTML (used by `node pipeline/cli.mjs extract`).
-// Order: schema.org JSON-LD Recipe → site selectors → heading-based sections (Ingredients / Method …, English, Arabic, French) → generic.
-// Sites (see collector/seeds.txt): Wikipedia (dish articles, CC BY-SA), Wikibooks Cookbook (CC BY-SA), and recipe sites that publish schema.org
-// JSON-LD (Mama's Lebanese Kitchen). Other layouts fall back to JSON-LD and heading-based sections.
+// Order: schema.org JSON-LD Recipe → site selectors → heading-based sections (Ingredients / Method …, English, French) → generic.
+// Sites (see collector/seeds.txt): Wikipedia (dish articles, CC BY-SA), and recipe / culture sites that publish schema.org
+// JSON-LD or plain article markup (see docs/sources.md). Other layouts fall back to JSON-LD and heading-based sections.
 // The result is a *digest for curators* (title, ingredient lines, step lines, intro, images). It never invents content and is not
 // a data/collected record: Japanese title, region, category, ingredient normalization and the wording of steps are curation steps.
 // Everything in raw/ is untrusted third-party text: it is only ever read as data here.
@@ -49,11 +49,11 @@ const og = ($) => [$('meta[property="og:image"]').attr('content')].filter(Boolea
 const metaDesc = ($) => clean($('meta[name="description"]').attr('content')) || clean($('meta[property="og:description"]').attr('content'));
 const firstText = ($, sel) => clean($(sel).first().text());
 
-/** Section headings in English / Arabic / French. Sub-groups ("For the dough", "For the syrup") keep the ingredient mode. */
-const ING_H = /^(?:ingredients?(?:\s+list)?|what you(?:'|’)ll need|you(?:'|’)ll need|you will need|for the [a-z' -]{2,40}|for (?:the )?(?:filling|dough|syrup|sauce|garnish|marinade|topping|stuffing|broth)|المكونات|المقادير|مقادير|المواد|الحشوة|للعجين|ingr[ée]dients?)\s*[:：]?$/i;
-const STEP_H = /^(?:method|directions?|instructions?|preparation|procedure|how to make(?: [a-z' -]{2,40})?|steps?|طريقة(?: التحضير| العمل)?|التحضير|الطريقة|pr[ée]paration|m[ée]thode)\s*[:：]?$/i;
-const NOTE_H = /^(?:notes?|tips?|variations?|variants?|history|origin|etymology|serving|storage|ملاحظات|نصائح|remarques?|histoire|variantes?)\s*[:：]?$/i;
-const END_LINE = /^(?:related (?:posts|recipes)|references|see also|external links|sources?|copyright|leave a comment|reviews?|nutrition|more recipes|you may also like|share this|مراجع|وصلات خارجية|voir aussi|notes et r[ée]f[ée]rences)/i;
+/** Section headings in English / French. Sub-groups ("For the dough", "For the syrup") keep the ingredient mode. */
+const ING_H = /^(?:ingredients?(?:\s+list)?|what you(?:'|’)ll need|you(?:'|’)ll need|you will need|for the [a-z' -]{2,40}|for (?:the )?(?:filling|dough|syrup|sauce|garnish|marinade|topping|stuffing|broth)|ingr[ée]dients?)\s*[:：]?$/i;
+const STEP_H = /^(?:method|directions?|instructions?|preparation|procedure|how to make(?: [a-z' -]{2,40})?|steps?|pr[ée]paration|m[ée]thode)\s*[:：]?$/i;
+const NOTE_H = /^(?:notes?|tips?|variations?|variants?|history|origin|etymology|serving|storage|remarques?|histoire|variantes?)\s*[:：]?$/i;
+const END_LINE = /^(?:related (?:posts|recipes)|references|see also|external links|sources?|copyright|leave a comment|reviews?|nutrition|more recipes|you may also like|share this|voir aussi|notes et r[ée]f[ée]rences)/i;
 
 /** Line-oriented section split for prose pages ("材料" / "作り方" lines). */
 export function textSections(lines) {
@@ -104,10 +104,10 @@ const textWithBreaks = ($, el) => {
 
 const textOf = ($, el) => clean($(el).clone().find('sup, .mw-editsection, style, script, .reference, .noprint').remove().end().text());
 const SECTION_KEYS = [
-  [/^(?:origin|history|etymology|name|origins?|history and origin|تاريخ|أصل|الأصل|التسمية|histoire|origine)/i, 'history'],
-  [/^(?:preparation|method|procedure|making|how to make|ingredients and preparation|طريقة|التحضير|المكونات|pr[ée]paration)/i, 'preparation'],
-  [/^(?:variations?|variants?|types|regional|أنواع|variantes)/i, 'variations'],
-  [/^(?:serving|service|consumption|presentation|تقديم|service)/i, 'serving'],
+  [/^(?:origin|history|etymology|name|origins?|history and origin|histoire|origine)/i, 'history'],
+  [/^(?:preparation|method|procedure|making|how to make|ingredients and preparation|pr[ée]paration)/i, 'preparation'],
+  [/^(?:variations?|variants?|types|regional|variantes)/i, 'variations'],
+  [/^(?:serving|service|consumption|presentation|service)/i, 'serving'],
 ];
 
 /** Wikipedia / Wikibooks (MediaWiki) article: lead paragraphs, infobox facts, and the sections worth summarising. Returns null when there is no article body. */
@@ -154,7 +154,7 @@ function mediawiki($) {
       else if (key) (sections[key] ??= []).push(...items);
     }
   });
-  const mainIng = infobox['Main ingredients'] ?? infobox['المكونات الرئيسية'] ?? '';
+  const mainIng = infobox['Main ingredients'] ?? infobox['Ingrédients principaux'] ?? infobox['Ingrédient principal'] ?? '';
   return {
     kind: 'mediawiki', title: clean($('h1').first().text()), description: intro.slice(0, 2).join(' '),
     sections: Object.fromEntries(Object.entries(sections).map(([k, v]) => [k, v.join('\n')])), infobox,
@@ -196,12 +196,12 @@ export function extractPage(html, { url = '' } = {}) {
   return r;
 }
 
-/** A curator draft for one page. title_ja / title_kana / title_orig / steps / region / category are left empty on purpose: validation stops an unreviewed draft. */
+/** A curator draft for one page. title_ja / title_kana / title_wo / steps / region / category are left empty on purpose: validation stops an unreviewed draft. */
 export function draftFromPage(page, meta = {}) {
   const pairs = page.ingredient_pairs ?? page.ingredients.map((l) => ({ name: l, amount: '' }));
   const tier = meta.source_tier ?? 'blog';
   return {
-    slug: '', title_orig: '', title_translit: '', title_ja: '', title_kana: '',
+    slug: '', title_wo: '', title_fr: '', title_aliases: [], title_ja: '', title_kana: '',
     region: '', area: '', region_basis: '', category: '',
     source_kind: page.source_kind, data_status: 'collected', source_url: meta.url ?? '', source_name: meta.source_name ?? '', source_tier: tier,
     source_title: page.title ?? '',

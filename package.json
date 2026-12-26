@@ -1,9 +1,9 @@
 {
-  "name": "lebanese-authentic-recipes",
+  "name": "senegalese-authentic-recipes",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "レバノン料理辞典 — 本場レバノンの伝統料理レシピ＆食材逆引き",
+  "description": "セネガル料理辞典 — 本場セネガルの伝統料理レシピ＆食材逆引き",
   "engines": { "node": ">=22.13" },
   "scripts": {
     "extract": "node pipeline/cli.mjs extract",

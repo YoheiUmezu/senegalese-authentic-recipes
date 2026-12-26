@@ -95,7 +95,7 @@ function runAll({ withExport }) {
   log(`  recipes=${c.recipes} ingredients=${c.ingredients} recipe_ingredients=${c.recipe_ingredients}`);
   const byRegion = db.prepare('SELECT region r, COUNT(*) n FROM recipes GROUP BY region ORDER BY region').all().map((r) => `${r.r}=${r.n}`).join(' ');
   log(`  by region: ${byRegion}`);
-  log(`  duplicate slugs=${dup} missing required fields=0 unregistered canonicals=0 bad scores=0 image keys outside lebanese/=0`);
+  log(`  duplicate slugs=${dup} missing required fields=0 unregistered canonicals=0 bad scores=0 image keys outside senegalese/=0`);
   const usedCount = new Set(norm.recipes.flatMap((r) => r.ingredients.map((i) => i.canonical))).size;
   log(`  ingredients referenced by recipes: ${usedCount}/${c.ingredients}`);
 
@@ -103,9 +103,9 @@ function runAll({ withExport }) {
     const ds = readDataset(db);
     // Only for the served output: throw-away exports (--out <dir>) keep the canonical recipes/<slug>.webp keys.
     if (path.resolve(o.out) === path.resolve(defaults.outData)) {
-      const photoDir = path.join(ROOT, 'web', 'public', 'media', 'lebanese', 'recipes');
+      const photoDir = path.join(ROOT, 'web', 'public', 'media', 'senegalese', 'recipes');
       ds.recipes = applyImageFallbacks(ds.recipes, (slug) => fs.existsSync(path.join(photoDir, `${slug}.webp`)));
-      log(`image_key: ${ds.recipes.filter((r) => r.image_key.startsWith('lebanese/fallbacks/')).length} recipe(s) without photo → category fallback`);
+      log(`image_key: ${ds.recipes.filter((r) => r.image_key.startsWith('senegalese/fallbacks/')).length} recipe(s) without photo → category fallback`);
     }
     const { written } = exportDataset(ds, categories, regions, o.out);
     log(`export: ${Object.entries(written).map(([f, w]) => `${f}${w ? ' (written)' : ' (unchanged)'}`).join(', ')} → ${path.relative(process.cwd(), o.out)}`);

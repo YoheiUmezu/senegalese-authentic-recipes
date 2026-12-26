@@ -1,157 +1,125 @@
 {
-  "_comment": "地区(area)→地域区分(region)の対応表（唯一の定義）。パイプライン・検証・UI・テストはすべてここを参照する。boundary:true は境界事例（根拠を note に記載）。レバノンの行政区（県 muḥāfaẓa）ではなく、料理の地域性を語るときに使う地名の単位で区切る。",
+  "_comment": "地区(area)→地域区分(region)の対応表（唯一の定義）。パイプライン・検証・UI・テストはすべてここを参照する。boundary:true は境界事例（根拠を note に記載）。行政区（région / département）ではなく、料理の地域性を語るときに使う地名の単位で区切る。order は UI の並び順。",
   "areas": {
-    "akkar": {
-      "label_ja": "アッカール",
-      "region": "north"
+    "dakar": {
+      "label_ja": "ダカール",
+      "region": "dakar-cap-vert"
     },
-    "aley": {
-      "label_ja": "アレイ",
-      "region": "mount-lebanon"
+    "fatick": {
+      "label_ja": "ファティック（シヌ・サルーム）",
+      "region": "sine-saloum-centre"
     },
-    "baabda": {
-      "label_ja": "バアブダ",
-      "region": "mount-lebanon"
+    "goree": {
+      "label_ja": "ゴレ島",
+      "region": "dakar-cap-vert"
     },
-    "baalbek": {
+    "joal-fadiouth": {
       "boundary": true,
-      "label_ja": "バアルベック",
-      "note": "行政上はバアルベック・ヘルメル県（ベカー県とは別）だが、地理・食文化ともベカー高原にあるため同じ区分に置く。",
-      "region": "bekaa"
+      "label_ja": "ジョアル＝ファディウト",
+      "note": "行政上はティエス州の海岸（プティット・コート）だが、セレール人の町で、料理の語りはシヌ（セレール）に結びつくため中部に置く。",
+      "region": "sine-saloum-centre"
     },
-    "batroun": {
+    "kaolack": {
+      "label_ja": "カオラック",
+      "region": "sine-saloum-centre"
+    },
+    "kedougou": {
+      "label_ja": "ケドゥグ",
+      "region": "est-interieur"
+    },
+    "kolda": {
+      "label_ja": "コルダ",
+      "region": "casamance-sud"
+    },
+    "louga": {
+      "label_ja": "ルーガ",
+      "region": "saint-louis-nord"
+    },
+    "matam": {
       "boundary": true,
-      "label_ja": "バトルーン",
-      "note": "海岸の町だが行政上は北県。ジュベイルより北は「北部」とするため北部に置く。",
-      "region": "north"
+      "label_ja": "マタム（フータ・トロ）",
+      "note": "行政上は東寄りの州だが、セネガル川の谷（フータ・トロ）のプル人の食文化として北部の語りに入るため北部に置く。",
+      "region": "saint-louis-nord"
     },
-    "beirut": {
-      "label_ja": "ベイルート",
-      "region": "beirut-coast"
+    "oussouye": {
+      "label_ja": "ウッスイ",
+      "region": "casamance-sud"
     },
-    "bint-jbeil": {
-      "label_ja": "ビント・ジュベイル",
-      "region": "south"
+    "podor": {
+      "label_ja": "ポドール",
+      "region": "saint-louis-nord"
     },
-    "bsharri": {
+    "rufisque": {
+      "label_ja": "リュフィスク",
+      "region": "dakar-cap-vert"
+    },
+    "saint-louis": {
+      "label_ja": "サン＝ルイ",
+      "region": "saint-louis-nord"
+    },
+    "sedhiou": {
+      "label_ja": "セジウ",
+      "region": "casamance-sud"
+    },
+    "tambacounda": {
+      "label_ja": "タンバクンダ",
+      "region": "est-interieur"
+    },
+    "thies": {
       "boundary": true,
-      "label_ja": "ブシャッリ",
-      "note": "山岳地帯（カディーシャ渓谷・杉の森）にあるが、行政上は北県で、料理の語りでもトリポリ後背の北部として扱われるため北部に置く。",
-      "region": "north"
+      "label_ja": "ティエス",
+      "note": "ダカールに隣接するが、キャップヴェール半島の外にあり、ウォロフ人のカヨール地方・ピーナッツ盆地の一部として語られるため中部に置く。",
+      "region": "sine-saloum-centre"
     },
-    "byblos": {
+    "touba": {
       "boundary": true,
-      "label_ja": "ジュベイル（ビブロス）",
-      "note": "行政上はレバノン山脈県ジュベイル郡だが、町そのものは地中海沿岸の港町。料理の語りでは「海岸部」として扱われるため海岸部に置く（山あいの村は mount-lebanon に別の area を立てて分ける）。",
-      "region": "beirut-coast"
+      "label_ja": "トゥーバ",
+      "note": "行政上はジュルベル州。ピーナッツ盆地の内陸にあり、ムリッド教団の聖地。ダカールとも東部とも離れているため中部に置く。",
+      "region": "sine-saloum-centre"
     },
-    "chouf": {
-      "label_ja": "シューフ",
-      "region": "mount-lebanon"
-    },
-    "hermel": {
-      "boundary": true,
-      "label_ja": "ヘルメル",
-      "note": "行政上はバアルベック・ヘルメル県。オロンテス川上流のベカー北端で、ベカー高原に含める。",
-      "region": "bekaa"
-    },
-    "jbeil-mountain": {
-      "label_ja": "ジュベイル郡の山村",
-      "region": "mount-lebanon"
-    },
-    "jezzine": {
-      "boundary": true,
-      "label_ja": "ジェッジーン",
-      "note": "標高の高い山地の町だが、行政上は南県で南部の語りに含まれるため南部に置く。",
-      "region": "south"
-    },
-    "jounieh": {
-      "boundary": true,
-      "label_ja": "ジュニエ",
-      "note": "ケセルワン郡の海岸の町。後背の山村（ケセルワン）は山脈、町自体は海岸部とする。",
-      "region": "beirut-coast"
-    },
-    "keserwan": {
-      "boundary": true,
-      "label_ja": "ケセルワン",
-      "note": "郡の南西端は海岸だが、郡の大半が山地のため山脈に置く（海岸の町ジュニエは別 area）。",
-      "region": "mount-lebanon"
-    },
-    "koura": {
-      "label_ja": "クーラ",
-      "region": "north"
-    },
-    "marjayoun": {
-      "label_ja": "マルジャユーン",
-      "region": "south"
-    },
-    "metn": {
-      "label_ja": "マトン",
-      "region": "mount-lebanon"
-    },
-    "nabatieh": {
-      "label_ja": "ナバティエ",
-      "region": "south"
-    },
-    "rashaya": {
-      "label_ja": "ラシャイヤ",
-      "region": "bekaa"
-    },
-    "sidon": {
-      "label_ja": "サイダ",
-      "region": "south"
-    },
-    "tripoli": {
-      "label_ja": "トリポリ",
-      "region": "north"
-    },
-    "tyre": {
-      "label_ja": "ティール",
-      "region": "south"
-    },
-    "west-bekaa": {
-      "label_ja": "西ベカー",
-      "region": "bekaa"
-    },
-    "zahle": {
-      "label_ja": "ザフレ",
-      "region": "bekaa"
-    },
-    "zgharta": {
-      "label_ja": "ズガルタ",
-      "region": "north"
+    "ziguinchor": {
+      "label_ja": "ジガンショール",
+      "region": "casamance-sud"
     }
   },
+  "order": [
+    "dakar-cap-vert",
+    "saint-louis-nord",
+    "casamance-sud",
+    "sine-saloum-centre",
+    "est-interieur",
+    "national"
+  ],
   "regions": {
-    "beirut-coast": {
-      "hint": "ベイルートと、ジュベイル（ビブロス）など地中海沿岸の町",
+    "casamance-sud": {
+      "hint": "ガンビアの南、カザマンス川流域（ジガンショール、ウッスイ、コルダ、セジウ）。ジョラ人・マンディンカ人の料理、フォニオ、パーム油",
       "kind": "region",
-      "label_ja": "ベイルート・海岸部"
+      "label_ja": "カザマンス・南部"
     },
-    "bekaa": {
-      "hint": "ザフレ・バアルベック・ヘルメル・ラシャイヤ・西ベカー（山脈と東レバノン山脈の間の高原）",
+    "dakar-cap-vert": {
+      "hint": "首都ダカールとキャップヴェール半島（ダカール、リュフィスク、ゴレ島）。レブー人の漁村の料理が土台にある",
       "kind": "region",
-      "label_ja": "ベカー高原"
+      "label_ja": "ダカール・キャップヴェール"
     },
-    "mount-lebanon": {
-      "hint": "マトン・ケセルワン・バアブダ・アレイ・シューフなど、山脈の斜面と山村",
+    "est-interieur": {
+      "hint": "タンバクンダ、ケドゥグなど、マリ・ギニア国境に近い東部の乾燥サヘルから丘陵地帯",
       "kind": "region",
-      "label_ja": "レバノン山脈"
+      "label_ja": "東部・内陸部"
     },
     "national": {
       "hint": "由来を特定の地域に絞れない料理、または全国で広く親しまれている料理。根拠が弱いときもここに置く",
       "kind": "special",
       "label_ja": "全国・由来不特定"
     },
-    "north": {
-      "hint": "トリポリを中心に、ズガルタ・ブシャッリ・クーラ・バトルーン・アッカール",
+    "saint-louis-nord": {
+      "hint": "セネガル川沿いのサン＝ルイ、ルーガ、ポドール、マタム（フータ・トロ）。かつての首都サン＝ルイは魚と米の料理の名どころ",
       "kind": "region",
-      "label_ja": "北部（トリポリ）"
+      "label_ja": "サン＝ルイ・北部"
     },
-    "south": {
-      "hint": "サイダ・ティール・ナバティエ・ジェッジーン・ビント・ジュベイル・マルジャユーン",
+    "sine-saloum-centre": {
+      "hint": "ピーナッツ盆地の中部（カオラック、ファティック、ティエス、ジュルベル、トゥーバ）とシヌ・サルームのデルタ。ウォロフ人・セレール人の地",
       "kind": "region",
-      "label_ja": "南部（サイダ・ティール）"
+      "label_ja": "シヌ・サルーム・中部"
     }
   }
 }
